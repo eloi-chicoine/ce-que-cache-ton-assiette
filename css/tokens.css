@@ -1,0 +1,85 @@
+/* Tokens de la DA « papier découpé » — reflet exact de design-tokens.md (validé le 8 déc. 2026).
+   Toute valeur de couleur, typo ou mouvement du site vient d'ici ; le JS les relit via getComputedStyle. */
+
+:root {
+  /* Couleurs */
+  --paper: #f3ede2;
+  --ink: #2a211c;
+  --ink-2: #5e544b;
+  --accent: #b8461b;
+  --climat: #c2552b;
+  --eau: #2f6e8e;
+  --sante: #56743a;
+  --neutre: #8c8478;
+  --neutre-tuile: #6e665b;
+  --white: #ffffff;
+  --fringe: #fbf7ef;
+  --shadow: rgba(42, 33, 28, 0.2);
+
+  /* Rampe séquentielle climat (clair → foncé) */
+  --climat-1: #f6dcc8;
+  --climat-2: #ebae85;
+  --climat-3: #d97b4a;
+  --climat-4: #b0502a;
+  --climat-5: #7a3018;
+
+  /* Rampe eau (décor uniquement, jamais pour du texte) */
+  --eau-1: #d6e6ee;
+  --eau-2: #a9c9da;
+  --eau-3: #6fa3bf;
+  --eau-4: #2f6e8e;
+  --eau-5: #23536b;
+  --eau-6: #173a4c;
+
+  /* Typographie */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --fs-figure: clamp(64px, 9vw, 120px);
+  --fs-h3: clamp(24px, 2.4vw, 32px);
+  --fs-body: clamp(16px, 1.3vw, 18px);
+  --fs-data: clamp(13px, 1vw, 14px);
+  --fs-source: 12px;
+  --lh-body: 1.6;
+
+  /* Tuiles-lettres */
+  --tile-size: clamp(40px, 7vw, 72px);
+  --tile-letter: calc(var(--tile-size) * 0.6);
+  --tile-shadow: 1px 2px 4px rgba(42, 33, 28, 0.25);
+  --paper-shadow-offset: 3px;
+  --grain-opacity: 0.07;
+
+  /* Espacements */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Grille (mobile par défaut) */
+  --cols: 4;
+  --gutter: 16px;
+  --margin: 20px;
+  --scene-max: 1440px;
+
+  /* Mouvement (lus par js/lib/motion.js) */
+  --stop-fps: 12;
+  --stop-jitter-rot: 1.5;
+  --stop-jitter-px: 1;
+  --lag: 0.4;
+  --counter-duration: 1.2;
+  --title-duration: 0.7;
+  --title-stagger: 0.04;
+}
+
+@media (min-width: 768px) {
+  :root { --cols: 8; --gutter: 20px; --margin: 40px; }
+}
+
+@media (min-width: 1280px) {
+  :root { --cols: 12; --gutter: 24px; --margin: 80px; }
+}

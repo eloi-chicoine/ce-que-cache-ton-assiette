@@ -1,0 +1,1272 @@
+{
+  "genere": "2026-12-08",
+  "utilisees": [
+    "A01",
+    "A02",
+    "A03",
+    "A05",
+    "A09",
+    "A17",
+    "A31",
+    "A41",
+    "X01",
+    "X08",
+    "X13",
+    "X21",
+    "S02",
+    "S04"
+  ],
+  "donnees": {
+    "A01": {
+      "indicateur": "Empreinte carbone de l'alimentation",
+      "valeurTexte": "135,6",
+      "valeurs": [
+        135.6
+      ],
+      "precision": null,
+      "unite": "Mt CO2e",
+      "annee": "2018",
+      "perimetre": "France, empreinte (importations incluses)",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728883"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 + arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A02": {
+      "indicateur": "Empreinte alimentaire par habitant",
+      "valeurTexte": "2,02",
+      "valeurs": [
+        2.02
+      ],
+      "precision": null,
+      "unite": "t CO2e/hab/an",
+      "annee": "2018",
+      "perimetre": "France, empreinte",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728883"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A03": {
+      "indicateur": "Part de l'alimentation dans l'empreinte carbone d'un Français (total 9,2 t/hab)",
+      "valeurTexte": "22",
+      "valeurs": [
+        22
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2018",
+      "perimetre": "France, empreinte",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728883"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 + arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A04": {
+      "indicateur": "Part de l'empreinte alimentaire émise hors de France",
+      "valeurTexte": "près de la moitié (23 % + 24 % = 47 %, somme calculée)",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "2018",
+      "perimetre": "France, empreinte",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728883"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 + arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A05": {
+      "indicateur": "Répartition de l'empreinte alimentaire par gaz CO2 / CH4 / N2O",
+      "valeurTexte": "46 / 31 / 23",
+      "valeurs": [
+        46,
+        31,
+        23
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2018",
+      "perimetre": "France, empreinte",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728883"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A06": {
+      "indicateur": "Répartition par branche émettrice : agriculture / transports et tracteurs",
+      "valeurTexte": "53 / 12",
+      "valeurs": [
+        53,
+        12
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2018",
+      "perimetre": "France, empreinte, par branche (pas par étape)",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728883"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A07": {
+      "indicateur": "Part des produits animaux dans l'empreinte alimentaire",
+      "valeurTexte": "61",
+      "valeurs": [
+        61
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "données SDES (publ. HCC 2024)",
+      "perimetre": "France",
+      "sources": [
+        "https://www.hautconseilclimat.fr/wp-content/uploads/2024/01/2024_HCC_Alimentation_Agriculture_25_01_webc_vdef_c.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A08": {
+      "indicateur": "Empreinte du système alimentaire (méthode IDDRI/ADEME, déplacements d'achat inclus)",
+      "valeurTexte": "163,3",
+      "valeurs": [
+        163.3
+      ],
+      "precision": null,
+      "unite": "Mt CO2e",
+      "annee": "données 2012",
+      "perimetre": "France",
+      "sources": [
+        "https://www.iddri.org/sites/default/files/PDF/Publications/Hors%20catalogue%20Iddri/Empreinte-Carbone_Alimentation_France_VF_0.pdf"
+      ],
+      "fiabilite": "étude",
+      "verification": "arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A09": {
+      "indicateur": "Étapes du champ à l'assiette : production agricole / transport de marchandises / transformation / déplacements des ménages / distribution-restauration / consommation à domicile",
+      "valeurTexte": "66,6 / 13,5 / 5,6 / 5,1 / 4,7 / 4,5",
+      "valeurs": [
+        66.6,
+        13.5,
+        5.6,
+        5.1,
+        4.7,
+        4.5
+      ],
+      "precision": null,
+      "unite": "% de 163,3 Mt",
+      "annee": "données 2012",
+      "perimetre": "France",
+      "sources": [
+        "https://www.iddri.org/sites/default/files/PDF/Publications/Hors%20catalogue%20Iddri/Empreinte-Carbone_Alimentation_France_VF_0.pdf"
+      ],
+      "fiabilite": "étude",
+      "verification": "arbitré V2 (recalculé sur la fig. 25)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A10": {
+      "indicateur": "Empreinte carbone totale de la France (par hab. ; part importée)",
+      "valeurTexte": "571 (8,3 t/hab ; 52 % importés)",
+      "valeurs": [
+        571
+      ],
+      "precision": "8,3 t/hab ; 52 % importés",
+      "unite": "Mt CO2e",
+      "annee": "2025 (provisoire)",
+      "perimetre": "France, empreinte",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/18-empreinte-carbone-et-emissions-territoriales"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A11": {
+      "indicateur": "Évolution de l'empreinte carbone totale 1990-2025 (par habitant)",
+      "valeurTexte": "-19 (-32)",
+      "valeurs": [
+        -19
+      ],
+      "precision": "-32",
+      "unite": "%",
+      "annee": "1990-2025",
+      "perimetre": "France",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/18-empreinte-carbone-et-emissions-territoriales"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A12": {
+      "indicateur": "Émissions de l'agriculture (inventaire territorial, hors UTCATF)",
+      "valeurTexte": "77,5 (≈21 % du total national)",
+      "valeurs": [
+        77.5
+      ],
+      "precision": "≈21 % du total national",
+      "unite": "Mt CO2e",
+      "annee": "2024 (probable)",
+      "perimetre": "France",
+      "sources": [
+        "https://www.citepa.org/wp-content/uploads/2026/06/Synthese-et-messages-cles-Secten-2026.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "arbitré V2 (corrige 76,6)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A13": {
+      "indicateur": "Part du méthane dans les émissions agricoles",
+      "valeurTexte": "56",
+      "valeurs": [
+        56
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2021",
+      "perimetre": "France, territorial",
+      "sources": [
+        "https://www.hautconseilclimat.fr/wp-content/uploads/2024/01/2024_HCC_Alimentation_Agriculture_25_01_webc_vdef_c.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A14": {
+      "indicateur": "Part de l'agriculture dans les émissions nationales de CH4 / N2O",
+      "valeurTexte": "71 / 81",
+      "valeurs": [
+        71,
+        81
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2024",
+      "perimetre": "France, territorial",
+      "sources": [
+        "https://www.citepa.org/wp-content/uploads/2026/06/Synthese-et-messages-cles-Secten-2026.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A15": {
+      "indicateur": "Émissions agricoles : élevage / cultures / engins",
+      "valeurTexte": "58 / 28 / 14",
+      "valeurs": [
+        58,
+        28,
+        14
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2025 (préliminaire)",
+      "perimetre": "France, territorial",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/15-emissions-de-ges-liees-a"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A16": {
+      "indicateur": "Évolution des émissions agricoles",
+      "valeurTexte": "-17",
+      "valeurs": [
+        -17
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "1990-2025",
+      "perimetre": "France, territorial",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/15-emissions-de-ges-liees-a"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A17": {
+      "indicateur": "Repas végétalien / végétarien / poulet / porc / bœuf",
+      "valeurTexte": "0,54 / 0,85 / 1,46 / 1,65 / 4,97",
+      "valeurs": [
+        0.54,
+        0.85,
+        1.46,
+        1.65,
+        4.97
+      ],
+      "precision": null,
+      "unite": "kg CO2e/repas",
+      "annee": "Agribalyse 3.2 (MAJ 15/01/2025)",
+      "perimetre": "repas type ADEME (composition non publiée)",
+      "sources": [
+        "https://impactco2.fr/outils/repas"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 + arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A18": {
+      "indicateur": "Bœuf",
+      "valeurTexte": "28,01",
+      "valeurs": [
+        28.01
+      ],
+      "precision": null,
+      "unite": "kg CO2e/kg (unité supposée, non écrite dans l'API)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/2?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A19": {
+      "indicateur": "Poulet / porc",
+      "valeurTexte": "4,56 / 6,67",
+      "valeurs": [
+        4.56,
+        6.67
+      ],
+      "precision": null,
+      "unite": "kg CO2e/kg (supposé)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/2?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A20": {
+      "indicateur": "Lentilles",
+      "valeurTexte": "0,58",
+      "valeurs": [
+        0.58
+      ],
+      "precision": null,
+      "unite": "kg CO2e/kg (supposé)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/2?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A21": {
+      "indicateur": "Crevettes / œufs / riz / pâtes",
+      "valeurTexte": "20,35 / 1,88 / 2,01 / 1,98",
+      "valeurs": [
+        20.35,
+        1.88,
+        2.01,
+        1.98
+      ],
+      "precision": null,
+      "unite": "kg CO2e/kg (supposé)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/2?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 (crevettes)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A22": {
+      "indicateur": "Tomate (moyenne, sans distinction de saison)",
+      "valeurTexte": "0,63",
+      "valeurs": [
+        0.63
+      ],
+      "precision": null,
+      "unite": "kg CO2e/kg (supposé)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/9?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A23": {
+      "indicateur": "Mangue importée par avion / par bateau",
+      "valeurTexte": "11,66 / 0,73",
+      "valeurs": [
+        11.66,
+        0.73
+      ],
+      "precision": null,
+      "unite": "kg CO2e/kg (supposé)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/9?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A24": {
+      "indicateur": "Eau du robinet / eau en bouteille",
+      "valeurTexte": "0,00013 / 0,32",
+      "valeurs": [
+        0.00013,
+        0.32
+      ],
+      "precision": null,
+      "unite": "kg CO2e par unité (litre probable, non indiqué)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/3?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A25": {
+      "indicateur": "Lait de vache / boisson au soja",
+      "valeurTexte": "1,15 / 0,43",
+      "valeurs": [
+        1.15,
+        0.43
+      ],
+      "precision": null,
+      "unite": "kg CO2e par unité (non indiquée)",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "ACV produit",
+      "sources": [
+        "https://impactco2.fr/api/v1/thematiques/ecv/3?detail=0"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A26": {
+      "indicateur": "Part du transport dans l'impact d'un produit",
+      "valeurTexte": "6 à 14",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "Agribalyse 3.2 (nov. 2024)",
+      "perimetre": "par produit",
+      "sources": [
+        "https://www.notre-environnement.gouv.fr/themes/societe/le-mode-de-vie-des-menages-ressources/article/les-emissions-de-gaz-a-effet-de-serre-de-l-alimentation"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A27": {
+      "indicateur": "Repas végétalien / bœuf (autre définition de repas)",
+      "valeurTexte": "0,39 / 7,26",
+      "valeurs": [
+        0.39,
+        7.26
+      ],
+      "precision": null,
+      "unite": "kg CO2e/repas",
+      "annee": "Agribalyse 3.2",
+      "perimetre": "repas non défini",
+      "sources": [
+        "https://www.notre-environnement.gouv.fr/themes/societe/le-mode-de-vie-des-menages-ressources/article/les-emissions-de-gaz-a-effet-de-serre-de-l-alimentation"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 ; écarté V2 au profit de A17",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A28": {
+      "indicateur": "Consommation de viande par habitant (point bas : 83,2 en 2023 ; plus de 90 dans les années 1990)",
+      "valeurTexte": "85,7",
+      "valeurs": [
+        85.7
+      ],
+      "precision": null,
+      "unite": "kgec/hab/an",
+      "annee": "2025",
+      "perimetre": "France, consommation apparente",
+      "sources": [
+        "https://www.franceagrimer.fr/sites/default/files/2026-07/SYN-VIA-Conso%20viande%20Fce2025_0.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A29": {
+      "indicateur": "Viande consommée : volaille / porc / bœuf",
+      "valeurTexte": "31,7 / 31,5 / 20,1",
+      "valeurs": [
+        31.7,
+        31.5,
+        20.1
+      ],
+      "precision": null,
+      "unite": "kgec/hab/an",
+      "annee": "2025",
+      "perimetre": "France",
+      "sources": [
+        "https://www.franceagrimer.fr/sites/default/files/2026-07/SYN-VIA-Conso%20viande%20Fce2025_0.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A30": {
+      "indicateur": "Part du bœuf dans la viande consommée",
+      "valeurTexte": "29 → 23",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "2005 → 2025",
+      "perimetre": "France",
+      "sources": [
+        "https://www.franceagrimer.fr/sites/default/files/2026-07/SYN-VIA-Conso%20viande%20Fce2025_0.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A31": {
+      "indicateur": "Viande importée : toutes espèces / poulet",
+      "valeurTexte": "35 / 52",
+      "valeurs": [
+        35,
+        52
+      ],
+      "precision": null,
+      "unite": "% de la consommation",
+      "annee": "2025",
+      "perimetre": "France",
+      "sources": [
+        "https://www.franceagrimer.fr/sites/default/files/2026-07/SYN-VIA-Conso%20viande%20Fce2025_0.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A32": {
+      "indicateur": "Part de l'alimentation (boissons et restauration incluses) dans la consommation des ménages",
+      "valeurTexte": "34,8 → 21,7",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "1960 → 2022",
+      "perimetre": "France",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728897"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A33": {
+      "indicateur": "Part des produits carnés dans le budget alimentaire",
+      "valeurTexte": "25,2 → 23,4",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "2009 → 2019",
+      "perimetre": "France métropolitaine",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728897"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A34": {
+      "indicateur": "Surfaces en agriculture biologique",
+      "valeurTexte": "2,69 Mha (10 % de la SAU)",
+      "valeurs": [
+        2.69
+      ],
+      "precision": "10 % de la SAU",
+      "unite": "Mha / %",
+      "annee": "2025",
+      "perimetre": "France",
+      "sources": [
+        "https://www.agencebio.org/wp-content/uploads/2026/06/CP-Agence-BIO-Observatoire-2025-16-juin-2026.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A35": {
+      "indicateur": "Part du bio dans la consommation alimentaire des ménages",
+      "valeurTexte": "5,8",
+      "valeurs": [
+        5.8
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2025",
+      "perimetre": "France",
+      "sources": [
+        "https://www.agencebio.org/wp-content/uploads/2026/06/CP-Agence-BIO-Observatoire-2025-16-juin-2026.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A36": {
+      "indicateur": "Gaspillage alimentaire (part comestible)",
+      "valeurTexte": "3,9 Mt, soit 56 kg/hab",
+      "valeurs": null,
+      "precision": null,
+      "unite": "Mt ; kg/hab/an",
+      "annee": "2024",
+      "perimetre": "France, tous acteurs",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/dechets-et-gaspillage-alimentaires-en-france-en-2024-le-gaspillage-domicile-toujours-preponderant"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 + arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A37": {
+      "indicateur": "Déchets alimentaires totaux (comestibles + non comestibles)",
+      "valeurTexte": "10 Mt, soit 145 kg/hab",
+      "valeurs": null,
+      "precision": null,
+      "unite": "Mt ; kg/hab/an",
+      "annee": "2024",
+      "perimetre": "France",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/dechets-et-gaspillage-alimentaires-en-france-en-2024-le-gaspillage-domicile-toujours-preponderant"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A38": {
+      "indicateur": "Déchets alimentaires totaux ; part des ménages",
+      "valeurTexte": "9,4 Mt ; 42 %",
+      "valeurs": null,
+      "precision": null,
+      "unite": "Mt ; %",
+      "annee": "2022",
+      "perimetre": "France (Eurostat)",
+      "sources": [
+        "https://agriculture.gouv.fr/gaspillage-alimentaire-des-nouvelles-donnees-pour-la-france"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 (ce sont des déchets, pas du gaspillage)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A39": {
+      "indicateur": "Pertes et gaspillage : tonnage, coût, émissions",
+      "valeurTexte": "10 Mt ; 16 Md€ ; 15,3 Mt CO2e (≈3 % des émissions)",
+      "valeurs": null,
+      "precision": null,
+      "unite": "divers",
+      "annee": "étude ADEME 2016",
+      "perimetre": "France, toute la chaîne",
+      "sources": [
+        "https://www.techniques-ingenieur.fr/actualite/articles/lademe-decortique-le-gaspillage-alimentaire-34277/"
+      ],
+      "fiabilite": "étude",
+      "verification": "arbitré V2 (probable, source secondaire)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A40": {
+      "indicateur": "Pertes et gaspillage par étape : production / transformation / distribution / consommation",
+      "valeurTexte": "32 / 21 / 14 / 33",
+      "valeurs": [
+        32,
+        21,
+        14,
+        33
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "étude ADEME 2016",
+      "perimetre": "France",
+      "sources": [
+        "https://www.techniques-ingenieur.fr/actualite/articles/lademe-decortique-le-gaspillage-alimentaire-34277/"
+      ],
+      "fiabilite": "étude",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A41": {
+      "indicateur": "Part des systèmes alimentaires dans les GES mondiaux",
+      "valeurTexte": "34 (18 Gt)",
+      "valeurs": [
+        34
+      ],
+      "precision": "18 Gt",
+      "unite": "%",
+      "annee": "2015",
+      "perimetre": "Monde (Crippa et al. 2021)",
+      "sources": [
+        "https://www.fao.org/newsroom/detail/Food-systems-account-for-more-than-one-third-of-global-greenhouse-gas-emissions"
+      ],
+      "fiabilite": "étude",
+      "verification": "vérifié V1 + arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A42": {
+      "indicateur": "Part de l'alimentation dans les GES mondiaux (périmètre jusqu'à la distribution)",
+      "valeurTexte": "26",
+      "valeurs": [
+        26
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "données 2010 (publ. 2018)",
+      "perimetre": "Monde (Poore & Nemecek)",
+      "sources": [
+        "https://ourworldindata.org/greenhouse-gas-emissions-food"
+      ],
+      "fiabilite": "étude",
+      "verification": "arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A43": {
+      "indicateur": "Part de l'élevage dans les GES mondiaux",
+      "valeurTexte": "14,5",
+      "valeurs": [
+        14.5
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "publ. 2013",
+      "perimetre": "Monde (FAO)",
+      "sources": [
+        "https://news.un.org/en/story/2013/09/450752"
+      ],
+      "fiabilite": "officielle",
+      "verification": "arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A44": {
+      "indicateur": "Part de la déforestation mondiale due à l'expansion agricole",
+      "valeurTexte": "près de 90",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "2021",
+      "perimetre": "Monde (FAO)",
+      "sources": [
+        "https://news.un.org/fr/story/2021/11/1108082"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A45": {
+      "indicateur": "Part de l'agriculture dans les émissions d'ammoniac",
+      "valeurTexte": "94",
+      "valeurs": [
+        94
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2021",
+      "perimetre": "France",
+      "sources": [
+        "https://librairie.ademe.fr/ged/5469/infographie-agriculture-pollution-air.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "A46": {
+      "indicateur": "UE : émissions agricoles de CH4 / N2O (part du total UE)",
+      "valeurTexte": "226 / 124 (66 % / 69 %)",
+      "valeurs": [
+        226,
+        124
+      ],
+      "precision": "66 % / 69 %",
+      "unite": "Mt CO2e",
+      "annee": "2024",
+      "perimetre": "UE27",
+      "sources": [
+        "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions-from-agriculture"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X01": {
+      "indicateur": "Part de l'agriculture dans l'eau consommée (non restituée ; 4,1 Md m³/an)",
+      "valeurTexte": "58",
+      "valeurs": [
+        58
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "moyenne 2010-2020",
+      "perimetre": "France",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-synthese-des-connaissances-en-2023"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X02": {
+      "indicateur": "Part de la consommation d'eau annuelle (tous usages) concentrée sur juin-août",
+      "valeurTexte": "≈60",
+      "valeurs": [
+        60
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "moyenne 2008-2019",
+      "perimetre": "France",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-synthese-des-connaissances-en-2023"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 (tous usages, pas la part agricole)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X03": {
+      "indicateur": "Part de l'agriculture dans les prélèvements d'eau (hors hydroélectricité)",
+      "valeurTexte": "7 à 12",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "2010-2020",
+      "perimetre": "France",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728881"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X04": {
+      "indicateur": "Prélèvements agricoles (dont plus de 90 % pour l'irrigation)",
+      "valeurTexte": "3,4",
+      "valeurs": [
+        3.4
+      ],
+      "precision": null,
+      "unite": "Md m³",
+      "annee": "2020",
+      "perimetre": "France métropolitaine",
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/7728881"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X05": {
+      "indicateur": "Surface irriguée",
+      "valeurTexte": "1,8 Mha (6,8 % de la SAU)",
+      "valeurs": [
+        1.8
+      ],
+      "precision": "6,8 % de la SAU",
+      "unite": "Mha / %",
+      "annee": "2020",
+      "perimetre": "France",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/lirrigation-des-surfaces-agricoles-evolution-entre-2010-et-2020"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X06": {
+      "indicateur": "Part du maïs dans la surface irriguée",
+      "valeurTexte": "38",
+      "valeurs": [
+        38
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2020",
+      "perimetre": "France",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/lirrigation-des-surfaces-agricoles-evolution-entre-2010-et-2020"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X07": {
+      "indicateur": "Hausse de la surface irrigable",
+      "valeurTexte": "+23",
+      "valeurs": [
+        23
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2010 → 2020",
+      "perimetre": "France (équipée, pas forcément irriguée)",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/lirrigation-des-surfaces-agricoles-evolution-entre-2010-et-2020"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X08": {
+      "indicateur": "Empreinte eau quotidienne d'un Français, dont alimentation",
+      "valeurTexte": "250 sur ≈500",
+      "valeurs": [
+        250,
+        500
+      ],
+      "precision": null,
+      "unite": "L/pers./jour",
+      "annee": "étude WWF 2025",
+      "perimetre": "France, eau visible + cachée",
+      "sources": [
+        "https://www.wwf.fr/sites/default/files/2026-07/Synthese-l-eau-que-nous-mangeons-2026.pdf"
+      ],
+      "fiabilite": "étude",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X09": {
+      "indicateur": "Empreinte eau du bœuf / du poulet",
+      "valeurTexte": "15 400 / 4 300",
+      "valeurs": [
+        15400,
+        4300
+      ],
+      "precision": null,
+      "unite": "L/kg",
+      "annee": "moyenne mondiale",
+      "perimetre": "Monde (eau verte + bleue + grise)",
+      "sources": [
+        "https://www.waterfootprint.org/time-for-action/what-can-consumers-do/"
+      ],
+      "fiabilite": "étude",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X10": {
+      "indicateur": "Consommation d'un réfrigérateur combiné 320 L / d'un congélateur 180 L",
+      "valeurTexte": "328 / 296",
+      "valeurs": [
+        328,
+        296
+      ],
+      "precision": null,
+      "unite": "kWh/an",
+      "annee": "guide ADEME déc. 2024",
+      "perimetre": "appareil type",
+      "sources": [
+        "https://librairie.ademe.fr/ged/9519/guide-comment-reduire-facture-electricite.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X11": {
+      "indicateur": "Consommation d'une plaque vitrocéramique / d'un four",
+      "valeurTexte": "178 / 133",
+      "valeurs": [
+        178,
+        133
+      ],
+      "precision": null,
+      "unite": "kWh/an",
+      "annee": "guide ADEME déc. 2024",
+      "perimetre": "appareil type",
+      "sources": [
+        "https://librairie.ademe.fr/ged/9519/guide-comment-reduire-facture-electricite.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X12": {
+      "indicateur": "Gaspillage alimentaire à domicile (part comestible)",
+      "valeurTexte": "19 kg/hab (1,3 Mt ; 34 % du gaspillage)",
+      "valeurs": null,
+      "precision": null,
+      "unite": "kg/hab/an",
+      "annee": "2024",
+      "perimetre": "France",
+      "sources": [
+        "https://www.statistiques.developpement-durable.gouv.fr/dechets-et-gaspillage-alimentaires-en-france-en-2024-le-gaspillage-domicile-toujours-preponderant"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 + arbitré V2",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X13": {
+      "indicateur": "Achats durables / bio en restauration collective (objectifs EGalim : 50 / 20)",
+      "valeurTexte": "31,1 / 12,1",
+      "valeurs": [
+        31.1,
+        12.1
+      ],
+      "precision": null,
+      "unite": "% des achats",
+      "annee": "achats 2025",
+      "perimetre": "≈50 000 cantines déclarantes",
+      "sources": [
+        "https://www.banquedesterritoires.fr/bio-et-produits-durables-les-declarations-des-cantines-bondissent-de-47-mais-les-objectifs-egalim"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1 (source secondaire ; bilan primaire 2024 : ≈30 / 11,8)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X14": {
+      "indicateur": "Gaspillage en restauration collective (mesuré)",
+      "valeurTexte": "95 (133 en 2019)",
+      "valeurs": [
+        95
+      ],
+      "precision": "133 en 2019",
+      "unite": "g/repas",
+      "annee": "2022",
+      "perimetre": "sites suivis (IFWC/ADEME)",
+      "sources": [
+        "https://pro.ardeche-guide.com/wp-content/uploads/2025/03/actions_antigaspi_hotel_restauration.pdf"
+      ],
+      "fiabilite": "étude",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X15": {
+      "indicateur": "Gaspillage en restaurant d'entreprise (pesées sur 10 jours)",
+      "valeurTexte": "27 à 66",
+      "valeurs": null,
+      "precision": null,
+      "unite": "g/couvert",
+      "annee": "≈2022",
+      "perimetre": "quelques sites",
+      "sources": [
+        "https://pro.ardeche-guide.com/wp-content/uploads/2025/03/actions_antigaspi_hotel_restauration.pdf"
+      ],
+      "fiabilite": "étude",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X16": {
+      "indicateur": "Gaspillage par déjeuner en cantine",
+      "valeurTexte": "150 à 200",
+      "valeurs": null,
+      "precision": null,
+      "unite": "g/repas",
+      "annee": "non daté",
+      "perimetre": "restauration collective",
+      "sources": [
+        "https://agirpourlatransition.ademe.fr/particuliers/bureau/bons-gestes/pause-cafe-pause-dejeuner-stop-gaspillages"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X17": {
+      "indicateur": "Repas livrés via les plateformes / emballages jetables par an",
+      "valeurTexte": "plus de 200 M / plus de 600 M",
+      "valeurs": null,
+      "precision": null,
+      "unite": "unités/an",
+      "annee": "2019",
+      "perimetre": "France",
+      "sources": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/Charte%20restauration%20livr%C3%A9e.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X18": {
+      "indicateur": "Croissance du marché de la livraison de repas",
+      "valeurTexte": "≈+20",
+      "valeurs": [
+        20
+      ],
+      "precision": null,
+      "unite": "%/an",
+      "annee": "2019-2021",
+      "perimetre": "France",
+      "sources": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/Charte%20restauration%20livr%C3%A9e.pdf"
+      ],
+      "fiabilite": "estimation",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X19": {
+      "indicateur": "Commandes livrées sans couverts : Deliveroo / Uber Eats",
+      "valeurTexte": "80 / 85-90",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "nov. 2021",
+      "perimetre": "déclaratif plateformes",
+      "sources": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/Charte%20restauration%20livr%C3%A9e.pdf"
+      ],
+      "fiabilite": "estimation",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X20": {
+      "indicateur": "Objectif de la charte : emballages sans plastique jetable",
+      "valeurTexte": "50 (2022) → 70 (2023)",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "2021",
+      "perimetre": "signataires volontaires",
+      "sources": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/Charte%20restauration%20livr%C3%A9e.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X21": {
+      "indicateur": "Alimentation dans l'empreinte carbone du tourisme intérieur (total 74,5 Mt)",
+      "valeurTexte": "7,9 Mt (10,6 %)",
+      "valeurs": [
+        7.9
+      ],
+      "precision": "10,6 %",
+      "unite": "Mt CO2e / %",
+      "annee": "2023",
+      "perimetre": "France",
+      "sources": [
+        "https://insee.fr/fr/statistiques/8983557"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié V1",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "X22": {
+      "indicateur": "Hébergement + achats + restauration dans l'empreinte du tourisme (méthode ADEME)",
+      "valeurTexte": "20 % de 118 Mt",
+      "valeurs": null,
+      "precision": null,
+      "unite": "%",
+      "annee": "2018",
+      "perimetre": "France (périmètre ≠ X21)",
+      "sources": [
+        "https://presse.ademe.fr/wp-content/uploads/2023/07/INFOPRESSE-TOURISME-DURABLE.pdf"
+      ],
+      "fiabilite": "officielle",
+      "verification": "collecté (non revérifié)",
+      "fichier": "E1_donnees_alimentation.csv"
+    },
+    "S01": {
+      "indicateur": "Repères PNNS : viande hors volaille / charcuterie (dès 11 ans comme adultes)",
+      "valeurTexte": "≤ 500 / ≤ 150",
+      "valeurs": null,
+      "precision": null,
+      "unite": "g/semaine",
+      "annee": "PNNS 4 (2019-2023, en vigueur)",
+      "perimetre": "France",
+      "sources": [
+        "https://www.sante.fr/limiter-la-viande-pour-preserver-sa-sante"
+      ],
+      "fiabilite": "https://www.sante.fr/node/1869525",
+      "verification": "officielle",
+      "fichier": "E2_donnees_sante.csv"
+    },
+    "S02": {
+      "indicateur": "Adultes dépassant 150 g de charcuterie/semaine",
+      "valeurTexte": "63 (plus de 6 sur 10)",
+      "valeurs": [
+        63
+      ],
+      "precision": "plus de 6 sur 10",
+      "unite": "%",
+      "annee": "2015 (Esteban 2014-2016)",
+      "perimetre": "France, 18-54 ans",
+      "sources": [
+        "https://www.santepubliquefrance.fr/presse/commencez-par-ameliorer-un-plat-que-vous-aimez-deja"
+      ],
+      "fiabilite": "https://santepubliquefrance.fr/content/download/186844/2320242",
+      "verification": "officielle",
+      "fichier": "E2_donnees_sante.csv"
+    },
+    "S03": {
+      "indicateur": "Adultes atteignant le repère légumes secs (≥ 2 fois/semaine)",
+      "valeurTexte": "moins de 2 sur 10 (Esteban)",
+      "valeurs": null,
+      "precision": null,
+      "unite": "≈ 23 (Baromètre 2021)",
+      "annee": "%",
+      "perimetre": "2015 / 2021",
+      "sources": [
+        "France, adultes (méthodes différentes)"
+      ],
+      "fiabilite": "https://www.santepubliquefrance.fr/index.php/nutrition-et-activite-physique/rapportsynthese/adequation-aux-nouvelles-recommandations-alimentaires-des-adultes-ages-de-18-a-54-ans-vivant-en",
+      "verification": "https://www.santepubliquefrance.fr/nutrition-et-activite-physique/article/frequences-nationales-et-regionales-de-consommations-alimentaires-par-rapport-aux-recommandations",
+      "fichier": "E2_donnees_sante.csv"
+    },
+    "S04": {
+      "indicateur": "Adultes atteignant 25 g de fibres/jour",
+      "valeurTexte": "13",
+      "valeurs": [
+        13
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "2015 (Esteban)",
+      "perimetre": "France, adultes",
+      "sources": [
+        "https://www.santepubliquefrance.fr/determinants-de-sante/nutrition-et-activite-physique/documents/rapport-synthese/etude-de-sante-sur-l-environnement-la-biosurveillance-l-activite-physique-et-la-nutrition-esteban-2014-2016-chapitre-consommations-alimentair"
+      ],
+      "fiabilite": "officielle",
+      "verification": "vérifié E2 (extrait SPF)",
+      "fichier": "E2_donnees_sante.csv"
+    },
+    "S05": {
+      "indicateur": "Adultes dépassant 500 g de viande hors volaille/semaine",
+      "valeurTexte": "28",
+      "valeurs": [
+        28
+      ],
+      "precision": null,
+      "unite": "%",
+      "annee": "probable INCA3 2017",
+      "perimetre": "France",
+      "sources": [
+        "https://www.reussir.fr/mangeons-nous-trop-de-viande"
+      ],
+      "fiabilite": "secondaire",
+      "verification": "INCERTAIN, source primaire à retrouver",
+      "fichier": "E2_donnees_sante.csv"
+    },
+    "S06": {
+      "indicateur": "Décès prématurés évitables par an avec le régime santé planétaire",
+      "valeurTexte": "jusqu'à 15 millions",
+      "valeurs": null,
+      "precision": null,
+      "unite": "décès/an",
+      "annee": "EAT-Lancet 2025",
+      "perimetre": "Monde",
+      "sources": [
+        "https://www.cirad.fr/en/press-area/press-releases/2025/new-report-on-healthy-sustainable-and-just-food-systems"
+      ],
+      "fiabilite": "https://hsph.harvard.edu/news/this-dietary-pattern-could-save-lives-and-the-planet/",
+      "verification": "étude",
+      "fichier": "E2_donnees_sante.csv"
+    }
+  }
+}

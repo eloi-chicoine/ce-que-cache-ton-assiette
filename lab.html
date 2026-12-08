@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Banc d'essai des dataviz</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <style>
+      .lab-barre { position: sticky; top: 0; z-index: 10; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+        padding: 12px var(--margin); background: var(--ink); color: var(--paper); font-size: 14px; }
+      .lab-barre input[type='range'] { width: min(420px, 60vw); }
+    </style>
+    <script src="vendor/gsap.min.js" defer></script>
+  </head>
+  <body>
+    <!-- Usage : lab.html?dv=01-constat → charge js/dataviz/dataviz-01-constat.js.
+         Le curseur fait avancer la timeline comme le ferait le scroll (scrub). -->
+    <div class="lab-barre">
+      <strong id="lab-nom">—</strong>
+      <label>Progression <input id="lab-scrub" type="range" min="0" max="1" step="0.001" value="1" /></label>
+      <button id="lab-jouer" type="button">Jouer</button>
+    </div>
+    <main class="scene" id="lab-scene"></main>
+
+    <script type="module">
+      import { chargerDonnees } from './js/lib/data.js';
+
+      const nom = new URLSearchParams(location.search).get('dv');
+      const scene = document.getElementById('lab-scene');
+      document.getElementById('lab-nom').textContent = nom ?? 'ajouter ?dv=XX-nom à l’adresse';
+
+      if (nom) {
+        await new Promise((ok) => window.addEventListener('DOMContentLoaded', ok, { once: true }));
+        const [module, data] = await Promise.all([import(`./js/dataviz/dataviz-${nom}.js`), chargerDonnees()]);
+        const noeuds = module.render(scene, data);
+        const tl = module.timeline(window.gsap, noeuds, { reduced: false });
+        const curseur = document.getElementById('lab-scrub');
+        tl.progress(1);
+        curseur.addEventListener('input', () => tl.progress(Number(curseur.value)));
+        document.getElementById('lab-jouer').addEventListener('click', () => tl.restart());
+      }
+    </script>
+  </body>
+</html>
