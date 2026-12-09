@@ -5,7 +5,10 @@ const formats = new Map();
 /** 66.6 → « 66,6 » ; 2.02 → « 2,02 ». */
 export function nombre(valeur, decimales = 0) {
   if (!formats.has(decimales)) {
-    formats.set(decimales, new Intl.NumberFormat('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }));
+    formats.set(
+      decimales,
+      new Intl.NumberFormat('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }),
+    );
   }
   return formats.get(decimales).format(valeur);
 }

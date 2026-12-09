@@ -100,17 +100,30 @@ export function render(conteneur, data) {
 
   const frise = [];
   for (let x = FRISE.debut, i = 0; x < LARGEUR; x += FRISE.morceau - 14, i++) {
-    frise.push(bandePapier(svg, {
-      x, y: FRISE.y, largeur: Math.min(FRISE.morceau, LARGEUR - x), hauteur: FRISE.hauteur,
-      couleur: 'var(--paper-2, #ebe3d4)', graine: 100 + i, boutsDechires: true, classe: 'dv-climat__frise',
-    }));
+    frise.push(
+      bandePapier(svg, {
+        x,
+        y: FRISE.y,
+        largeur: Math.min(FRISE.morceau, LARGEUR - x),
+        hauteur: FRISE.hauteur,
+        couleur: 'var(--paper-2, #ebe3d4)',
+        graine: 100 + i,
+        boutsDechires: true,
+        classe: 'dv-climat__frise',
+      }),
+    );
   }
 
   const etapes = ETAPES.map((e, i) => {
     const valeur = a09.valeurs[e.indice];
     const bande = bandePapier(svg, {
-      x: e.x, y: BANDE.y, largeur: valeur * PX_PAR_POINT, hauteur: BANDE.hauteur,
-      couleur: e.couleur ?? 'var(--neutre)', graine: 10 + i, classe: 'dv-climat__bande',
+      x: e.x,
+      y: BANDE.y,
+      largeur: valeur * PX_PAR_POINT,
+      hauteur: BANDE.hauteur,
+      couleur: e.couleur ?? 'var(--neutre)',
+      graine: 10 + i,
+      classe: 'dv-climat__bande',
     });
     bande.dataset.valeur = valeur;
 
@@ -124,7 +137,14 @@ export function render(conteneur, data) {
       <p class="dv-climat__valeur"><span class="dv-climat__nombre">${nombre(valeur, 1)}</span>&nbsp;%</p>
       <p class="dv-climat__libelle">${e.libelle}</p>`;
     piste.append(bloc);
-    return { ...e, valeur, bande, bloc, nombre: bloc.querySelector('.dv-climat__nombre'), libelle: bloc.querySelector('.dv-climat__libelle') };
+    return {
+      ...e,
+      valeur,
+      bande,
+      bloc,
+      nombre: bloc.querySelector('.dv-climat__nombre'),
+      libelle: bloc.querySelector('.dv-climat__libelle'),
+    };
   });
 
   // 2. Objets en papier
@@ -153,7 +173,10 @@ export function render(conteneur, data) {
   // 4. Source et périmètre
   noteSource(
     figure.querySelector('figcaption'),
-    [{ donnee: a09, sujet: 'Source' }, { donnee: a05, sujet: 'Méthane' }],
+    [
+      { donnee: a09, sujet: 'Source' },
+      { donnee: a05, sujet: 'Méthane' },
+    ],
     `Part de chaque étape dans l'empreinte carbone de l'alimentation en France (${total} Mt CO2e).`,
   );
 
@@ -179,18 +202,26 @@ export function timeline(gsap, n, { reduced = false, largeurVue = window.innerWi
 
   // État de départ : rien sur la table
   gsap.set(n.frise, { opacity: 0, y: -14 });
-  gsap.set(n.objets.map((o) => o.img), { opacity: 0, y: -40, transformOrigin: '50% 100%' });
+  gsap.set(
+    n.objets.map((o) => o.img),
+    { opacity: 0, y: -40, transformOrigin: '50% 100%' },
+  );
   gsap.set(n.nuages, { opacity: 0, scale: 0.4 });
-  gsap.set(n.etapes.map((e) => e.bande), { scaleX: 0, transformOrigin: '0% 50%' });
-  gsap.set(n.etapes.map((e) => e.bloc), { opacity: 0 });
+  gsap.set(
+    n.etapes.map((e) => e.bande),
+    { scaleX: 0, transformOrigin: '0% 50%' },
+  );
+  gsap.set(
+    n.etapes.map((e) => e.bloc),
+    { opacity: 0 },
+  );
   gsap.set(n.noteMethane, { opacity: 0 });
 
   // Frise : chaque morceau se pose juste avant d'entrer dans le champ de vision (on ne voit jamais sa fin)
   n.frise.forEach((morceau, i) => {
     const x = FRISE.debut + i * (FRISE.morceau - 14);
     const t = quand(x, 1.05, i * 0.15);
-    tl.to(morceau, { opacity: 1, y: 0, duration: 0.25, ease: stopEase(0.25) }, t)
-      .add(jitter(gsap, morceau, 0.25), t);
+    tl.to(morceau, { opacity: 1, y: 0, duration: 0.25, ease: stopEase(0.25) }, t).add(jitter(gsap, morceau, 0.25), t);
   });
 
   // Étapes : l'objet se pose, la bande se déroule, le chiffre compte, le libellé apparaît
@@ -201,21 +232,33 @@ export function timeline(gsap, n, { reduced = false, largeurVue = window.innerWi
       .add(jitter(gsap, objets, 0.33), t)
       .to(e.bande, { scaleX: 1, duration: 0.6, ease: stopEase(0.6) }, t + 0.2)
       .to(e.bloc, { opacity: 1, duration: 0.15 }, t + 0.2)
-      .fromTo(e.nombre, { textContent: 0 }, {
-        textContent: e.valeur, duration: 0.6, ease: 'power2.out',
-        modifiers: { textContent: (v) => nombre(Number(v), 1) },
-      }, t + 0.2);
+      .fromTo(
+        e.nombre,
+        { textContent: 0 },
+        {
+          textContent: e.valeur,
+          duration: 0.6,
+          ease: 'power2.out',
+          modifiers: { textContent: (v) => nombre(Number(v), 1) },
+        },
+        t + 0.2,
+      );
   });
 
   // Méthane, au-dessus du champ
   const tm = quand(560, 0.7, 1);
-  tl.to(n.nuages, { opacity: 1, scale: 1, duration: 0.33, ease: stopEase(0.33), stagger: 0.1 }, tm)
-    .to(n.noteMethane, { opacity: 1, duration: 0.2 }, tm + 0.3);
+  tl.to(n.nuages, { opacity: 1, scale: 1, duration: 0.33, ease: stopEase(0.33), stagger: 0.1 }, tm).to(
+    n.noteMethane,
+    { opacity: 1, duration: 0.2 },
+    tm + 0.3,
+  );
 
   // Assiette en fin de piste
   const ta = quand(2800, 0.85, ETAPES.length);
-  tl.to(objetsDe('fin'), { opacity: 1, y: 0, duration: 0.33, ease: stopEase(0.33) }, ta)
-    .add(jitter(gsap, objetsDe('fin'), 0.33), ta);
+  tl.to(objetsDe('fin'), { opacity: 1, y: 0, duration: 0.33, ease: stopEase(0.33) }, ta).add(
+    jitter(gsap, objetsDe('fin'), 0.33),
+    ta,
+  );
 
   return tl.set({}, {}, D);
 }
@@ -233,38 +276,81 @@ export function vie(gsap, n, { reduced = false } = {}) {
   n.etapes.forEach((e) => ajouter(e.bande, fremissement(gsap, [e.bande])));
 
   // Vache : balancement de broutage (en attendant les pièces tête / queue)
-  ajouter(objet('vache'), gsap.timeline({ repeat: -1, paused: true, repeatRefresh: true })
-    .to(objet('vache'), { rotation: () => r(-1.5, 1.5), duration: 0.5, ease: 'steps(2)', transformOrigin: '40% 100%' })
-    .to(objet('vache'), { rotation: 0, duration: 0.5, ease: 'steps(2)' }));
+  ajouter(
+    objet('vache'),
+    gsap
+      .timeline({ repeat: -1, paused: true, repeatRefresh: true })
+      .to(objet('vache'), {
+        rotation: () => r(-1.5, 1.5),
+        duration: 0.5,
+        ease: 'steps(2)',
+        transformOrigin: '40% 100%',
+      })
+      .to(objet('vache'), { rotation: 0, duration: 0.5, ease: 'steps(2)' }),
+  );
 
   // Camion : la caisse tressaute
-  ajouter(objet('camion'), gsap.timeline({ repeat: -1, paused: true, repeatRefresh: true })
-    .to(objet('camion'), { y: () => r(-1.5, 0), x: () => r(-1, 1), duration: 0.17, ease: 'steps(1)' })
-    .to(objet('camion'), { y: 0, x: 0, duration: 0.17, ease: 'steps(1)' }));
+  ajouter(
+    objet('camion'),
+    gsap
+      .timeline({ repeat: -1, paused: true, repeatRefresh: true })
+      .to(objet('camion'), { y: () => r(-1.5, 0), x: () => r(-1, 1), duration: 0.17, ease: 'steps(1)' })
+      .to(objet('camion'), { y: 0, x: 0, duration: 0.17, ease: 'steps(1)' }),
+  );
 
   // Nuages de méthane : montent et gonflent (remplacé par la Lottie)
-  n.nuages.forEach((nuage, i) => ajouter(nuage, gsap.timeline({ repeat: -1, yoyo: true, paused: true, delay: i * 0.3 })
-    .to(nuage, { y: -10 - i * 3, scale: 1.06, duration: 1.2, ease: 'steps(6)' })));
+  n.nuages.forEach((nuage, i) =>
+    ajouter(
+      nuage,
+      gsap
+        .timeline({ repeat: -1, yoyo: true, paused: true, delay: i * 0.3 })
+        .to(nuage, { y: -10 - i * 3, scale: 1.06, duration: 1.2, ease: 'steps(6)' }),
+    ),
+  );
 
   // Fumée de l'usine et vapeur de la casserole : bouffées de papier qui montent
   n.figure.querySelectorAll('.dv-climat__fumee').forEach((calque) => {
-    [...calque.children].forEach((b, k) => ajouter(calque, gsap.timeline({ repeat: -1, paused: true, delay: k * 0.6 })
-      .fromTo(b, { opacity: 0, y: 0, scale: 0.5 }, { opacity: 1, y: -25, scale: 0.8, duration: 0.6, ease: 'steps(7)' })
-      .to(b, { opacity: 0, y: -55, scale: 1.1, duration: 0.6, ease: 'steps(7)' })));
+    [...calque.children].forEach((b, k) =>
+      ajouter(
+        calque,
+        gsap
+          .timeline({ repeat: -1, paused: true, delay: k * 0.6 })
+          .fromTo(
+            b,
+            { opacity: 0, y: 0, scale: 0.5 },
+            { opacity: 1, y: -25, scale: 0.8, duration: 0.6, ease: 'steps(7)' },
+          )
+          .to(b, { opacity: 0, y: -55, scale: 1.1, duration: 0.6, ease: 'steps(7)' }),
+      ),
+    );
   });
 
   // Le reste respire très légèrement (sera remplacé par les animations de pièces séparées)
   ['panier', 'trajet', 'usine', 'cuisiniere', 'assiette', 'champ'].forEach((cle) => {
     const img = objet(cle);
-    ajouter(img, gsap.timeline({ repeat: -1, paused: true, repeatRefresh: true })
-      .to(img, { rotation: () => r(-0.6, 0.6), duration: 0.5, ease: 'steps(1)', transformOrigin: '50% 100%' }));
+    ajouter(
+      img,
+      gsap
+        .timeline({ repeat: -1, paused: true, repeatRefresh: true })
+        .to(img, { rotation: () => r(-0.6, 0.6), duration: 0.5, ease: 'steps(1)', transformOrigin: '50% 100%' }),
+    );
   });
 
   // Pause hors de l'écran : seules les boucles visibles tournent
-  const io = new IntersectionObserver((entrees) => {
-    entrees.forEach((en) => boucles.filter((b) => b.cible === en.target).forEach((b) => (en.isIntersecting ? b.tl.play() : b.tl.pause())));
-  }, { rootMargin: '0px 200px' });
+  const io = new IntersectionObserver(
+    (entrees) => {
+      entrees.forEach((en) =>
+        boucles.filter((b) => b.cible === en.target).forEach((b) => (en.isIntersecting ? b.tl.play() : b.tl.pause())),
+      );
+    },
+    { rootMargin: '0px 200px' },
+  );
   boucles.forEach((b) => io.observe(b.cible));
 
-  return { detruire() { io.disconnect(); boucles.forEach((b) => b.tl.kill()); } };
+  return {
+    detruire() {
+      io.disconnect();
+      boucles.forEach((b) => b.tl.kill());
+    },
+  };
 }

@@ -57,18 +57,30 @@ export function cheminBande({ x, y, largeur, hauteur, graine, amplitude = 1.6, p
  * un seul est visible à la fois ; les alterner donne le « frémissement » du stop-motion
  * sans jamais changer la longueur.
  */
-export function bandePapier(parent, { x, y, largeur, hauteur, couleur, graine, variantes = 3, boutsDechires = false, classe = '' }) {
+export function bandePapier(
+  parent,
+  { x, y, largeur, hauteur, couleur, graine, variantes = 3, boutsDechires = false, classe = '' },
+) {
   const groupe = el('g', { class: `papier ${classe}`.trim() }, parent);
   const frange = 2.5;
   for (let v = 0; v < variantes; v++) {
     const g = el('g', { class: 'papier__variante', opacity: v === 0 ? 1 : 0 }, groupe);
     const contourFrange = cheminBande({
-      x, y: y - frange, largeur, hauteur: hauteur + frange * 2,
-      graine: graine * 7 + v * 13 + 1, amplitude: 2.2, boutsDechires,
+      x,
+      y: y - frange,
+      largeur,
+      hauteur: hauteur + frange * 2,
+      graine: graine * 7 + v * 13 + 1,
+      amplitude: 2.2,
+      boutsDechires,
     });
     el('path', { d: contourFrange, fill: 'var(--shadow)', transform: 'translate(3 3)' }, g);
     el('path', { d: contourFrange, fill: 'var(--fringe)' }, g);
-    el('path', { d: cheminBande({ x, y, largeur, hauteur, graine: graine * 7 + v * 13 + 2, boutsDechires }), fill: couleur }, g);
+    el(
+      'path',
+      { d: cheminBande({ x, y, largeur, hauteur, graine: graine * 7 + v * 13 + 2, boutsDechires }), fill: couleur },
+      g,
+    );
   }
   return groupe;
 }

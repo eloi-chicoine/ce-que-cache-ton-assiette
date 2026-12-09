@@ -5,16 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Banc d'essai des dataviz</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;500&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;500&display=swap"
+    />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/scenes/climat.css" />
     <style>
-      body { overflow-x: hidden; }
-      .lab-barre { position: sticky; top: 0; z-index: 10; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
-        padding: 12px 20px; background: var(--ink); color: var(--paper); font-size: 14px; }
-      .lab-barre input[type='range'] { width: min(420px, 60vw); }
-      .lab-vue { overflow: hidden; padding: 24px 0; }
+      body {
+        overflow-x: hidden;
+      }
+      .lab-barre {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 14px;
+      }
+      .lab-barre input[type='range'] {
+        width: min(420px, 60vw);
+      }
+      .lab-vue {
+        overflow: hidden;
+        padding: 24px 0;
+      }
     </style>
     <script src="vendor/gsap.min.js" defer></script>
   </head>
@@ -63,7 +84,15 @@
         curseur.addEventListener('input', () => allerA(Number(curseur.value)));
         document.getElementById('lab-jouer').addEventListener('click', () => {
           const etat = { p: 0 };
-          window.gsap.to(etat, { p: 1, duration: 12, ease: 'none', onUpdate: () => { curseur.value = etat.p; allerA(etat.p); } });
+          window.gsap.to(etat, {
+            p: 1,
+            duration: 12,
+            ease: 'none',
+            onUpdate: () => {
+              curseur.value = etat.p;
+              allerA(etat.p);
+            },
+          });
         });
         window.__lab = { allerA, tl, noeuds };
       }

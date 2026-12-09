@@ -7,11 +7,15 @@
 }
 
 @media (min-width: 768px) {
-  .dv-climat { --s: 0.8; }
+  .dv-climat {
+    --s: 0.8;
+  }
 }
 
 @media (min-width: 1280px) {
-  .dv-climat { --s: 1; }
+  .dv-climat {
+    --s: 1;
+  }
 }
 
 .dv-climat__piste {
@@ -26,7 +30,6 @@
   width: 100%;
   height: 100%;
 }
-
 
 .dv-climat__objet {
   position: absolute;
@@ -68,9 +71,20 @@
   color: var(--ink);
 }
 
-.dv-climat__source { max-width: 72ch; }
+.dv-climat__source {
+  max-width: 72ch;
+}
 
 /* À faire : version verticale de la piste pour prefers-reduced-motion (cahier §2). */
 
-.dv-climat__fumee { position: absolute; pointer-events: none; }
-.dv-climat__bouffee { position: absolute; inset: 0 auto auto 0; width: 100%; height: auto; opacity: 0; }
+.dv-climat__fumee {
+  position: absolute;
+  pointer-events: none;
+}
+.dv-climat__bouffee {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+}
