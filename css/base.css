@@ -102,3 +102,62 @@ body::after {
     scroll-behavior: auto;
   }
 }
+
+/* Titres en lettres-papiers (cahier §3, tokens §3) */
+.titre-papier-h {
+  margin: 0;
+  line-height: 0;
+}
+
+.titre-papier {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: calc(var(--tile-size) * 9);
+}
+
+.titre-papier__tuile {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  rotate: var(--repos, 0deg);
+}
+
+.titre-papier__fond {
+  position: absolute;
+  inset: 0;
+  background: center / 100% 100% no-repeat;
+  rotate: var(--fond-rot, 0deg);
+  filter: drop-shadow(var(--tile-shadow));
+}
+
+.titre-papier__tuile--accent .titre-papier__fond {
+  background-image: url('../assets/img/tuiles/accent.webp');
+}
+.titre-papier__tuile--climat .titre-papier__fond {
+  background-image: url('../assets/img/tuiles/climat.webp');
+}
+.titre-papier__tuile--eau .titre-papier__fond {
+  background-image: url('../assets/img/tuiles/eau.webp');
+}
+.titre-papier__tuile--sante .titre-papier__fond {
+  background-image: url('../assets/img/tuiles/sante.webp');
+}
+.titre-papier__tuile--neutre .titre-papier__fond {
+  background-image: url('../assets/img/tuiles/neutre.webp');
+}
+.titre-papier__tuile--encre .titre-papier__fond {
+  background-image: url('../assets/img/tuiles/encre.webp');
+}
+
+.titre-papier__lettre {
+  position: relative;
+  font: 900 var(--tile-letter) / 1 var(--font-serif);
+  font-variation-settings: 'SOFT' 0;
+  color: var(--white);
+}
+
+.titre-papier__espace {
+  width: calc(var(--tile-size) * 0.4);
+}

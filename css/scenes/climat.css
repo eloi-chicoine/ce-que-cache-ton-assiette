@@ -18,6 +18,13 @@
   }
 }
 
+/* Écrans peu hauts : la piste et sa note de source tiennent dans la hauteur de l'écran */
+@media (min-width: 1280px) and (max-height: 1000px) {
+  .dv-climat {
+    --s: 0.82;
+  }
+}
+
 .dv-climat__piste {
   position: relative;
   width: calc(var(--piste-l) * var(--s) * 1px);
@@ -87,4 +94,19 @@
   width: 100%;
   height: auto;
   opacity: 0;
+}
+
+.dv-climat__titre {
+  position: absolute;
+}
+.dv-climat__objet img,
+.dv-climat__bouffee img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dv-climat__piece {
+  position: absolute;
+  display: block;
+  height: auto;
 }
