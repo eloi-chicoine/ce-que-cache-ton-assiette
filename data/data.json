@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-08",
+  "genere": "2026-12-10",
   "utilisees": [
     "A01",
     "A02",
@@ -7,6 +7,7 @@
     "A05",
     "A09",
     "A17",
+    "A26",
     "A31",
     "A41",
     "X01",
@@ -465,7 +466,10 @@
     "A26": {
       "indicateur": "Part du transport dans l'impact d'un produit",
       "valeurTexte": "6 à 14",
-      "valeurs": null,
+      "valeurs": [
+        6,
+        14
+      ],
       "precision": null,
       "unite": "%",
       "annee": "Agribalyse 3.2 (nov. 2024)",
@@ -846,7 +850,10 @@
     "X03": {
       "indicateur": "Part de l'agriculture dans les prélèvements d'eau (hors hydroélectricité)",
       "valeurTexte": "7 à 12",
-      "valeurs": null,
+      "valeurs": [
+        7,
+        12
+      ],
       "precision": null,
       "unite": "%",
       "annee": "2010-2020",
@@ -1051,7 +1058,10 @@
     "X15": {
       "indicateur": "Gaspillage en restaurant d'entreprise (pesées sur 10 jours)",
       "valeurTexte": "27 à 66",
-      "valeurs": null,
+      "valeurs": [
+        27,
+        66
+      ],
       "precision": null,
       "unite": "g/couvert",
       "annee": "≈2022",
@@ -1066,7 +1076,10 @@
     "X16": {
       "indicateur": "Gaspillage par déjeuner en cantine",
       "valeurTexte": "150 à 200",
-      "valeurs": null,
+      "valeurs": [
+        150,
+        200
+      ],
       "precision": null,
       "unite": "g/repas",
       "annee": "non daté",

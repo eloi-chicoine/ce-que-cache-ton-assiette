@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'data', 'src');
 
 // Données affichées sur le site : à tenir à jour quand une dataviz en ajoute une.
-const UTILISEES = ['A01', 'A02', 'A03', 'A05', 'A09', 'A17', 'A31', 'A41', 'X01', 'X08', 'X13', 'X21', 'S02', 'S04'];
+const UTILISEES = ['A01', 'A02', 'A03', 'A05', 'A09', 'A17', 'A26', 'A31', 'A41', 'X01', 'X08', 'X13', 'X21', 'S02', 'S04'];
 
 /** Découpe une ligne CSV (séparateur « ; », champs entre guillemets possibles). */
 function parseLigne(ligne) {
@@ -41,9 +41,10 @@ function parseValeur(brut) {
   let texte = brut;
   const paren = texte.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
   if (paren) { texte = paren[1]; precision = paren[2]; }
-  // Séparateurs admis : « / » (série) et « sur » (part d'un total, ex. « 250 sur ≈500 »).
+  // Séparateurs admis : « / » (série), « sur » (part d'un total, ex. « 250 sur ≈500 »)
+  // et « à » (fourchette, ex. « 6 à 14 » → [6, 14]).
   // Un « ≈ » et une unité collée au nombre (« 7,9 Mt ») sont tolérés.
-  const morceaux = texte.split(/ \/ | sur /).map((m) => m.replace(/\s/g, '').replace(/^≈/, ''));
+  const morceaux = texte.split(/ \/ | sur | à /).map((m) => m.replace(/\s/g, '').replace(/^≈/, ''));
   const nombre = /^([-+]?\d+(?:,\d+)?)[A-Za-z%]*$/;
   if (!morceaux.every((m) => nombre.test(m))) return { valeurs: null, precision: null };
   return { valeurs: morceaux.map((m) => Number(m.match(nombre)[1].replace(',', '.'))), precision };

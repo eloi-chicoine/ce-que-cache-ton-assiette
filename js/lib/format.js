@@ -26,6 +26,7 @@ const ORGANISMES = [
   ['sante.fr', 'Santé publique France (PNNS)'],
   ['banquedesterritoires.fr', 'Banque des Territoires'],
   ['hautconseilclimat.fr', 'Haut Conseil pour le climat'],
+  ['notre-environnement.gouv.fr', 'ADEME / SDES, notre-environnement'],
 ];
 
 export function organisme(url) {
@@ -34,7 +35,7 @@ export function organisme(url) {
 }
 
 /**
- * Remplit un <figcaption> : « Source : Organisme (année, périmètre) · Sujet : Organisme (…) ».
+ * Remplit un <figcaption> : « Source : Organisme, année, périmètre · Sujet : Organisme, … ».
  * @param {HTMLElement} el
  * @param {Array<object|{donnee: object, sujet: string}>} entrees  entrées de data.json,
  *        éventuellement avec un sujet (« Méthane ») quand plusieurs données sont citées
@@ -50,7 +51,7 @@ export function noteSource(el, entrees, intro = '') {
     lien.textContent = organisme(d.sources[0]);
     lien.rel = 'noopener';
     if (i) el.append(' · ');
-    el.append(`${entree.sujet ?? 'Source'} : `, lien, ` (${d.annee}, ${d.perimetre})`);
+    el.append(`${entree.sujet ?? 'Source'}\u00a0: `, lien, `, ${d.annee}, ${d.perimetre}`);
   });
   el.append('.');
 }
