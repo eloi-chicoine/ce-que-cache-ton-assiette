@@ -21,10 +21,17 @@ export function titrePapier(h2, { couleur = 'accent', graine = 1 } = {}) {
   tuiles.className = 'titre-papier';
   tuiles.setAttribute('aria-hidden', 'true');
 
+  // Les tuiles d'un même mot restent groupées : le titre ne se coupe qu'entre les mots.
+  let mot = null;
   for (const car of texte.toLocaleUpperCase('fr-FR')) {
     if (car === ' ') {
       tuiles.append(Object.assign(document.createElement('span'), { className: 'titre-papier__espace' }));
+      mot = null;
       continue;
+    }
+    if (!mot) {
+      mot = Object.assign(document.createElement('span'), { className: 'titre-papier__mot' });
+      tuiles.append(mot);
     }
     const ponctuation = !/\p{L}|\p{N}/u.test(car);
     const tuile = document.createElement('span');
@@ -32,7 +39,7 @@ export function titrePapier(h2, { couleur = 'accent', graine = 1 } = {}) {
     tuile.style.setProperty('--fond-rot', `${ORIENTATIONS[Math.floor(rnd() * 4)]}deg`);
     tuile.style.setProperty('--repos', `${(rnd() * 4 - 2).toFixed(1)}deg`);
     tuile.innerHTML = `<span class="titre-papier__fond"></span><span class="titre-papier__lettre">${car}</span>`;
-    tuiles.append(tuile);
+    mot.append(tuile);
   }
 
   const lu = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: texte });

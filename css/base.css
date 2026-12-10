@@ -112,7 +112,12 @@ body::after {
 .titre-papier {
   display: inline-flex;
   flex-wrap: wrap;
-  max-width: calc(var(--tile-size) * 9);
+  row-gap: 4px;
+}
+
+.titre-papier__mot {
+  display: inline-flex;
+  flex-wrap: nowrap;
 }
 
 .titre-papier__tuile {

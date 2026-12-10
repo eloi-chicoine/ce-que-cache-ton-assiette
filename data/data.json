@@ -7,6 +7,10 @@
     "A05",
     "A09",
     "A17",
+    "A18",
+    "A19",
+    "A20",
+    "A21",
     "A26",
     "A31",
     "A41",
@@ -15,7 +19,9 @@
     "X13",
     "X21",
     "S02",
-    "S04"
+    "S04",
+    "S01",
+    "S03"
   ],
   "donnees": {
     "A01": {
@@ -1194,10 +1200,11 @@
       "annee": "PNNS 4 (2019-2023, en vigueur)",
       "perimetre": "France",
       "sources": [
-        "https://www.sante.fr/limiter-la-viande-pour-preserver-sa-sante"
+        "https://www.sante.fr/limiter-la-viande-pour-preserver-sa-sante",
+        "https://www.sante.fr/node/1869525"
       ],
-      "fiabilite": "https://www.sante.fr/node/1869525",
-      "verification": "officielle",
+      "fiabilite": "officielle",
+      "verification": "vérifié E2",
       "fichier": "E2_donnees_sante.csv"
     },
     "S02": {
@@ -1211,25 +1218,27 @@
       "annee": "2015 (Esteban 2014-2016)",
       "perimetre": "France, 18-54 ans",
       "sources": [
-        "https://www.santepubliquefrance.fr/presse/commencez-par-ameliorer-un-plat-que-vous-aimez-deja"
+        "https://www.santepubliquefrance.fr/presse/commencez-par-ameliorer-un-plat-que-vous-aimez-deja",
+        "https://santepubliquefrance.fr/content/download/186844/2320242"
       ],
-      "fiabilite": "https://santepubliquefrance.fr/content/download/186844/2320242",
-      "verification": "officielle",
+      "fiabilite": "officielle",
+      "verification": "vérifié E2 + arbitré (synthèse Esteban : environ 40 % sous le seuil ; le 83 % de l'infographie = acides gras saturés)",
       "fichier": "E2_donnees_sante.csv"
     },
     "S03": {
       "indicateur": "Adultes atteignant le repère légumes secs (≥ 2 fois/semaine)",
-      "valeurTexte": "moins de 2 sur 10 (Esteban)",
+      "valeurTexte": "moins de 2 sur 10 (Esteban) ; ≈ 23 (Baromètre 2021)",
       "valeurs": null,
       "precision": null,
-      "unite": "≈ 23 (Baromètre 2021)",
-      "annee": "%",
-      "perimetre": "2015 / 2021",
+      "unite": "%",
+      "annee": "2015 / 2021",
+      "perimetre": "France, adultes (méthodes différentes)",
       "sources": [
-        "France, adultes (méthodes différentes)"
+        "https://www.santepubliquefrance.fr/index.php/nutrition-et-activite-physique/rapportsynthese/adequation-aux-nouvelles-recommandations-alimentaires-des-adultes-ages-de-18-a-54-ans-vivant-en",
+        "https://www.santepubliquefrance.fr/nutrition-et-activite-physique/article/frequences-nationales-et-regionales-de-consommations-alimentaires-par-rapport-aux-recommandations"
       ],
-      "fiabilite": "https://www.santepubliquefrance.fr/index.php/nutrition-et-activite-physique/rapportsynthese/adequation-aux-nouvelles-recommandations-alimentaires-des-adultes-ages-de-18-a-54-ans-vivant-en",
-      "verification": "https://www.santepubliquefrance.fr/nutrition-et-activite-physique/article/frequences-nationales-et-regionales-de-consommations-alimentaires-par-rapport-aux-recommandations",
+      "fiabilite": "officielle",
+      "verification": "vérifié E2 (extraits SPF)",
       "fichier": "E2_donnees_sante.csv"
     },
     "S04": {
@@ -1275,10 +1284,11 @@
       "annee": "EAT-Lancet 2025",
       "perimetre": "Monde",
       "sources": [
-        "https://www.cirad.fr/en/press-area/press-releases/2025/new-report-on-healthy-sustainable-and-just-food-systems"
+        "https://www.cirad.fr/en/press-area/press-releases/2025/new-report-on-healthy-sustainable-and-just-food-systems",
+        "https://hsph.harvard.edu/news/this-dietary-pattern-could-save-lives-and-the-planet/"
       ],
-      "fiabilite": "https://hsph.harvard.edu/news/this-dietary-pattern-could-save-lives-and-the-planet/",
-      "verification": "étude",
+      "fiabilite": "étude",
+      "verification": "vérifié E2",
       "fichier": "E2_donnees_sante.csv"
     }
   }

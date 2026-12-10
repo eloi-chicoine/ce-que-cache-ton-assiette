@@ -8,67 +8,43 @@
       name="description"
       content="Ce que cache ton assiette compte, pour la planète et pour toi : climat, eau et santé, en données. Projet étudiant BUT MMI."
     />
+    <meta
+      name="claude:search"
+      content="Site de visualisation de données animé au défilement sur l'impact de l'alimentation : climat, eau et santé. Univers en papier découpé vu du dessus, animé en stop-motion : piste horizontale du champ à l'assiette, question avec feuille qui se déchire, verres d'eau, barres de repères santé, nuage de points sur nappe vichy, simulateur de repas. Récit de données, scrollytelling."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Instrument+Sans:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="vendor/lenis.css" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/scenes/site.css" />
     <link rel="stylesheet" href="css/scenes/question.css" />
     <link rel="stylesheet" href="css/scenes/climat.css" />
     <script src="vendor/gsap.min.js" defer></script>
     <script src="vendor/ScrollTrigger.min.js" defer></script>
     <script src="vendor/lenis.min.js" defer></script>
-    <script src="vendor/lottie_light.min.js" defer></script>
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
+    <a class="evitement" href="#constat">Aller au contenu</a>
     <main>
-      <!-- Une section par scène (cahier de conception §4). Les titres réels sont des <h2>,
-           les tuiles de papier qui les dessinent sont en aria-hidden. -->
-      <section id="accroche" class="scene" aria-labelledby="titre-accroche">
-        <h1 id="titre-accroche">Ton assiette</h1>
-        <p>compte, pour la planète et pour toi</p>
-      </section>
-
-      <section id="constat" class="scene" aria-labelledby="titre-constat">
-        <h2 id="titre-constat">Le constat</h2>
-      </section>
-
-      <!-- Scène 1 bis (question, validée le 10 déc.) : non épinglée, juste avant la piste Climat.
-           Le titre de la section est la question elle-même (h2 créé par dataviz-01b-question.js). -->
+      <!-- Une section par scène (cahier de conception §4). Le contenu est construit par js/scenes/*.js
+           à partir de data/data.json ; les titres réels sont des h1/h2, les tuiles sont en aria-hidden. -->
+      <section id="accroche" class="scene-accroche" aria-labelledby="titre-accroche"></section>
+      <section id="constat" class="scene" aria-labelledby="titre-constat"></section>
       <section id="question" aria-labelledby="dv-question-titre"></section>
-
-      <section id="climat" class="scene" aria-labelledby="titre-climat">
-        <h2 id="titre-climat">Climat</h2>
-      </section>
-
-      <section id="eau" class="scene" aria-labelledby="titre-eau">
-        <h2 id="titre-eau">L'eau cachée</h2>
-      </section>
-
-      <section id="sante" class="scene" aria-labelledby="titre-sante">
-        <h2 id="titre-sante">Ta santé</h2>
-      </section>
-
-      <section id="bilan" class="scene" aria-labelledby="titre-bilan">
-        <h2 id="titre-bilan">Le bilan</h2>
-      </section>
-
-      <section id="leviers" class="scene" aria-labelledby="titre-leviers">
-        <h2 id="titre-leviers">Tes leviers</h2>
-      </section>
-
-      <section id="appel" class="scene" aria-labelledby="titre-appel">
-        <h2 id="titre-appel">+1 repas</h2>
-      </section>
+      <section id="climat" class="scene-climat" aria-labelledby="titre-climat"></section>
+      <section id="transition" class="scene-transition"></section>
+      <section id="eau" class="scene-eau" aria-labelledby="titre-eau"></section>
+      <section id="sante" class="scene" aria-labelledby="titre-sante"></section>
+      <section id="bilan" class="scene scene-bilan" aria-labelledby="titre-bilan"></section>
+      <section id="leviers" class="scene-leviers" aria-labelledby="titre-leviers"></section>
+      <section id="appel" class="scene" aria-labelledby="titre-appel"></section>
     </main>
-
-    <footer class="scene">
-      <p>Projet étudiant BUT MMI · données ADEME, Insee, Santé publique France.</p>
-    </footer>
+    <footer id="pied" class="scene pied"></footer>
   </body>
 </html>

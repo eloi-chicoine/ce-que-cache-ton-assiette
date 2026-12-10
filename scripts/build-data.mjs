@@ -11,7 +11,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'data', 'src');
 
 // Données affichées sur le site : à tenir à jour quand une dataviz en ajoute une.
-const UTILISEES = ['A01', 'A02', 'A03', 'A05', 'A09', 'A17', 'A26', 'A31', 'A41', 'X01', 'X08', 'X13', 'X21', 'S02', 'S04'];
+// UTILISEES : chiffres tracés ou comptés (valeur numérique obligatoire).
+// UTILISEES_TEXTE : données citées en toutes lettres (repères, « moins de 2 sur 10 ») : vérification seule.
+const UTILISEES = ['A01', 'A02', 'A03', 'A05', 'A09', 'A17', 'A18', 'A19', 'A20', 'A21', 'A26', 'A31', 'A41', 'X01', 'X08', 'X13', 'X21', 'S02', 'S04'];
+const UTILISEES_TEXTE = ['S01', 'S03'];
 
 /** Découpe une ligne CSV (séparateur « ; », champs entre guillemets possibles). */
 function parseLigne(ligne) {
@@ -55,7 +58,13 @@ for (const fichier of readdirSync(srcDir).filter((f) => f.endsWith('.csv')).sort
   const [entete, ...lignes] = readFileSync(join(srcDir, fichier), 'utf8').trim().split('\n');
   const cles = parseLigne(entete);
   for (const ligne of lignes) {
-    const r = Object.fromEntries(parseLigne(ligne).map((v, i) => [cles[i], v]));
+    const champs = parseLigne(ligne);
+    // Un « ; » non protégé par des guillemets décale toutes les colonnes : on refuse la ligne.
+    if (champs.length !== cles.length) {
+      console.error(`${fichier} : ${champs.length} colonnes au lieu de ${cles.length} → « ${ligne.slice(0, 40)}… »`);
+      process.exit(1);
+    }
+    const r = Object.fromEntries(champs.map((v, i) => [cles[i], v]));
     if (!r.id || r.id.startsWith('NOTE-')) continue;
     const { valeurs, precision } = parseValeur(r.valeur);
     donnees[r.id] = {
@@ -81,11 +90,16 @@ for (const id of UTILISEES) {
   if (!d.valeurs) erreurs.push(`${id} : valeur non numérique (« ${d.valeurTexte} »)`);
   if (/non revérifié|INCERTAIN/i.test(d.verification)) erreurs.push(`${id} : non vérifiée (${d.verification})`);
 }
+for (const id of UTILISEES_TEXTE) {
+  const d = donnees[id];
+  if (!d) erreurs.push(`${id} : absente des CSV`);
+  else if (/non revérifié|INCERTAIN/i.test(d.verification)) erreurs.push(`${id} : non vérifiée (${d.verification})`);
+}
 if (erreurs.length) {
   console.error('Données refusées :\n- ' + erreurs.join('\n- '));
   process.exit(1);
 }
 
-const sortie = { genere: new Date().toISOString().slice(0, 10), utilisees: UTILISEES, donnees };
+const sortie = { genere: new Date().toISOString().slice(0, 10), utilisees: [...UTILISEES, ...UTILISEES_TEXTE], donnees };
 writeFileSync(join(root, 'data', 'data.json'), JSON.stringify(sortie, null, 2) + '\n');
 console.log(`data.json : ${Object.keys(donnees).length} données, ${UTILISEES.length} utilisées et contrôlées.`);
