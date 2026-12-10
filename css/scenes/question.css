@@ -1,0 +1,170 @@
+/* Scène 1 bis — question. Deux feuilles superposées : la feuille Climat (réponse) dessous,
+   la feuille crème (question) dessus. La déchirure ajoute deux moitiés découpées en clip-path. */
+
+.dv-question {
+  position: relative;
+  min-height: max(100svh, 560px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dv-question__feuille,
+.dv-question__dessous,
+.dv-question__moitie,
+.dv-question__moitie-interieur,
+.dv-question__copie {
+  position: absolute;
+  inset: 0;
+}
+
+/* Feuille crème : la question */
+.dv-question__feuille {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+}
+
+.dv-question__contenu {
+  width: 100%;
+  max-width: calc(900px + 2 * 160px);
+  padding: var(--s-7) var(--margin);
+}
+
+@media (min-width: 1280px) {
+  .dv-question__contenu {
+    padding-inline: 160px;
+  }
+}
+
+.dv-question__amorce {
+  margin: 0 0 var(--s-5);
+  color: var(--ink-2);
+}
+
+.dv-question__question {
+  max-width: 900px;
+  margin: 0 0 var(--s-6);
+  font: 900 var(--fs-question) / 1.08 var(--font-serif);
+  font-variation-settings: 'SOFT' 0;
+  text-wrap: balance;
+}
+
+.dv-question__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.dv-question__bouton {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 168px;
+  min-height: 60px;
+  padding: 0 32px;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font: 500 18px / 1 var(--font-sans);
+  cursor: pointer;
+  transition: transform 0.15s steps(2);
+}
+
+.dv-question__bouton > span {
+  position: relative;
+}
+
+.dv-question__bouton-papier {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dv-question__bouton:hover {
+  transform: rotate(-1.5deg) translateY(-2px);
+}
+
+.dv-question__bouton:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.dv-question--repondu .dv-question__bouton[aria-pressed='false'] {
+  opacity: 0.45;
+}
+
+.dv-question__indice {
+  margin: 0;
+  max-width: 600px;
+  font-size: var(--fs-data);
+  color: var(--ink-2);
+}
+
+/* Feuille Climat : la réponse, présente dès le départ sous la feuille crème */
+.dv-question__dessous {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--climat-1);
+}
+
+.dv-question__reponse {
+  width: min(640px, 100% - 72px);
+  outline: none;
+}
+
+.dv-question__rappel {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-data);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.dv-question__accroche {
+  margin: 0 0 var(--s-2);
+  font: 900 clamp(40px, 4.4vw, 64px) / 1 var(--font-serif);
+  font-variation-settings: 'SOFT' 0;
+}
+
+.dv-question__rappel:empty,
+.dv-question__accroche:empty {
+  display: none;
+}
+
+.dv-question__titre {
+  margin: 0 0 var(--s-4);
+  font: 700 var(--fs-h3) / 1.15 var(--font-serif);
+}
+
+.dv-question__texte {
+  margin: 0 0 var(--s-4);
+}
+
+.dv-question__suite {
+  margin: var(--s-5) 0 0;
+  font-size: var(--fs-data);
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* Moitiés déchirées (créées au moment de la déchirure) */
+.dv-question__moitie {
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.dv-question__frange {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.dv-question__copie {
+  z-index: 1;
+}

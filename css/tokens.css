@@ -91,3 +91,8 @@
     --margin: 80px;
   }
 }
+
+/* Question de la scène 1 bis (validé le 10 déc. 2026) : Fraunces Black 32 px mobile → 56 px desktop */
+:root {
+  --fs-question: clamp(32px, 3.9vw, 56px);
+}

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/scenes/climat.css" />
+    <link rel="stylesheet" href="css/scenes/question.css" />
     <style>
       body {
         overflow-x: hidden;
@@ -31,6 +32,14 @@
       }
       .lab-barre input[type='range'] {
         width: min(420px, 60vw);
+      }
+      .lab-espace {
+        height: 160vh;
+        display: grid;
+        place-items: start center;
+        padding-top: 48px;
+        color: var(--ink-2);
+        font-size: 14px;
       }
       .lab-vue {
         overflow: hidden;
@@ -70,41 +79,86 @@
           titre.textContent = params.get('titre');
           titrePapier(titre, { couleur: params.get('couleur') ?? 'accent' });
         }
-        const noeuds = module.render(scene, data, { titre });
-        const largeurVue = document.querySelector('.lab-vue').clientWidth;
-        const tl = module.timeline(window.gsap, noeuds, { reduced, largeurVue });
-        module.vie?.(window.gsap, noeuds, { reduced });
-        const titreTl = titre ? assembler(window.gsap, titre, { reduced }) : null;
-        titreTl?.play();
-
-        const curseur = document.getElementById('lab-scrub');
-        const affiche = document.getElementById('lab-p');
-        const allerA = (p) => {
-          tl.progress(p);
-          if (noeuds.piste) {
-            const course = Math.max(0, noeuds.piste.getBoundingClientRect().width - largeurVue);
-            window.gsap.set(noeuds.piste, { x: -p * course });
-          }
-          affiche.textContent = Math.round(p * 100) + ' %';
-        };
-        const p0 = Number(params.get('p') ?? 0);
-        curseur.value = p0;
-        allerA(p0);
-        curseur.addEventListener('input', () => allerA(Number(curseur.value)));
-        document.getElementById('lab-jouer').addEventListener('click', () => {
-          titreTl?.restart();
-          const etat = { p: 0 };
-          window.gsap.to(etat, {
-            p: 1,
-            duration: 12,
-            ease: 'none',
-            onUpdate: () => {
-              curseur.value = etat.p;
-              allerA(etat.p);
-            },
+        if (module.brancher) {
+          // Dataviz déclenchée au clic (ex. 01b-question) : on teste le clic, le passage sans réponse,
+          // le mode animations réduites (?reduit) et on peut figer la déchirure à un instant (curseur).
+          const graine = params.has('graine') ? Number(params.get('graine')) : undefined;
+          const n = module.render(scene, data, { graine });
+          const ctrl = module.brancher(window.gsap, n, { reduced });
+          document.querySelector('.lab-vue').after(
+            Object.assign(document.createElement('div'), {
+              className: 'lab-espace',
+              textContent: 'Espace pour tester le passage sans réponse : fais défiler jusqu’ici.',
+            }),
+          );
+          const barre = document.querySelector('.lab-barre');
+          barre.querySelector('label').firstChild.textContent = 'Figer la déchirure ';
+          const curseur = document.getElementById('lab-scrub');
+          const affiche = document.getElementById('lab-p');
+          curseur.addEventListener('input', () => {
+            if (!ctrl.etat.tl) ctrl.dechirer(params.get('choix') ?? 'production');
+            ctrl.etat.tl.pause().progress(Number(curseur.value));
+            affiche.textContent = Math.round(Number(curseur.value) * 100) + ' %';
           });
-        });
-        window.__lab = { allerA, tl, noeuds };
+          const ajouter = (texte, action) => {
+            const b = Object.assign(document.createElement('button'), { type: 'button', textContent: texte });
+            b.addEventListener('click', action);
+            barre.append(b);
+          };
+          document.getElementById('lab-jouer').remove();
+          ajouter('Réinitialiser', () => {
+            ctrl.reinitialiser();
+            curseur.value = 0;
+          });
+          ajouter('Passer sans répondre', () => ctrl.dechirer(null, { instantane: true }));
+          ajouter(reduced ? 'Animations normales' : 'Animations réduites', () => {
+            const q = new URLSearchParams(location.search);
+            q.has('reduit') ? q.delete('reduit') : q.set('reduit', '');
+            location.search = q.toString();
+          });
+          if (params.get('choix')) ctrl.dechirer(params.get('choix'), { instantane: params.has('fin') });
+          if (params.has('p')) {
+            ctrl.dechirer(params.get('choix') ?? 'production');
+            ctrl.etat.tl.pause().progress(Number(params.get('p')));
+          }
+          window.__lab = { ctrl, n };
+        } else {
+          const noeuds = module.render(scene, data, { titre });
+          const largeurVue = document.querySelector('.lab-vue').clientWidth;
+          const tl = module.timeline(window.gsap, noeuds, { reduced, largeurVue });
+          module.vie?.(window.gsap, noeuds, { reduced });
+          const titreTl = titre ? assembler(window.gsap, titre, { reduced }) : null;
+          titreTl?.play();
+
+          const curseur = document.getElementById('lab-scrub');
+          const affiche = document.getElementById('lab-p');
+          const allerA = (p) => {
+            tl.progress(p);
+            if (noeuds.piste) {
+              const course = Math.max(0, noeuds.piste.getBoundingClientRect().width - largeurVue);
+              window.gsap.set(noeuds.piste, { x: -p * course });
+            }
+            affiche.textContent = Math.round(p * 100) + ' %';
+          };
+          const p0 = Number(params.get('p') ?? 0);
+          curseur.value = p0;
+          allerA(p0);
+          curseur.addEventListener('input', () => allerA(Number(curseur.value)));
+          document.getElementById('lab-jouer').addEventListener('click', () => {
+            titreTl?.restart();
+            const etat = { p: 0 };
+            window.gsap.to(etat, {
+              p: 1,
+              duration: 12,
+              ease: 'none',
+              onUpdate: () => {
+                curseur.value = etat.p;
+                allerA(etat.p);
+              },
+            });
+          });
+          window.__lab = { allerA, tl, noeuds };
+        }
       }
     </script>
   </body>
