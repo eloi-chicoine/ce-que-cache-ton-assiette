@@ -5,7 +5,10 @@ const formats = new Map();
 /** 66.6 → « 66,6 » ; 2.02 → « 2,02 ». */
 export function nombre(valeur, decimales = 0) {
   if (!formats.has(decimales)) {
-    formats.set(decimales, new Intl.NumberFormat('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }));
+    formats.set(
+      decimales,
+      new Intl.NumberFormat('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }),
+    );
   }
   return formats.get(decimales).format(valeur);
 }
@@ -31,18 +34,23 @@ export function organisme(url) {
 }
 
 /**
- * Remplit un <figcaption> avec la ou les sources, l'année et le périmètre de chaque donnée.
+ * Remplit un <figcaption> : « Source : Organisme (année, périmètre) · Sujet : Organisme (…) ».
  * @param {HTMLElement} el
- * @param {object[]} donnees  entrées de data.json
+ * @param {Array<object|{donnee: object, sujet: string}>} entrees  entrées de data.json,
+ *        éventuellement avec un sujet (« Méthane ») quand plusieurs données sont citées
+ * @param {string} [intro]  phrase de périmètre placée avant les sources
  */
-export function noteSource(el, donnees) {
+export function noteSource(el, entrees, intro = '') {
   el.replaceChildren();
-  donnees.forEach((d, i) => {
-    if (i) el.append(' · ');
+  if (intro) el.append(intro + ' ');
+  entrees.forEach((entree, i) => {
+    const d = entree.donnee ?? entree;
     const lien = document.createElement('a');
     lien.href = d.sources[0];
     lien.textContent = organisme(d.sources[0]);
     lien.rel = 'noopener';
-    el.append('Source : ', lien, `, ${d.annee} · ${d.perimetre}`);
+    if (i) el.append(' · ');
+    el.append(`${entree.sujet ?? 'Source'} : `, lien, ` (${d.annee}, ${d.perimetre})`);
   });
+  el.append('.');
 }

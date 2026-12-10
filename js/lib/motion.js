@@ -31,11 +31,15 @@ export function jitter(gsap, cibles, duree) {
   const paliers = Math.max(1, Math.round(duree * MOTION.fps));
   const r = gsap.utils.random;
   for (let i = 0; i < paliers; i++) {
-    tl.set(cibles, {
-      rotation: () => r(-MOTION.jitterRot, MOTION.jitterRot),
-      x: () => r(-MOTION.jitterPx, MOTION.jitterPx),
-      y: () => r(-MOTION.jitterPx, MOTION.jitterPx),
-    }, i / MOTION.fps);
+    tl.set(
+      cibles,
+      {
+        rotation: () => r(-MOTION.jitterRot, MOTION.jitterRot),
+        x: () => r(-MOTION.jitterPx, MOTION.jitterPx),
+        y: () => r(-MOTION.jitterPx, MOTION.jitterPx),
+      },
+      i / MOTION.fps,
+    );
   }
   tl.set(cibles, { rotation: 0, x: 0, y: 0 }, duree);
   return tl;
@@ -49,6 +53,8 @@ export function counter(gsap, element, valeur, { decimales = 0, suffixe = '' } =
     v: valeur,
     duration: reducedMotion() ? 0 : MOTION.counter,
     ease: 'power2.out',
-    onUpdate: () => { element.textContent = fmt.format(etat.v) + suffixe; },
+    onUpdate: () => {
+      element.textContent = fmt.format(etat.v) + suffixe;
+    },
   });
 }

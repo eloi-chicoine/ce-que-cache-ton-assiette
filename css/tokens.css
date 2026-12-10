@@ -77,9 +77,17 @@
 }
 
 @media (min-width: 768px) {
-  :root { --cols: 8; --gutter: 20px; --margin: 40px; }
+  :root {
+    --cols: 8;
+    --gutter: 20px;
+    --margin: 40px;
+  }
 }
 
 @media (min-width: 1280px) {
-  :root { --cols: 12; --gutter: 24px; --margin: 80px; }
+  :root {
+    --cols: 12;
+    --gutter: 24px;
+    --margin: 80px;
+  }
 }

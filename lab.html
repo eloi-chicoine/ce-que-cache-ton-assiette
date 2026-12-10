@@ -5,42 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Banc d'essai des dataviz</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;500&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;500&display=swap"
+    />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/scenes/climat.css" />
     <style>
-      .lab-barre { position: sticky; top: 0; z-index: 10; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
-        padding: 12px var(--margin); background: var(--ink); color: var(--paper); font-size: 14px; }
-      .lab-barre input[type='range'] { width: min(420px, 60vw); }
+      body {
+        overflow-x: hidden;
+      }
+      .lab-barre {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 14px;
+      }
+      .lab-barre input[type='range'] {
+        width: min(420px, 60vw);
+      }
+      .lab-vue {
+        overflow: hidden;
+        padding: 24px 0;
+      }
     </style>
     <script src="vendor/gsap.min.js" defer></script>
   </head>
   <body>
-    <!-- Usage : lab.html?dv=01-constat → charge js/dataviz/dataviz-01-constat.js.
-         Le curseur fait avancer la timeline comme le ferait le scroll (scrub). -->
+    <!-- Usage : lab.html?dv=02-climat&titre=Climat&couleur=climat → charge js/dataviz/dataviz-02-climat.js.
+         Le curseur joue le rôle du scroll : il fait avancer la timeline et, pour une piste horizontale,
+         la fait défiler comme le fera la section épinglée en E5. -->
     <div class="lab-barre">
       <strong id="lab-nom">—</strong>
-      <label>Progression <input id="lab-scrub" type="range" min="0" max="1" step="0.001" value="1" /></label>
+      <label>Scroll simulé <input id="lab-scrub" type="range" min="0" max="1" step="0.001" value="0" /></label>
       <button id="lab-jouer" type="button">Jouer</button>
+      <span id="lab-p">0 %</span>
     </div>
-    <main class="scene" id="lab-scene"></main>
+    <div class="lab-vue"><div id="lab-scene"></div></div>
 
     <script type="module">
       import { chargerDonnees } from './js/lib/data.js';
+      import { titrePapier, assembler } from './js/lib/titre-papier.js';
 
-      const nom = new URLSearchParams(location.search).get('dv');
+      const params = new URLSearchParams(location.search);
+      const nom = params.get('dv');
+      const reduced = params.has('reduit') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       const scene = document.getElementById('lab-scene');
-      document.getElementById('lab-nom').textContent = nom ?? 'ajouter ?dv=XX-nom à l’adresse';
+      document.getElementById('lab-nom').textContent = nom ?? 'ajouter ?dv=NN-nom à l’adresse';
 
       if (nom) {
-        await new Promise((ok) => window.addEventListener('DOMContentLoaded', ok, { once: true }));
+        if (!window.gsap) await new Promise((ok) => window.addEventListener('DOMContentLoaded', ok, { once: true }));
         const [module, data] = await Promise.all([import(`./js/dataviz/dataviz-${nom}.js`), chargerDonnees()]);
-        const noeuds = module.render(scene, data);
-        const tl = module.timeline(window.gsap, noeuds, { reduced: false });
+        let titre;
+        if (params.get('titre')) {
+          titre = document.createElement('h2');
+          titre.textContent = params.get('titre');
+          titrePapier(titre, { couleur: params.get('couleur') ?? 'accent' });
+        }
+        const noeuds = module.render(scene, data, { titre });
+        const largeurVue = document.querySelector('.lab-vue').clientWidth;
+        const tl = module.timeline(window.gsap, noeuds, { reduced, largeurVue });
+        module.vie?.(window.gsap, noeuds, { reduced });
+        const titreTl = titre ? assembler(window.gsap, titre, { reduced }) : null;
+        titreTl?.play();
+
         const curseur = document.getElementById('lab-scrub');
-        tl.progress(1);
-        curseur.addEventListener('input', () => tl.progress(Number(curseur.value)));
-        document.getElementById('lab-jouer').addEventListener('click', () => tl.restart());
+        const affiche = document.getElementById('lab-p');
+        const allerA = (p) => {
+          tl.progress(p);
+          if (noeuds.piste) {
+            const course = Math.max(0, noeuds.piste.getBoundingClientRect().width - largeurVue);
+            window.gsap.set(noeuds.piste, { x: -p * course });
+          }
+          affiche.textContent = Math.round(p * 100) + ' %';
+        };
+        const p0 = Number(params.get('p') ?? 0);
+        curseur.value = p0;
+        allerA(p0);
+        curseur.addEventListener('input', () => allerA(Number(curseur.value)));
+        document.getElementById('lab-jouer').addEventListener('click', () => {
+          titreTl?.restart();
+          const etat = { p: 0 };
+          window.gsap.to(etat, {
+            p: 1,
+            duration: 12,
+            ease: 'none',
+            onUpdate: () => {
+              curseur.value = etat.p;
+              allerA(etat.p);
+            },
+          });
+        });
+        window.__lab = { allerA, tl, noeuds };
       }
     </script>
   </body>
