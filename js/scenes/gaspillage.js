@@ -4,7 +4,17 @@
 // A36 gaspillage alimentaire comestible (SDES 2024 : 56 kg/hab/an) ; X12 part à domicile (34 %).
 // 153 g/jour est calculé (56 kg / 365), pas une donnée publiée.
 
-import { titreSection, fondPapier, sprite, image, entreePapier, fente, compteur, NBSP } from './commun.js';
+import {
+  titreSection,
+  fondPapier,
+  sprite,
+  image,
+  entreePapier,
+  fente,
+  compteur,
+  auDessusDeLaSection,
+  NBSP,
+} from './commun.js';
 import { donnee } from '../lib/data.js';
 import { nombre } from '../lib/format.js';
 import { stopEase } from '../lib/motion.js';
@@ -40,9 +50,9 @@ export function init(ctx) {
   const plateauZone = s.querySelector('.gaspi__plateau-zone');
   const plateau = sprite('plateau-ru', 'gaspi__plateau');
   const restes = [
-    image('aliments/pain.webp', 'gaspi__reste gaspi__reste--pain'),
+    sprite('pain', 'gaspi__reste gaspi__reste--pain'),
     sprite('petits-pois', 'gaspi__reste gaspi__reste--pois'),
-    image('aliments/carottes.webp', 'gaspi__reste gaspi__reste--carottes'),
+    sprite('carottes', 'gaspi__reste gaspi__reste--carottes'),
   ];
   plateauZone.append(plateau, ...restes);
   const barquetteZone = s.querySelector('.gaspi__barquette-zone');
@@ -51,9 +61,7 @@ export function init(ctx) {
   barquetteZone.append(barquette, dlc);
   const poubelleZone = s.querySelector('.gaspi__poubelle-zone');
   const poubelle = sprite('poubelle', 'gaspi__poubelle');
-  const chutes = ['aliments/carottes.webp', 'aliments/roquette.webp', 'aliments/pain.webp'].map((src, i) =>
-    image(src, `gaspi__chute gaspi__chute--${i}`),
-  );
+  const chutes = ['carottes', 'roquette', 'pain'].map((nom, i) => sprite(nom, `gaspi__chute gaspi__chute--${i}`));
   poubelleZone.append(...chutes, poubelle); // la poubelle passe devant : les restes disparaissent derrière
 
   const scene = s.querySelector('.gaspi__scene');
@@ -92,15 +100,19 @@ export function init(ctx) {
   const tl = gsap.timeline({
     scrollTrigger: { trigger: scene, start: 'top 30%', end: 'bottom 20%', scrub: 0.4, invalidateOnRefresh: true },
   });
-  // Restes du ciel : ils tombent du haut de l'écran derrière la poubelle
-  tl.fromTo(chutes, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001, immediateRender: true }, 0)
-    .fromTo(
-      chutes,
-      { y: () => -window.innerHeight, rotation: () => gsap.utils.random(-90, 90) },
-      { y: 0, rotation: 0, duration: 0.6, ease: stopEase(0.6), stagger: 0.12, immediateRender: true },
-      0,
-    )
-    .to(chutes, { y: '+=180', duration: 0.3, ease: 'steps(4)', stagger: 0.12 }, 0.55);
+  // Restes : ils tombent du bord haut de la section (zone masquée) et disparaissent derrière la poubelle
+  gsap.set(chutes, { autoAlpha: 0 }); // invisibles tant que leur chute n'a pas commencé
+  chutes.forEach((c, i) => {
+    const t = i * 0.12;
+    tl.fromTo(c, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, t)
+      .fromTo(
+        c,
+        { y: () => auDessusDeLaSection(c, s), rotation: () => gsap.utils.random(-90, 90) },
+        { y: 0, rotation: 0, duration: 0.5, ease: stopEase(0.5), immediateRender: true },
+        t,
+      )
+      .to(c, { y: 180, duration: 0.3, ease: 'steps(4)' }, t + 0.5); // puis s'enfonce derrière la poubelle
+  });
   [...restes, barquette, dlc].forEach((el, i) => {
     tl.to(
       el,

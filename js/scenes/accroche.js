@@ -1,7 +1,7 @@
 // Scène 0 — accroche : « TON ASSIETTE compte, pour la planète et pour toi. »
 // L'assiette se soulève au défilement et laisse glisser 3 étiquettes cachées dessous (climat, eau, santé).
 
-import { titreSection, fondPapier, image, sprite, NBSP } from './commun.js';
+import { titreSection, fondPapier, sprite, NBSP } from './commun.js';
 import { PICTOS } from '../lib/pictos.js';
 import { stopEase } from '../lib/motion.js';
 
@@ -55,13 +55,13 @@ export function init(ctx) {
     table.append(et);
     return et;
   });
-  const assiette = image('assiette-lentilles.webp', 'accroche__assiette');
+  const assiette = sprite('assiette-heros', 'accroche__assiette');
   const fourchette = sprite('fourchette', 'accroche__fourchette');
-  const cuillere = image('aliments/cuillere.webp', 'accroche__cuillere');
+  const cuillere = sprite('cuillere', 'accroche__cuillere');
   table.append(assiette, fourchette, cuillere);
   // Feuilles de roquette dans les coins, à moitié hors de la page (parallaxe au défilement)
   const feuilles = ['hg', 'bg', 'bd', 'hd'].map((coin) =>
-    image('aliments/roquette.webp', `accroche__feuille accroche__feuille--${coin}`),
+    sprite('roquette', `accroche__feuille accroche__feuille--${coin}`),
   );
   s.append(...feuilles);
 

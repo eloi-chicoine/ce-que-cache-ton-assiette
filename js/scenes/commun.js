@@ -59,7 +59,6 @@ export function image(src, classe = '', { largeur } = {}) {
   i.src = img(src);
   i.alt = '';
   i.decoding = 'async';
-  i.loading = 'lazy';
   if (largeur) calque.style.width = largeur;
   calque.append(i);
   return calque;
@@ -249,4 +248,10 @@ export function fente({ gsap, reduced }, cibles, { trigger, start = 'top 80%', e
     ),
   );
   return tl;
+}
+
+/** Décalage vertical qui place un élément juste au-dessus du bord haut de sa section (masquée par overflow: clip). */
+export function auDessusDeLaSection(el, section) {
+  // taille réservée même si l'image n'est pas encore chargée (largeur fixée en CSS)
+  return -(hautDocument(el) - hautDocument(section) + Math.max(el.offsetHeight, el.offsetWidth * 1.2) + 60);
 }

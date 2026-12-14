@@ -3,37 +3,29 @@
 // Les étiquettes chiffrées arrivent par la droite, l'assiette glisse depuis le bord droit de l'écran.
 // Les sources sont regroupées dans le pied de page.
 
-import { titreSection, fondPapier, image, entreePapier, compteur, NBSP } from './commun.js';
+import { titreSection, fondPapier, entreePapier, compteur, NBSP, sprite } from './commun.js';
 import { donnee } from '../lib/data.js';
 import { nombre } from '../lib/format.js';
-import { el as svgEl } from '../lib/svg.js';
 import { stopEase } from '../lib/motion.js';
 
-/** Thermomètre vu de face, en papier : tube (total), colonne (part), bulbe. Échelle exacte. */
+/**
+ * Thermomètre en papier (sprites v2) : le canal du tube = toute l'empreinte (100 %),
+ * la colonne rouge monte jusqu'à la part de l'alimentation. Hauteur exacte : la colonne est
+ * découpée (clip) à `part` % du canal, depuis le bulbe.
+ */
 function thermometre(part) {
-  const H = 400; // hauteur utile du tube = 100 %
-  const svg = svgEl('svg', { viewBox: '0 0 200 560', class: 'constat__thermo', 'aria-hidden': 'true' });
-  const tube = (dx, dy, fill) =>
-    svgEl('rect', { x: 60 + dx, y: 20 + dy, width: 80, height: H + 60, rx: 40, fill }, svg);
-  tube(4, 5, 'var(--shadow)');
-  tube(0, 0, 'var(--fringe)');
-  svgEl('rect', { x: 68, y: 28, width: 64, height: H + 44, rx: 32, fill: '#e3d6c2' }, svg);
-  // graduations (tous les 10 %)
-  for (let i = 0; i <= 10; i++) {
-    const y = 40 + (H * i) / 10;
-    svgEl('path', { d: `M142 ${y} h${i % 5 ? 10 : 18}`, stroke: 'var(--ink-2)', 'stroke-width': 2 }, svg);
-  }
-  const hCol = (H * part) / 100;
-  const colonne = svgEl(
-    'rect',
-    { x: 86, y: 40 + H - hCol, width: 28, height: hCol + 40, rx: 14, fill: 'var(--climat)', class: 'constat__colonne' },
-    svg,
-  );
-  svgEl('circle', { cx: 104, cy: 494, r: 52, fill: 'var(--shadow)' }, svg);
-  svgEl('circle', { cx: 100, cy: 490, r: 52, fill: 'var(--fringe)' }, svg);
-  const bulbe = svgEl('circle', { cx: 100, cy: 490, r: 40, fill: 'var(--climat)' }, svg);
-  svgEl('text', { x: 160, y: 36, class: 'constat__graduation', text: '100 %' }, svg);
-  return { svg, colonne, bulbe };
+  const t = document.createElement('div');
+  t.className = 'thermo';
+  t.setAttribute('aria-hidden', 'true');
+  t.style.setProperty('--part', part / 100);
+  t.innerHTML = `<span class="thermo__bulbe"></span><span class="thermo__canal"><span class="thermo__colonne"></span></span>
+    <span class="thermo__graduations">${Array.from({ length: 11 }, (_, i) => `<i style="bottom:${i * 10}%"></i>`).join('')}</span>
+    <span class="thermo__cent">100${NBSP}%</span>`;
+  const tube = sprite('thermometre-tube', 'thermo__tube');
+  t.prepend(tube);
+  const colonne = sprite('thermometre-colonne', 'thermo__colonne-img');
+  t.querySelector('.thermo__colonne').append(colonne);
+  return { svg: t, colonne: t.querySelector('.thermo__colonne'), bulbe: t.querySelector('.thermo__bulbe') };
 }
 
 export function init(ctx) {
@@ -66,7 +58,7 @@ export function init(ctx) {
   titreSection(ctx, s.querySelector('h2'), 'accent', 8);
 
   const zone = s.querySelector('.constat__thermo-zone');
-  const { svg, colonne, bulbe } = thermometre(part);
+  const { svg, colonne, bulbe } = thermometre(part); // svg = bloc HTML du thermomètre
   const calque = document.createElement('div');
   calque.className = 'constat__thermo-calque';
   calque.append(svg);
@@ -79,7 +71,7 @@ export function init(ctx) {
   etiquettes.forEach((e, i) =>
     fondPapier(e, { couleur: i === 1 ? 'var(--accent)' : 'var(--fringe)', graine: 70 + i, ratio: [380, 200] }),
   );
-  const assiette = image('assiette-lentilles.webp', 'constat__assiette');
+  const assiette = sprite('assiette-heros', 'constat__assiette');
   s.querySelector('.constat__scene').append(assiette);
 
   compteur(ctx, s.querySelector('.constat__n0'), a02.valeurs[0], { decimales: 2 });

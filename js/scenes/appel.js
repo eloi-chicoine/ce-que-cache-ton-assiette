@@ -4,7 +4,7 @@
 // Pied de page : toutes les sources réellement affichées, plus les notes de calcul (seul endroit du site
 // où figurent les sources).
 
-import { titreSection, fondPapier, image, sprite, entreePapier, NBSP } from './commun.js';
+import { titreSection, fondPapier, sprite, entreePapier, NBSP } from './commun.js';
 import { donnee, affichees } from '../lib/data.js';
 import { nombre, organisme } from '../lib/format.js';
 import { el as svgEl } from '../lib/svg.js';
@@ -64,7 +64,7 @@ export function init(ctx) {
 
   // Assiette + fourchette (la fourchette arrive par le bord gauche)
   const zone = s.querySelector('.appel__assiette');
-  const assiette = image('assiette-lentilles.webp', 'appel__plat');
+  const assiette = sprite('assiette-heros', 'appel__plat');
   const fourchette = sprite('fourchette', 'appel__fourchette');
   zone.append(fourchette, assiette);
 

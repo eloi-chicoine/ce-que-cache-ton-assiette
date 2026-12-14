@@ -3,7 +3,7 @@
 // « mangée » (250 L). Fond : 6 nappes de papier concentriques en parallaxe. L'entrecôte et le pain
 // entrent par les bords de l'écran ; la carte X01 (agriculture, SDES) arrive par la droite, jamais additionnée.
 
-import { titreSection, fondPapier, sprite, image, entreePapier, compteur, NBSP } from './commun.js';
+import { titreSection, fondPapier, sprite, entreePapier, compteur, NBSP } from './commun.js';
 import { donnee } from '../lib/data.js';
 import { nombre } from '../lib/format.js';
 import { aleatoire } from '../lib/paper.js';
@@ -98,7 +98,7 @@ export function init(ctx) {
   zone.prepend(calque);
   const scene = s.querySelector('.eau__scene');
   const viande = sprite('entrecote', 'eau__viande');
-  const pain = image('aliments/pain.webp', 'eau__pain');
+  const pain = sprite('pain', 'eau__pain');
   scene.append(viande, pain);
 
   compteur(ctx, s.querySelector('.eau__n'), mangee);

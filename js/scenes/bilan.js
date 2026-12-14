@@ -5,7 +5,16 @@
 // 2. un classement en barres strictement proportionnelles (A18-A21, kg CO2e par kg), qui arrivent par
 //    le bord gauche de l'écran ; chaque aliment sort de derrière le bout de sa barre.
 
-import { titreSection, fondPapier, sprite, image, entreePapier, surgirDe, compteur, NBSP } from './commun.js';
+import {
+  titreSection,
+  fondPapier,
+  sprite,
+  entreePapier,
+  surgirDe,
+  compteur,
+  auDessusDeLaSection,
+  NBSP,
+} from './commun.js';
 import { donnee } from '../lib/data.js';
 import { nombre } from '../lib/format.js';
 import { bandePapier } from '../lib/paper.js';
@@ -24,10 +33,10 @@ export function init(ctx) {
   const a21 = donnee(data, 'A21');
   const aliments = [
     { nom: 'Bœuf', v: a18.valeurs[0], sprite: () => sprite('entrecote') },
-    { nom: 'Porc', v: a19.valeurs[1], sprite: () => image('aliments/jambon.webp') },
-    { nom: 'Poulet', v: a19.valeurs[0], sprite: () => image('aliments/poulet.webp') },
+    { nom: 'Porc', v: a19.valeurs[1], sprite: () => sprite('jambon') },
+    { nom: 'Poulet', v: a19.valeurs[0], sprite: () => sprite('poulet') },
     { nom: 'Riz', v: a21.valeurs[2], sprite: () => sprite('riz') },
-    { nom: 'Lentilles', v: a20.valeurs[0], sprite: () => image('aliments/lentilles.webp') },
+    { nom: 'Lentilles', v: a20.valeurs[0], sprite: () => sprite('lentilles') },
   ];
   const max = Math.max(...aliments.map((a) => a.v));
 
@@ -56,7 +65,7 @@ export function init(ctx) {
     bandePapier(svg, { x: 0, y: 6, largeur, hauteur: 32, couleur: 'var(--climat)', graine: 210 + i });
     const bout = document.createElement('div');
     bout.className = 'bilan__bout';
-    bout.style.left = `${(largeur / (L + 8)) * 100}%`;
+    bout.style.left = `calc(var(--barre) * ${(largeur / (L + 8)).toFixed(4)})`;
     const objet = a.sprite();
     objet.classList.add('bilan__aliment');
     bout.innerHTML = `<span class="bilan__valeur">${nombre(a.v, 2)}</span>`;
@@ -80,9 +89,7 @@ export function init(ctx) {
     plateauD: sprite('balance-plateau-d', 'balance__plateau balance__plateau--d'),
   };
   const boeuf = sprite('entrecote', 'balance__boeuf');
-  const tas = Array.from({ length: 6 }, (_, i) =>
-    image('aliments/lentilles.webp', `balance__lentilles balance__lentilles--${i}`),
-  );
+  const tas = Array.from({ length: 6 }, (_, i) => sprite('lentilles', `balance__lentilles balance__lentilles--${i}`));
   pieces.plateauG.append(boeuf);
   pieces.plateauD.append(...tas);
   balance.append(pieces.socle, pieces.plateauG, pieces.plateauD, pieces.fleau);
@@ -101,22 +108,29 @@ export function init(ctx) {
     return;
   }
   // Le fléau penche vers le bœuf ; les plateaux suivent les bouts du fléau en restant verticaux
-  const tl = gsap.timeline({ scrollTrigger: { trigger: balance, start: 'top 45%', end: 'bottom 40%', scrub: 0.4 } });
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: balance, start: 'top 45%', end: 'bottom 40%', scrub: 0.4, invalidateOnRefresh: true },
+  });
   const dy = () => Math.sin((-ANGLE * Math.PI) / 180) * BRAS * balance.offsetWidth;
   tl.fromTo(
     boeuf,
-    { y: () => -window.innerHeight },
+    { y: () => auDessusDeLaSection(boeuf, s) },
     { y: 0, duration: 0.4, ease: stopEase(0.4), immediateRender: true },
     0,
   )
     .to(pieces.fleau, { rotation: ANGLE, duration: 0.4, ease: 'steps(5)' }, 0.4)
     .to(pieces.plateauG, { y: dy, duration: 0.4, ease: 'steps(5)' }, 0.4)
-    .to(pieces.plateauD, { y: () => -dy(), duration: 0.4, ease: 'steps(5)' }, 0.4)
-    // Paquets de lentilles : ils tombent du haut de l'écran, le fléau ne bouge plus
-    .fromTo(
-      tas,
-      { y: () => -window.innerHeight, rotation: () => gsap.utils.random(-40, 40) },
-      { y: 0, rotation: 0, duration: 0.3, ease: 'steps(4)', stagger: 0.12, immediateRender: true },
-      0.85,
-    );
+    .to(pieces.plateauD, { y: () => -dy(), duration: 0.4, ease: 'steps(5)' }, 0.4);
+  // Paquets de lentilles : ils tombent du bord haut de la section (zone masquée), le fléau ne bouge plus
+  gsap.set(tas, { autoAlpha: 0 }); // invisibles tant que leur chute n'a pas commencé
+  tas.forEach((l, i) =>
+    tl
+      .fromTo(l, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, 0.85 + i * 0.12)
+      .fromTo(
+        l,
+        { y: () => auDessusDeLaSection(l, s), rotation: () => gsap.utils.random(-40, 40) },
+        { y: 0, rotation: 0, duration: 0.3, ease: 'steps(4)', immediateRender: true },
+        0.85 + i * 0.12,
+      ),
+  );
 }

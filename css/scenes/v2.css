@@ -19,6 +19,16 @@ main .dataviz__source {
 main > section {
   overflow-x: clip;
 }
+/* Sections dont les objets tombent du bord haut ou sortent par un bord : zones cachées */
+#sante,
+#gaspillage,
+#bilan {
+  overflow: clip;
+}
+.sante__fiches {
+  position: relative;
+  z-index: 5;
+}
 
 /* Étiquette chiffrée en papier déchiré (constat, eau, gaspillage, appel) */
 .etiquette-v2 {
@@ -165,6 +175,9 @@ main > section {
   object-fit: contain;
 }
 .transition__texte {
+  isolation: isolate;
+  padding: 22px 28px;
+  z-index: 2;
   position: absolute;
   right: var(--margin);
   top: 12%;
@@ -580,12 +593,13 @@ main > section {
 }
 .bilan__piste {
   position: relative;
+  --barre: 74%;
 }
 .bilan__barre {
   position: relative;
   z-index: 2;
   display: block;
-  width: 74%;
+  width: var(--barre);
   overflow: visible;
 }
 .bilan__bout {
@@ -616,8 +630,8 @@ main > section {
   .bilan__scene {
     grid-template-columns: 1fr;
   }
-  .bilan__barre {
-    width: 72%;
+  .bilan__piste {
+    --barre: 66%;
   }
 }
 
@@ -694,9 +708,9 @@ main > section {
 }
 .leviers__nuage {
   position: absolute;
-  bottom: 62%;
+  bottom: 74%;
   left: 50%;
-  width: 70%;
+  width: 95%;
   translate: -50% 0;
   scale: var(--echelle);
   transform-origin: 50% 100%;
@@ -716,49 +730,41 @@ main > section {
 }
 .leviers__plat > .objet {
   position: absolute;
-  inset: 0;
 }
 .leviers__plat > .objet:first-child {
   inset: 0;
 }
 .plat__frites {
-  inset: auto !important;
   width: 46%;
   left: 42%;
   top: 22%;
 }
 .plat__viande {
-  inset: auto !important;
   width: 50%;
   left: 12%;
   top: 26%;
 }
 .plat__roquette {
-  inset: auto !important;
   width: 26%;
   left: 28%;
   top: 60%;
 }
 .plat__riz {
-  inset: auto !important;
   width: 40%;
   left: 48%;
   top: 16%;
 }
 .plat__brocoli {
-  inset: auto !important;
   width: 36%;
   left: 18%;
   top: 52%;
 }
 .plat__carottes {
-  inset: auto !important;
   width: 28%;
   left: 56%;
   top: 56%;
 }
 .plat__poulet {
-  inset: auto !important;
   width: 38%;
   left: 14%;
   top: 14%;
@@ -1016,4 +1022,84 @@ main > section {
   .transition__thon {
     width: 110vw;
   }
+}
+
+/* Thermomètre en sprites : canal = 100 % de l'empreinte, colonne = part de l'alimentation */
+.thermo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 174 / 450;
+}
+.thermo__tube {
+  position: absolute;
+  inset: 0;
+}
+.thermo__tube img {
+  width: 100%;
+  height: 100%;
+}
+.thermo__canal {
+  position: absolute;
+  left: 38%;
+  width: 24%;
+  top: 6%;
+  bottom: 22%;
+}
+.thermo__colonne {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6%;
+  height: calc(var(--part) * 100% + 6%);
+  overflow: hidden;
+  border-radius: 999px;
+}
+.thermo__colonne-img,
+.thermo__colonne-img img {
+  width: 100%;
+  height: 100%;
+}
+.thermo__colonne-img img {
+  object-fit: fill;
+}
+.thermo__bulbe {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 46%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--climat);
+  box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.12);
+}
+.thermo__graduations {
+  position: absolute;
+  left: 104%;
+  top: 6%;
+  bottom: 22%;
+  width: 16px;
+}
+.thermo__graduations i {
+  position: absolute;
+  left: 0;
+  width: 10px;
+  height: 2px;
+  background: var(--ink-2);
+}
+.thermo__graduations i:nth-child(6n + 1) {
+  width: 18px;
+}
+.thermo__cent {
+  position: absolute;
+  left: 104%;
+  top: 0;
+  translate: 24px 0;
+  font: 500 13px var(--font-sans);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.constat__thermo-calque {
+  max-width: 150px;
 }

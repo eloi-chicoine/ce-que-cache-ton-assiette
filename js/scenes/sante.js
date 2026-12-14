@@ -65,7 +65,7 @@ export function init(ctx) {
   // Assiette au centre ; le saucisson est posé dessus, les légumineuses attendent hors de l'écran à gauche
   const zone = s.querySelector('.sante__assiette-zone');
   const assiette = image('aliments/assiette-vide.webp', 'sante__assiette');
-  const carottes = image('aliments/carottes.webp', 'sante__carottes');
+  const carottes = sprite('carottes', 'sante__carottes');
   const saucisson = sprite('saucisson', 'sante__saucisson');
   const legumineuses = [
     sprite('pois-chiches', 'sante__leg sante__leg--1'),
@@ -76,7 +76,7 @@ export function init(ctx) {
 
   entreePapier(ctx, [assiette, carottes, saucisson], {
     trigger: zone,
-    depuis: 'haut',
+    depuis: 'gauche',
     start: 'top 100%',
     end: 'top 55%',
   });
@@ -103,6 +103,17 @@ export function init(ctx) {
       0.25 + i * 0.12,
     );
   });
-  // Le saucisson glisse hors de l'assiette puis sort par le bas de l'écran
-  tl.to(saucisson, { x: 120, y: () => window.innerHeight * 0.6, rotation: 40, duration: 0.6, ease: stopEase(0.6) }, 0);
+  // Le saucisson glisse hors de l'assiette puis sort par le bord droit de l'écran (derrière les fiches)
+  tl.to(
+    saucisson,
+    {
+      keyframes: [
+        { x: 140, y: 160, rotation: 30 },
+        { x: () => window.innerWidth, y: 260, rotation: 120 },
+      ],
+      duration: 0.7,
+      ease: stopEase(0.7),
+    },
+    0,
+  );
 }

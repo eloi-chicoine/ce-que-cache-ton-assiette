@@ -4,7 +4,7 @@
 // (La version Lottie prévue au cahier remplacera ce décor SVG ; le comportement reste le même.)
 // En prefers-reduced-motion : simple fondu vers la couleur de la scène Eau.
 
-import { sprite, NBSP } from './commun.js';
+import { sprite, fondPapier, NBSP } from './commun.js';
 import { aleatoire } from '../lib/paper.js';
 import { el as svgEl } from '../lib/svg.js';
 
@@ -74,6 +74,7 @@ export function init({ gsap, reduced }) {
     `<p class="transition__texte">Sous la surface, une autre empreinte${NBSP}: l’eau.</p>`,
   );
   const texte = s.querySelector('.transition__texte');
+  fondPapier(texte, { graine: 77, ratio: [420, 200] }); // étiquette papier : lisible sur toutes les vagues
 
   if (reduced) {
     gsap.set(groupes, { x: 0 });
@@ -97,7 +98,27 @@ export function init({ gsap, reduced }) {
   const tl = gsap.timeline({
     scrollTrigger: { trigger: s, start: 'top top', end: '+=160%', pin: true, scrub: 0.4 },
   });
-  groupes.forEach((g, i) => tl.to(g, { x: 0, duration: 1, ease: 'steps(10)' }, i * 0.35));
+  // La première vague commence à entrer par le bord gauche pendant que la section arrive à l'écran
+  // (pas d'écran vide au moment de l'épinglage)
+  const amorce = -(W + 160) * 0.55;
+  gsap.fromTo(
+    groupes[0],
+    { x: -(W + 160) },
+    {
+      x: amorce,
+      ease: 'steps(6)',
+      immediateRender: false,
+      scrollTrigger: { trigger: s, start: 'top bottom', end: 'top top', scrub: 0.4 },
+    },
+  );
+  groupes.forEach((g, i) =>
+    tl.fromTo(
+      g,
+      { x: i ? -(W + 160) : amorce },
+      { x: 0, duration: 1, ease: 'steps(10)', immediateRender: false },
+      i * 0.35,
+    ),
+  );
   // Le koï traverse en ondulant (paliers à 12 i/s)
   tl.fromTo(
     koi,

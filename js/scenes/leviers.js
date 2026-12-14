@@ -21,7 +21,7 @@ export function init(ctx) {
         image('aliments/assiette-vide.webp'),
         sprite('frites', 'plat__frites'),
         sprite('entrecote', 'plat__viande'),
-        image('aliments/roquette.webp', 'plat__roquette'),
+        sprite('roquette', 'plat__roquette'),
       ],
     },
     {
@@ -32,11 +32,11 @@ export function init(ctx) {
         image('aliments/assiette-vide.webp'),
         sprite('riz', 'plat__riz'),
         sprite('brocoli', 'plat__brocoli'),
-        image('aliments/carottes.webp', 'plat__carottes'),
-        image('aliments/poulet.webp', 'plat__poulet'),
+        sprite('carottes', 'plat__carottes'),
+        sprite('poulet', 'plat__poulet'),
       ],
     },
-    { cle: 'vege', nom: 'Repas végétarien', v: vegetarien, couches: () => [image('assiette-lentilles.webp')] },
+    { cle: 'vege', nom: 'Repas végétarien', v: vegetarien, couches: () => [sprite('assiette-heros')] },
   ];
   const max = Math.max(...repas.map((r) => r.v));
 
