@@ -1,9 +1,10 @@
-// Transition Climat → Eau : 6 couches de papier bleu entrent de gauche à droite en paliers et
-// recouvrent la table ; la carpe koï (vue du dessus) nage devant. Section épinglée, pilotée par le scroll.
+// Transition Climat → Eau (maquette v2) : 6 couches de papier bleu entrent par le bord gauche en paliers
+// et recouvrent la table ; un thon en pièces articulées (queue, corps, tête, nageoires) traverse
+// l'écran de gauche à droite en ondulant. Section épinglée, pilotée par le scroll.
 // (La version Lottie prévue au cahier remplacera ce décor SVG ; le comportement reste le même.)
 // En prefers-reduced-motion : simple fondu vers la couleur de la scène Eau.
 
-import { image } from './commun.js';
+import { sprite, NBSP } from './commun.js';
 import { aleatoire } from '../lib/paper.js';
 import { el as svgEl } from '../lib/svg.js';
 
@@ -24,7 +25,7 @@ function couche(W, H, graine) {
 
 export function init({ gsap, reduced }) {
   const s = document.getElementById('transition');
-  s.setAttribute('aria-hidden', 'true');
+
   const W = 1600;
   const H = 1000;
   const svg = svgEl('svg', {
@@ -41,14 +42,57 @@ export function init({ gsap, reduced }) {
     return g;
   });
   s.append(svg);
-  const koi = image('koi.webp', 'transition__koi');
+  // Thon : pièces placées comme dans la maquette (cadre 910 × 300), de l'arrière-plan au premier plan
+  const PIECES = [
+    ['thon-pelvienne-1', 470, 238, 80, 78],
+    ['thon-pelvienne-2', 560, 238, 68, 78],
+    ['thon-queue', 0, 76, 165, 216],
+    ['thon-arriere', 130, 79, 280, 192],
+    ['thon-milieu', 390, 13, 319, 257],
+    ['thon-tete', 690, 81, 216, 189],
+    ['thon-pectorale-1', 430, 178, 156, 70],
+    ['thon-pectorale-2', 575, 192, 114, 66],
+  ];
+  const koi = document.createElement('div');
+  koi.className = 'transition__thon';
+  const pieces = Object.fromEntries(
+    PIECES.map(([nom, x, y, w, h]) => {
+      const p = sprite(nom, 'thon__piece');
+      Object.assign(p.style, {
+        left: `${(x / 910) * 100}%`,
+        top: `${(y / 300) * 100}%`,
+        width: `${(w / 910) * 100}%`,
+        height: `${(h / 300) * 100}%`,
+      });
+      koi.append(p);
+      return [nom, p];
+    }),
+  );
   s.append(koi);
+  s.insertAdjacentHTML(
+    'beforeend',
+    `<p class="transition__texte">Sous la surface, une autre empreinte${NBSP}: l’eau.</p>`,
+  );
+  const texte = s.querySelector('.transition__texte');
 
   if (reduced) {
     gsap.set(groupes, { x: 0 });
     gsap.set(koi, { display: 'none' });
     return;
   }
+  // Nage sur place : les segments ondulent en opposition, les nageoires battent (paliers 12 i/s)
+  const nage = (nom, rot, origine, d = 0.5) =>
+    gsap.fromTo(
+      pieces[nom],
+      { rotation: -rot },
+      { rotation: rot, transformOrigin: origine, duration: d, ease: 'steps(6)', yoyo: true, repeat: -1 },
+    );
+  nage('thon-queue', 10, '100% 50%');
+  nage('thon-arriere', 4, '100% 50%');
+  nage('thon-tete', -3, '0% 50%');
+  ['thon-pectorale-1', 'thon-pectorale-2', 'thon-pelvienne-1', 'thon-pelvienne-2'].forEach((n, i) =>
+    nage(n, 12, '0% 0%', 0.4 + i * 0.05),
+  );
   gsap.set(groupes, { x: -(W + 160) });
   const tl = gsap.timeline({
     scrollTrigger: { trigger: s, start: 'top top', end: '+=160%', pin: true, scrub: 0.4 },
@@ -69,4 +113,5 @@ export function init({ gsap, reduced }) {
     },
     0.2,
   );
+  tl.fromTo(texte, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'steps(5)' }, 1.6);
 }

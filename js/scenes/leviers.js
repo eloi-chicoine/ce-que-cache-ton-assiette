@@ -1,172 +1,112 @@
-// Scène 6 — tes leviers : section horizontale épinglée, 3 panneaux.
-// 1. Simulateur de repas (A17, repas types ADEME / Agribalyse 3.2) : repas de départ au choix,
-//    résultat « jusqu'à » ; 2. cantines (X13, objectifs EGalim) ; 3. vacances (X21, Insee 2023).
+// Scène 7 — tes leviers (maquette v2) : trois assiettes types sur une bande de papier kraft
+// (A17, repas types ADEME / Agribalyse 3.2 : bœuf 4,97 · poulet 1,46 · végétarien 0,85 kg CO2e par repas).
+// Au-dessus de chaque assiette, un nuage de CO2 dont l'aire est proportionnelle à l'impact ; il sort de
+// derrière l'assiette. Survol / focus / tap : l'assiette active se détache, les deux autres s'atténuent.
+// Les assiettes arrivent par les côtés (gauche, bas, droite).
 
-import { titreSection, fondPapier, image, NBSP } from './commun.js';
+import { titreSection, fondPapier, image, sprite, entreePapier, surgirDe, compteur, NBSP } from './commun.js';
 import { donnee } from '../lib/data.js';
-import { nombre, noteSource } from '../lib/format.js';
-import { bandePapier } from '../lib/paper.js';
-import { el as svgEl } from '../lib/svg.js';
-import { stopEase, jitter } from '../lib/motion.js';
-
-// Ordre de A17 : végétalien / végétarien / poulet / porc / bœuf
-const DEPARTS = [
-  { cle: 'boeuf', libelle: 'Bœuf', indice: 4, sprite: 'aliments/steak.webp' },
-  { cle: 'porc', libelle: 'Porc', indice: 3, sprite: 'aliments/jambon.webp' },
-  { cle: 'poulet', libelle: 'Poulet', indice: 2, sprite: 'aliments/poulet.webp' },
-];
-
-function barreObjectif(parent, { valeur, objectif, couleur, graine }) {
-  const L = 560;
-  const svg = svgEl('svg', { viewBox: `-4 -14 ${L + 16} 70`, class: 'leviers__barre', 'aria-hidden': 'true' });
-  svgEl(
-    'rect',
-    { x: 0, y: 8, width: L, height: 30, fill: 'none', stroke: 'var(--ink-2)', 'stroke-dasharray': '3 5' },
-    svg,
-  );
-  const b = bandePapier(svg, { x: 0, y: 8, largeur: (valeur / 100) * L, hauteur: 30, couleur, graine });
-  svgEl(
-    'path',
-    {
-      d: `M${(objectif / 100) * L} -8 L${(objectif / 100) * L} 52`,
-      stroke: 'var(--ink)',
-      'stroke-width': 3,
-      'stroke-linecap': 'round',
-    },
-    svg,
-  );
-  svgEl(
-    'text',
-    { x: (objectif / 100) * L + 6, y: -1, class: 'dataviz__label', text: `objectif ${nombre(objectif)}${NBSP}%` },
-    svg,
-  );
-  parent.prepend(svg);
-  return b;
-}
+import { nombre } from '../lib/format.js';
 
 export function init(ctx) {
-  const { gsap, ScrollTrigger, data, reduced } = ctx;
+  const { gsap, data, reduced } = ctx;
   const a17 = donnee(data, 'A17');
-  const x13 = donnee(data, 'X13');
-  const x21 = donnee(data, 'X21');
-  const [vegetalien, vegetarien] = a17.valeurs;
-  const objectifs = (x13.indicateur.match(/objectifs EGalim : (\d+) \/ (\d+)/) ?? []).slice(1).map(Number);
-  const partTourisme = Number(
-    String(x21.precision)
-      .replace(',', '.')
-      .replace(/[^\d.]/g, ''),
-  );
+  const [, vegetarien, poulet, , boeuf] = a17.valeurs;
+  const repas = [
+    {
+      cle: 'boeuf',
+      nom: 'Repas avec bœuf',
+      v: boeuf,
+      couches: () => [
+        image('aliments/assiette-vide.webp'),
+        sprite('frites', 'plat__frites'),
+        sprite('entrecote', 'plat__viande'),
+        image('aliments/roquette.webp', 'plat__roquette'),
+      ],
+    },
+    {
+      cle: 'poulet',
+      nom: 'Repas avec poulet',
+      v: poulet,
+      couches: () => [
+        image('aliments/assiette-vide.webp'),
+        sprite('riz', 'plat__riz'),
+        sprite('brocoli', 'plat__brocoli'),
+        image('aliments/carottes.webp', 'plat__carottes'),
+        image('aliments/poulet.webp', 'plat__poulet'),
+      ],
+    },
+    { cle: 'vege', nom: 'Repas végétarien', v: vegetarien, couches: () => [image('assiette-lentilles.webp')] },
+  ];
+  const max = Math.max(...repas.map((r) => r.v));
 
   const s = document.getElementById('leviers');
   s.innerHTML = `
-    <div class="leviers__piste">
-      <section class="leviers__panneau leviers__panneau--repas" aria-labelledby="titre-leviers">
-        <h2 class="titre-section" id="titre-leviers">Tes leviers</h2>
-        <p class="leviers__question" id="leviers-depart">Ton repas de départ${NBSP}:</p>
-        <div class="selecteur leviers__departs" role="group" aria-labelledby="leviers-depart"></div>
-        <div class="leviers__tapis">
-          <div class="leviers__plat leviers__plat--depart"><div class="leviers__assiette"></div><p class="etiquette-valeur"><span class="leviers__v-depart"></span> kg CO2e par repas</p></div>
-          <p class="leviers__fleche" aria-hidden="true">→</p>
-          <div class="leviers__plat"><div class="leviers__assiette leviers__assiette--veg"></div><p class="etiquette-valeur">${nombre(vegetarien, 2)} kg CO2e par repas<br><span>végétarien</span></p></div>
-        </div>
-        <p class="leviers__resultat" aria-live="polite"></p>
-        <p class="dataviz__source leviers__source-repas"></p>
-      </section>
-      <section class="leviers__panneau" aria-label="À la cantine">
-        <h3 class="leviers__titre">À la cantine</h3>
-        <p class="leviers__texte">La loi EGalim fixe des objectifs d’achats en restauration collective. On en est loin.</p>
-        <figure class="leviers__ligne"><figcaption><strong>${nombre(x13.valeurs[0], 1)}${NBSP}%</strong> d’achats durables et de qualité</figcaption></figure>
-        <figure class="leviers__ligne"><figcaption><strong>${nombre(x13.valeurs[1], 1)}${NBSP}%</strong> d’achats bio</figcaption></figure>
-        <p class="leviers__texte">Au RU ou à la cantine, choisir le plat végétarien envoie un signal.</p>
-        <p class="dataviz__source leviers__source-cantine"></p>
-      </section>
-      <section class="leviers__panneau" aria-label="En vacances">
-        <h3 class="leviers__titre">En vacances</h3>
-        <p class="figure-chiffre leviers__chiffre">${nombre(partTourisme, 1)}${NBSP}%</p>
-        <p class="leviers__texte">de l’empreinte carbone du tourisme en France vient de ce qu’on mange en voyage (${nombre(x21.valeurs[0], 1)}${NBSP}Mt CO2e).</p>
-        <p class="dataviz__source leviers__source-tourisme"></p>
-      </section>
-    </div>`;
-  titreSection(ctx, s.querySelector('h2'), 'accent', 24);
-  noteSource(s.querySelector('.leviers__source-repas'), [{ donnee: a17, sujet: 'Repas types' }]);
-  noteSource(s.querySelector('.leviers__source-cantine'), [x13]);
-  noteSource(s.querySelector('.leviers__source-tourisme'), [x21]);
-  s.querySelectorAll('.leviers__panneau').forEach((p, i) => i && fondPapier(p, { graine: 110 + i, ratio: [500, 600] }));
+    <h2 class="titre-section" id="titre-leviers">Tes leviers</h2>
+    <p class="leviers__intro">Trois repas, trois nuages. Survole ou touche une assiette.</p>
+    <div class="leviers__bande">
+      <ul class="leviers__assiettes"></ul>
+    </div>
+    <p class="leviers__unite">kg de CO₂e par repas · le végétarien émet ${nombre(boeuf / vegetarien, 1)} fois moins que le repas au bœuf.</p>`;
+  titreSection(ctx, s.querySelector('h2'), 'accent', 26);
+  const ul = s.querySelector('.leviers__assiettes');
 
-  // Barres cantine (objectif tracé à l'encre)
-  const lignes = s.querySelectorAll('.leviers__ligne');
-  const barres = [
-    barreObjectif(lignes[0], { valeur: x13.valeurs[0], objectif: objectifs[0], couleur: 'var(--accent)', graine: 61 }),
-    barreObjectif(lignes[1], { valeur: x13.valeurs[1], objectif: objectifs[1], couleur: 'var(--sante)', graine: 62 }),
-  ];
+  const items = repas.map((r, i) => {
+    const li = document.createElement('li');
+    li.className = `leviers__repas leviers__repas--${r.cle}`;
+    li.tabIndex = 0;
+    li.setAttribute('aria-label', `${r.nom}${NBSP}: ${nombre(r.v, 2)} kg de CO₂e`);
+    const nuage = image('climat/nuage-l.webp', 'leviers__nuage');
+    nuage.style.setProperty('--echelle', Math.sqrt(r.v / max).toFixed(3)); // aire ∝ valeur
+    const plat = document.createElement('div');
+    plat.className = 'leviers__plat';
+    plat.append(...r.couches());
+    const etiquette = document.createElement('p');
+    etiquette.className = `leviers__valeur${r.cle === 'vege' ? ' leviers__valeur--vege' : ''}`;
+    etiquette.innerHTML = `<span class="leviers__n">${nombre(r.v, 2)}</span>${NBSP}kg`;
+    fondPapier(etiquette, {
+      couleur: r.cle === 'vege' ? 'var(--sante)' : 'var(--fringe)',
+      graine: 230 + i,
+      ratio: [220, 80],
+    });
+    li.append(nuage, plat, etiquette);
+    ul.append(li);
+    compteur(ctx, etiquette.querySelector('.leviers__n'), r.v, { decimales: 2 });
+    return { li, nuage, plat, etiquette };
+  });
+  const fleche = document.createElement('span');
+  fleche.className = 'leviers__fleche';
+  fleche.setAttribute('aria-hidden', 'true');
+  fleche.textContent = '↙';
+  items[2].li.append(fleche);
 
-  // Simulateur
-  const plat = s.querySelector('.leviers__plat--depart .leviers__assiette');
-  plat.append(
-    image('aliments/assiette-vide.webp', 'leviers__fond'),
-    image('aliments/roquette.webp', 'leviers__roquette'),
+  // Survol / focus / tap : une assiette active, les autres s'atténuent
+  const activer = (actif) =>
+    items.forEach((it) => {
+      it.li.classList.toggle('est-actif', it === actif);
+      it.li.classList.toggle('est-attenue', !!actif && it !== actif);
+    });
+  items.forEach((it) => {
+    it.li.addEventListener('mouseenter', () => activer(it));
+    it.li.addEventListener('focus', () => activer(it));
+    it.li.addEventListener('click', () => activer(it.li.classList.contains('est-actif') ? null : it));
+  });
+  ul.addEventListener('mouseleave', () => activer(null));
+
+  const bande = s.querySelector('.leviers__bande');
+  entreePapier(ctx, items[0].plat, { trigger: bande, depuis: 'gauche', start: 'top 90%', end: 'top 40%' });
+  entreePapier(ctx, items[1].plat, { trigger: bande, depuis: 'bas', start: 'top 90%', end: 'top 40%' });
+  entreePapier(ctx, items[2].plat, { trigger: bande, depuis: 'droite', start: 'top 90%', end: 'top 40%' });
+  entreePapier(
+    ctx,
+    items.map((it) => it.etiquette),
+    { trigger: bande, depuis: 'bas', start: 'top 70%', end: 'top 30%', decalage: 0.15 },
   );
-  const viande = image(DEPARTS[0].sprite, 'leviers__viande');
-  plat.append(viande);
-  s.querySelector('.leviers__assiette--veg').append(image('assiette-lentilles.webp', 'leviers__fond'));
-  const vDepart = s.querySelector('.leviers__v-depart');
-  const resultat = s.querySelector('.leviers__resultat');
-  const departs = s.querySelector('.leviers__departs');
-  const etat = { v: a17.valeurs[DEPARTS[0].indice] };
-
-  function choisir(d, anime = true) {
-    departs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cle === d.cle)));
-    const v = a17.valeurs[d.indice];
-    const ratio = v / vegetalien;
-    resultat.innerHTML = `Jusqu’à <strong>${nombre(v - vegetalien, 2)}${NBSP}kg CO2e</strong> de moins par repas en passant au végétalien (${nombre(vegetalien, 2)}${NBSP}kg), soit ×${nombre(ratio, 1)}${NBSP}entre les deux. Au végétarien${NBSP}: ${nombre(v - vegetarien, 2)}${NBSP}kg de moins.`;
-    if (!anime || reduced) {
-      vDepart.textContent = nombre(v, 2);
-      viande.querySelector('img').src = new URL(`../../assets/img/${d.sprite}`, import.meta.url).href;
-      etat.v = v;
-      return;
-    }
-    gsap.to(etat, { v, duration: 0.6, ease: 'power2.out', onUpdate: () => (vDepart.textContent = nombre(etat.v, 2)) });
-    gsap
-      .timeline()
-      .to(viande, { y: -220, rotation: 25, duration: 0.25, ease: stopEase(0.25) })
-      .add(() => (viande.querySelector('img').src = new URL(`../../assets/img/${d.sprite}`, import.meta.url).href))
-      .to(viande, { y: 0, rotation: 0, duration: 0.33, ease: stopEase(0.33) })
-      .add(jitter(gsap, viande, 0.17));
-  }
-  DEPARTS.forEach((d, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'bouton-papier';
-    b.dataset.cle = d.cle;
-    b.innerHTML = `<span>${d.libelle}</span>`;
-    fondPapier(b, { couleur: 'var(--accent)', graine: 80 + i, ratio: [200, 60] });
-    b.addEventListener('click', () => choisir(d));
-    departs.append(b);
-  });
-  choisir(DEPARTS[0], false);
-
-  const piste = s.querySelector('.leviers__piste');
-  if (reduced) {
-    s.classList.add('leviers--vertical');
-    return;
-  }
-  gsap.set(barres, { scaleX: 0, transformOrigin: '0% 50%' });
-  const course = () => Math.max(0, piste.scrollWidth - s.clientWidth);
-  const pan = gsap.to(piste, { x: () => -course(), ease: 'none' });
-  ScrollTrigger.create({
-    trigger: s,
-    start: 'top top',
-    end: () => '+=' + course() * 1.1,
-    pin: true,
-    scrub: true,
-    invalidateOnRefresh: true,
-    animation: pan,
-  });
-  ScrollTrigger.create({
-    trigger: lignes[0],
-    containerAnimation: pan,
-    start: 'left 80%',
-    once: true,
-    onEnter: () => gsap.to(barres, { scaleX: 1, duration: 0.6, ease: stopEase(0.6), stagger: 0.2 }),
-  });
+  items.forEach((it) =>
+    surgirDe(ctx, it.nuage, it.plat, { trigger: bande, start: 'top 45%', end: 'top 15%', echelle: 0.2 }),
+  );
+  if (reduced) return;
+  // L'assiette végétarienne « respire » pour guider vers l'appel
+  gsap.to(items[2].plat, { scale: 1.035, duration: 0.6, ease: 'steps(4)', yoyo: true, repeat: -1, delay: 1 });
+  gsap.to(fleche, { x: -8, y: 8, duration: 0.5, ease: 'steps(3)', yoyo: true, repeat: -1 });
 }

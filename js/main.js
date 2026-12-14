@@ -11,11 +11,12 @@ import * as climat from './scenes/climat.js';
 import * as transition from './scenes/transition.js';
 import * as eau from './scenes/eau.js';
 import * as sante from './scenes/sante.js';
+import * as gaspillage from './scenes/gaspillage.js';
 import * as bilan from './scenes/bilan.js';
 import * as leviers from './scenes/leviers.js';
 import * as appel from './scenes/appel.js';
 
-const SCENES = [accroche, constat, question, climat, transition, eau, sante, bilan, leviers, appel];
+const SCENES = [accroche, constat, question, climat, transition, eau, sante, gaspillage, bilan, leviers, appel];
 
 async function demarrer() {
   const { gsap, ScrollTrigger, Lenis } = window;

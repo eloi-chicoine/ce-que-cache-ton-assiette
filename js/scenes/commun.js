@@ -67,11 +67,20 @@ export function image(src, classe = '', { largeur } = {}) {
 
 /** Position verticale dans le document, sans tenir compte des transformations en cours. */
 function hautDocument(el) {
+  if (!(el instanceof HTMLElement)) {
+    // SVG : pas d'offsetTop, on se cale sur le parent HTML
+    const p = el.parentElement;
+    return hautDocument(p) + el.getBoundingClientRect().top - p.getBoundingClientRect().top;
+  }
   let y = 0;
   for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
   return y;
 }
 function gaucheDocument(el) {
+  if (!(el instanceof HTMLElement)) {
+    const p = el.parentElement;
+    return gaucheDocument(p) + el.getBoundingClientRect().left - p.getBoundingClientRect().left;
+  }
   let x = 0;
   for (let n = el; n; n = n.offsetParent) x += n.offsetLeft;
   return x;
@@ -95,14 +104,19 @@ export function entreePapier(
   const fraction = (parseFloat(start.split(' ')[1]) || 80) / 100; // « top 80% » → 0,8
   const r = gsap.utils.random;
   const vertical = depuis === 'haut' || depuis === 'bas';
+  const taille = (c) =>
+    c instanceof HTMLElement
+      ? [c.offsetWidth, c.offsetHeight]
+      : [c.getBoundingClientRect().width, c.getBoundingClientRect().height];
   const horsEcran = (c) => {
+    const [lw, lh] = taille(c);
     if (vertical) {
       // haut de l'élément dans l'écran au moment où l'animation démarre
       const haut = fraction * window.innerHeight + (hautDocument(c) - hautDocument(declencheur));
-      return depuis === 'haut' ? -(haut + c.offsetHeight + 60) : window.innerHeight - haut + 60;
+      return depuis === 'haut' ? -(haut + lh + 60) : window.innerHeight - haut + 60;
     }
     const gauche = gaucheDocument(c);
-    return depuis === 'gauche' ? -(gauche + c.offsetWidth + 60) : window.innerWidth - gauche + 60;
+    return depuis === 'gauche' ? -(gauche + lw + 60) : window.innerWidth - gauche + 60;
   };
   const tl = gsap.timeline({
     scrollTrigger: { trigger: declencheur, start, end, scrub: 0.4, invalidateOnRefresh: true },
@@ -150,4 +164,89 @@ export function compteur(
 /** Paliers de stop-motion « sur place » (petit tremblé à l'arrivée), pour un élément déjà en place. */
 export function poser(gsap, cibles, duree = 0.25) {
   return jitter(gsap, cibles, duree);
+}
+
+/** Sprite de la maquette v2 (assets/img/v2/<nom>.webp), dans un calque animable. */
+export function sprite(nom, classe = '') {
+  return image(`v2/${nom}.webp`, classe);
+}
+
+/**
+ * Entrée par le côté le plus proche : chaque élément arrive du bord gauche ou droit de l'écran
+ * selon la moitié où il se pose (les éléments centraux alternent). Même mécanique que entreePapier.
+ */
+export function entreeCotes(ctx, cibles, opts = {}) {
+  const liste = ctx.gsap.utils.toArray(cibles);
+  const gauche = [];
+  const droite = [];
+  liste.forEach((c, i) => {
+    const r = c.getBoundingClientRect();
+    const milieu = r.left + r.width / 2;
+    const centre = window.innerWidth / 2;
+    if (Math.abs(milieu - centre) < 40) (i % 2 ? droite : gauche).push(c);
+    else (milieu < centre ? gauche : droite).push(c);
+  });
+  return [
+    entreePapier(ctx, gauche, { ...opts, depuis: 'gauche' }),
+    entreePapier(ctx, droite, { ...opts, depuis: 'droite' }),
+  ];
+}
+
+/**
+ * Sortie d'une zone cachée : l'élément part du centre d'un « cache » posé devant lui
+ * (assiette, poubelle, bande de papier…), réduit, puis glisse jusqu'à sa place en paliers.
+ * Le cache doit être au-dessus dans l'empilement (z-index) : on ne voit l'élément qu'en sortant.
+ */
+export function surgirDe(
+  { gsap, reduced },
+  cibles,
+  cache,
+  { trigger, start = 'top 75%', end = 'top 30%', decalage = 0.12, echelle = 0.55 } = {},
+) {
+  const liste = gsap.utils.toArray(cibles);
+  if (reduced || !liste.length) return null;
+  const centre = (e) => {
+    // centre sans transformations : on remonte la chaîne offsetParent
+    let x = e.offsetWidth / 2;
+    let y = e.offsetHeight / 2;
+    for (let n = e; n; n = n.offsetParent) {
+      x += n.offsetLeft;
+      y += n.offsetTop;
+    }
+    return { x, y };
+  };
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: trigger ?? cache, start, end, scrub: 0.4, invalidateOnRefresh: true },
+  });
+  liste.forEach((c, i) => {
+    const t = i * decalage;
+    tl.fromTo(
+      c,
+      {
+        x: () => centre(cache).x - centre(c).x,
+        y: () => centre(cache).y - centre(c).y,
+        scale: echelle,
+        rotation: gsap.utils.random(-25, 25),
+      },
+      { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.6, ease: stopEase(0.6), immediateRender: true },
+      t,
+    ).add(jitter(gsap, c, 0.17), t + 0.6);
+  });
+  return tl;
+}
+
+/** Fente : l'élément monte depuis l'intérieur d'un conteneur à overflow masqué (bande de papier). */
+export function fente({ gsap, reduced }, cibles, { trigger, start = 'top 80%', end = 'top 45%', decalage = 0.1 } = {}) {
+  const liste = gsap.utils.toArray(cibles);
+  if (reduced || !liste.length) return null;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: trigger ?? liste[0], start, end, scrub: 0.4 } });
+  liste.forEach((c, i) =>
+    tl.fromTo(
+      c,
+      { yPercent: 110 },
+      { yPercent: 0, duration: 0.5, ease: stopEase(0.5), immediateRender: true },
+      i * decalage,
+    ),
+  );
+  return tl;
 }

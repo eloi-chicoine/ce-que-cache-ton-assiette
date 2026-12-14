@@ -1,59 +1,21 @@
-// Scène 7 — +1 repas : retour au calme. L'assiette végétarienne se compose image par image,
-// un jour du calendrier est entouré, puis le chiffre calculé (A17) et l'appel à l'action.
-// Pied de page : liste des sources générée depuis data.json.
+// Scène 8 — +1 repas (maquette v2) : un curseur en papier de 1 à 7 repas végétariens par semaine
+// (input range natif, accessible au clavier). Le gain se recalcule en direct :
+// (bœuf − végétarien) × 52 semaines × n, d'après A17. Chaque repas choisi coche un jour du calendrier.
+// Pied de page : toutes les sources réellement affichées, plus les notes de calcul (seul endroit du site
+// où figurent les sources).
 
-import { titreSection, fondPapier, image, entreePapier, NBSP } from './commun.js';
-import { donnee } from '../lib/data.js';
-import { nombre, noteSource, organisme } from '../lib/format.js';
+import { titreSection, fondPapier, image, sprite, entreePapier, NBSP } from './commun.js';
+import { donnee, affichees } from '../lib/data.js';
+import { nombre, organisme } from '../lib/format.js';
 import { el as svgEl } from '../lib/svg.js';
+import { stopEase } from '../lib/motion.js';
 
 const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
 const SEMAINES = 52;
 
-export function init(ctx) {
-  const { gsap, data, reduced } = ctx;
-  const a17 = donnee(data, 'A17');
-  const [, vegetarien, , , boeuf] = a17.valeurs;
-  const gainAn = (boeuf - vegetarien) * SEMAINES;
-
-  const s = document.getElementById('appel');
-  s.innerHTML = `
-    <h2 class="titre-section" id="titre-appel">+1 repas</h2>
-    <p class="appel__sous-titre">végétarien de plus par semaine.</p>
-    <div class="appel__table">
-      <div class="appel__assiette" aria-hidden="true"></div>
-      <div class="appel__calendrier" aria-hidden="true"><div class="appel__jours"></div></div>
-      <div class="appel__texte">
-        <p class="appel__phrase">Bon pour toi, léger pour la planète.</p>
-        <p>Remplacer chaque semaine un repas au bœuf par un repas végétarien${NBSP}: jusqu’à <strong>${nombre(gainAn)}${NBSP}kg CO2e</strong> de moins par an.</p>
-        <p class="dataviz__source appel__source"></p>
-        <a class="bouton-papier appel__cta" href="#accroche"><span>Revoir le parcours</span></a>
-      </div>
-    </div>`;
-  titreSection(ctx, s.querySelector('h2'), 'accent', 28);
-  noteSource(s.querySelector('.appel__source'), [{ donnee: a17, sujet: 'Repas types' }]);
-  s.querySelector('.appel__source').prepend(
-    `Calcul${NBSP}: (${nombre(boeuf, 2)} − ${nombre(vegetarien, 2)}) kg × ${SEMAINES} semaines. `,
-  );
-  fondPapier(s.querySelector('.appel__cta'), { couleur: 'var(--accent)', graine: 140, ratio: [260, 60] });
-
-  // Assiette qui se compose : assiette vide, puis lentilles, carottes, roquette, pain
-  const zone = s.querySelector('.appel__assiette');
-  const couches = [
-    'aliments/assiette-vide.webp',
-    'aliments/lentilles.webp',
-    'aliments/carottes.webp',
-    'aliments/roquette.webp',
-    'aliments/pain.webp',
-  ].map((src, i) => image(src, `appel__couche appel__couche--${i}`));
-  zone.append(...couches);
-
-  // Calendrier en papier : 7 jours, un jour entouré à l'encre
-  const cal = s.querySelector('.appel__calendrier');
-  fondPapier(cal, { graine: 150, ratio: [300, 260] });
-  const jours = cal.querySelector('.appel__jours');
-  JOURS.forEach((j) => jours.append(Object.assign(document.createElement('span'), { textContent: j })));
-  const cercle = svgEl('svg', { viewBox: '0 0 60 60', class: 'appel__cercle' });
+/** Cercle d'encre tracé à la main autour d'un jour. */
+function cercle() {
+  const svg = svgEl('svg', { viewBox: '0 0 60 60', class: 'appel__cercle', 'aria-hidden': 'true' });
   const trace = svgEl(
     'path',
     {
@@ -62,42 +24,130 @@ export function init(ctx) {
       stroke: 'var(--accent)',
       'stroke-width': 4,
       'stroke-linecap': 'round',
+      'stroke-dasharray': 180,
+      'stroke-dashoffset': 180,
     },
-    cercle,
+    svg,
   );
-  jours.children[2].append(cercle);
+  return { svg, trace };
+}
 
-  if (!reduced) {
-    entreePapier(ctx, couches, { trigger: zone, depuis: 'haut', start: 'top 85%', end: 'center 45%', decalage: 0.25 });
-    const longueur = 180;
-    gsap.set(trace, { strokeDasharray: longueur, strokeDashoffset: longueur });
-    gsap.to(trace, {
-      strokeDashoffset: 0,
-      ease: 'steps(6)',
-      scrollTrigger: { trigger: cal, start: 'top 75%', end: 'top 45%', scrub: 0.4 },
+export function init(ctx) {
+  const { gsap, data, reduced } = ctx;
+  const a17 = donnee(data, 'A17');
+  const [, vegetarien, , , boeuf] = a17.valeurs;
+  const gainRepas = (boeuf - vegetarien) * SEMAINES;
+
+  const s = document.getElementById('appel');
+  s.innerHTML = `
+    <div class="appel__entete">
+      <h2 class="titre-section" id="titre-appel">+1 repas</h2>
+      <p class="appel__sous-titre">végétarien de plus par semaine.</p>
+    </div>
+    <div class="appel__scene">
+      <div class="appel__assiette" aria-hidden="true"></div>
+      <div class="appel__calendrier" aria-hidden="true"><div class="appel__agrafes"><i></i><i></i><i></i></div><div class="appel__jours"></div></div>
+    </div>
+    <div class="appel__gain etiquette-v2 etiquette-v2--grande">
+      <p class="appel__nombre" aria-live="polite">−<span class="appel__n">${nombre(gainRepas)}</span>${NBSP}kg CO₂e${NBSP}/${NBSP}an</p>
+      <p class="appel__texte">en remplaçant <span class="appel__nb">1 repas</span> au bœuf par un repas végétarien chaque semaine.</p>
+    </div>
+    <div class="appel__curseur">
+      <label for="appel-repas" class="visually-hidden">Nombre de repas végétariens par semaine</label>
+      <input id="appel-repas" type="range" min="1" max="7" step="1" value="1" />
+      <div class="appel__crans" aria-hidden="true">${JOURS.map((_, i) => `<span>${i + 1}</span>`).join('')}</div>
+    </div>
+    <a class="bouton-papier appel__cta" href="#accroche"><span>Revoir le parcours</span></a>`;
+  titreSection(ctx, s.querySelector('h2'), 'accent', 28);
+  fondPapier(s.querySelector('.appel__gain'), { graine: 141, ratio: [700, 180] });
+  fondPapier(s.querySelector('.appel__cta'), { couleur: 'var(--accent)', graine: 140, ratio: [260, 60] });
+
+  // Assiette + fourchette (la fourchette arrive par le bord gauche)
+  const zone = s.querySelector('.appel__assiette');
+  const assiette = image('assiette-lentilles.webp', 'appel__plat');
+  const fourchette = sprite('fourchette', 'appel__fourchette');
+  zone.append(fourchette, assiette);
+
+  // Calendrier : 7 jours, un cercle par repas choisi
+  const cal = s.querySelector('.appel__calendrier');
+  fondPapier(cal, { graine: 150, ratio: [320, 240] });
+  const jours = cal.querySelector('.appel__jours');
+  const cercles = JOURS.map((j) => {
+    const span = Object.assign(document.createElement('span'), { textContent: j });
+    const c = cercle();
+    span.append(c.svg);
+    jours.append(span);
+    return c.trace;
+  });
+
+  // Curseur : rail et bouton en papier par-dessus l'input natif (qui garde le clavier et le focus)
+  const curseur = s.querySelector('.appel__curseur');
+  const input = curseur.querySelector('input');
+  const rail = sprite('slider-rail', 'appel__rail');
+  const bouton = sprite('slider-bouton', 'appel__bouton');
+  curseur.prepend(rail);
+  curseur.append(bouton);
+  const n = s.querySelector('.appel__n');
+  const nb = s.querySelector('.appel__nb');
+  let dernier = 1;
+  const maj = () => {
+    const v = Number(input.value);
+    gsap.to(bouton, { left: `${((v - 1) / 6) * 100}%`, duration: 0.25, ease: 'steps(3)' });
+    nb.textContent = `${v}${NBSP}repas`;
+    const etat = { x: gainRepas * dernier };
+    gsap.to(etat, {
+      x: gainRepas * v,
+      duration: reduced ? 0 : 0.6,
+      ease: 'power2.out',
+      onUpdate: () => (n.textContent = nombre(etat.x)),
     });
-  }
+    cercles.forEach((t, i) =>
+      gsap.to(t, { strokeDashoffset: i < v ? 0 : 180, duration: reduced ? 0 : 0.4, ease: 'steps(5)' }),
+    );
+    dernier = v;
+  };
+  input.addEventListener('input', maj);
+  gsap.set(bouton, { left: '0%' });
 
-  // Pied de page : toutes les sources utilisées, générées depuis data.json
+  const scene = s.querySelector('.appel__scene');
+  entreePapier(ctx, assiette, { trigger: scene, depuis: 'bas', start: 'top 95%', end: 'top 45%' });
+  entreePapier(ctx, fourchette, { trigger: scene, depuis: 'gauche', start: 'top 90%', end: 'top 40%' });
+  entreePapier(ctx, cal, { trigger: scene, depuis: 'droite', start: 'top 95%', end: 'top 45%' });
+  entreePapier(ctx, s.querySelector('.appel__gain'), { depuis: 'gauche', start: 'top 95%', end: 'top 60%' });
+  entreePapier(ctx, curseur, { depuis: 'bas', start: 'top 100%', end: 'top 75%' });
+  if (reduced) gsap.set(cercles[0], { strokeDashoffset: 0 });
+  else
+    gsap.to(cercles[0], {
+      strokeDashoffset: 0,
+      ease: stopEase(0.5),
+      scrollTrigger: { trigger: cal, start: 'top 60%', end: 'top 35%', scrub: 0.4 },
+    });
+
+  // ---- Pied de page : sources des données affichées + notes de calcul ----
   const pied = document.getElementById('pied');
-  const ids = data.utilisees.filter((id) => data.donnees[id]);
   const vus = new Map();
-  ids.forEach((id) => {
+  [...affichees].forEach((id) => {
     const d = data.donnees[id];
     const url = d.sources[0];
-    if (!vus.has(url)) vus.set(url, { url, org: organisme(url), ids: [] });
-    vus.get(url).ids.push(id);
+    if (!vus.has(url)) vus.set(url, { url, org: organisme(url), lignes: [] });
+    vus.get(url).lignes.push(`${d.indicateur.split(' (')[0]} (${d.annee})`);
   });
   pied.innerHTML = `
-    <p class="pied__mention">Projet étudiant BUT MMI · données ADEME, Insee, Santé publique France. Réalisé par Eloi Chicoine et Gabriel Trottmann Barale (2026). Projet pédagogique, sans lien officiel avec l’ADEME.</p>
     <h2 class="pied__titre">Sources</h2>
     <ul class="pied__sources"></ul>
-    <p class="pied__ia">Textures et objets en papier générés avec ChatGPT puis détourés ; aucune donnée n’est portée par une image générée.</p>`;
-  const ul = pied.querySelector('ul');
-  vus.forEach(({ url, org, ids: liste }) => {
+    <h3 class="pied__sous-titre">Calculs et précautions</h3>
+    <ul class="pied__notes">
+      <li>Gain annuel${NBSP}: (${nombre(boeuf, 2)} − ${nombre(vegetarien, 2)}) kg CO₂e × ${SEMAINES} semaines × nombre de repas remplacés.</li>
+      <li>153${NBSP}g par jour${NBSP}= 56${NBSP}kg${NBSP}/${NBSP}365. « ${nombre(boeuf / vegetarien, 1)} fois moins »${NBSP}= ${nombre(boeuf, 2)}${NBSP}/${NBSP}${nombre(vegetarien, 2)}.</li>
+      <li>Émissions par aliment (Agribalyse 3.2 via Impact CO2)${NBSP}: unité « kg CO₂e par kg » supposée, non écrite dans l’API.</li>
+      <li>Empreinte eau (WWF 2025)${NBSP}: les types d’eau comptés ne sont pas précisés${NBSP}; elle n’est pas additionnée à la part agricole (SDES).</li>
+    </ul>
+    <p class="pied__mention">Projet étudiant BUT MMI · SAÉ 3.Crea.03 · 2026. Réalisé par Eloi Chicoine et Gabriel Trottmann Barale. Projet pédagogique, sans lien officiel avec l’ADEME. Illustrations en papier générées avec ChatGPT puis détourées${NBSP}; aucune donnée n’est portée par une image générée.</p>`;
+  const ul = pied.querySelector('.pied__sources');
+  vus.forEach(({ url, org, lignes }) => {
     const li = document.createElement('li');
     const a = Object.assign(document.createElement('a'), { href: url, textContent: org, rel: 'noopener' });
-    li.append(a, ` — ${liste.map((id) => data.donnees[id].indicateur.split(' (')[0]).join(' ; ')}`);
+    li.append(a, ` · ${lignes.join(' ; ')}`);
     ul.append(li);
   });
 }

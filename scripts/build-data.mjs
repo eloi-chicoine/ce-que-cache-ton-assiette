@@ -14,7 +14,7 @@ const srcDir = join(root, 'data', 'src');
 // UTILISEES : chiffres tracés ou comptés (valeur numérique obligatoire).
 // UTILISEES_TEXTE : données citées en toutes lettres (repères, « moins de 2 sur 10 ») : vérification seule.
 const UTILISEES = ['A01', 'A02', 'A03', 'A05', 'A09', 'A17', 'A18', 'A19', 'A20', 'A21', 'A26', 'A31', 'A41', 'X01', 'X08', 'X13', 'X21', 'S02', 'S04'];
-const UTILISEES_TEXTE = ['S01', 'S03'];
+const UTILISEES_TEXTE = ['S01', 'S03', 'A36', 'X12'];
 
 /** Découpe une ligne CSV (séparateur « ; », champs entre guillemets possibles). */
 function parseLigne(ligne) {

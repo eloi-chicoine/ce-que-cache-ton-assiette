@@ -10,7 +10,7 @@
     />
     <meta
       name="claude:search"
-      content="Site de visualisation de données animé au défilement sur l'impact de l'alimentation : climat, eau et santé. Univers en papier découpé vu du dessus, animé en stop-motion : piste horizontale du champ à l'assiette, question avec feuille qui se déchire, verres d'eau, barres de repères santé, nuage de points sur nappe vichy, simulateur de repas. Récit de données, scrollytelling."
+      content="Site de visualisation de données animé au défilement sur l'impact de l'alimentation : climat, eau et santé. Univers en papier découpé vu du dessus, animé en stop-motion : piste horizontale du champ à l'assiette, question avec feuille qui se déchire, colonne d'eau graduée, thon en pièces articulées, fiches santé qui se retournent, poubelle du gaspillage, balance et barres sur nappe vichy, trois assiettes avec nuages de CO2, curseur +1 repas. Récit de données, scrollytelling."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/scenes/site.css" />
     <link rel="stylesheet" href="css/scenes/question.css" />
     <link rel="stylesheet" href="css/scenes/climat.css" />
+    <link rel="stylesheet" href="css/scenes/v2.css" />
     <script src="vendor/gsap.min.js" defer></script>
     <script src="vendor/ScrollTrigger.min.js" defer></script>
     <script src="vendor/lenis.min.js" defer></script>
@@ -41,6 +42,7 @@
       <section id="transition" class="scene-transition"></section>
       <section id="eau" class="scene-eau" aria-labelledby="titre-eau"></section>
       <section id="sante" class="scene" aria-labelledby="titre-sante"></section>
+      <section id="gaspillage" class="scene" aria-labelledby="titre-gaspillage"></section>
       <section id="bilan" class="scene scene-bilan" aria-labelledby="titre-bilan"></section>
       <section id="leviers" class="scene-leviers" aria-labelledby="titre-leviers"></section>
       <section id="appel" class="scene" aria-labelledby="titre-appel"></section>

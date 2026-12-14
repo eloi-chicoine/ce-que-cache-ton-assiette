@@ -1,40 +1,20 @@
-// Scène 5 — le bilan (dataviz signature) : sur une nappe vichy, chaque aliment est posé selon ses
-// émissions (axe horizontal, échelle logarithmique) et son repère santé PNNS (3 rangées).
-// Émissions : A18-A21, Agribalyse 3.2 via impactco2.fr (kg CO2e par kg, unité non écrite dans l'API :
-// « à confirmer »). Rangées santé : interprétation des repères PNNS 4 (S01, S03), à vérifier.
+// Scène 6 — le bilan (maquette v2), sur la nappe vichy :
+// 1. une balance en papier : l'entrecôte fait basculer le fléau, des paquets de lentilles tombent du haut
+//    de l'écran sur l'autre plateau sans le faire remonter (illustration qualitative, pas de « ×48 » :
+//    le rapport bœuf / lentilles est retiré tant que l'unité Agribalyse n'est pas confirmée, cf. NOTE-A20) ;
+// 2. un classement en barres strictement proportionnelles (A18-A21, kg CO2e par kg), qui arrivent par
+//    le bord gauche de l'écran ; chaque aliment sort de derrière le bout de sa barre.
 
-import { titreSection, img, NBSP } from './commun.js';
+import { titreSection, fondPapier, sprite, image, entreePapier, surgirDe, compteur, NBSP } from './commun.js';
 import { donnee } from '../lib/data.js';
-import { nombre, noteSource } from '../lib/format.js';
+import { nombre } from '../lib/format.js';
+import { bandePapier } from '../lib/paper.js';
 import { el as svgEl } from '../lib/svg.js';
-import { aleatoire } from '../lib/paper.js';
-import { stopEase, jitter } from '../lib/motion.js';
+import { stopEase } from '../lib/motion.js';
 
-const W = 1100;
-const H = 560;
-const M = { g: 150, d: 40, h: 30, b: 70 };
-const XMIN = 0.3;
-const XMAX = 40;
-const RANGEES = [
-  { cle: 'augmenter', libelle: 'À augmenter' },
-  { cle: 'varier', libelle: 'À varier' },
-  { cle: 'limiter', libelle: 'À limiter' },
-];
-
-const x = (v) => M.g + ((Math.log10(v) - Math.log10(XMIN)) / (Math.log10(XMAX) - Math.log10(XMIN))) * (W - M.g - M.d);
-const yRangee = (i) => M.h + ((i + 0.5) * (H - M.h - M.b)) / RANGEES.length;
-
-/** Trait d'encre légèrement tremblé, comme une ficelle posée sur la nappe. */
-function ficelle(x1, y1, x2, y2, graine) {
-  const r = aleatoire(graine);
-  const n = 24;
-  let d = `M${x1} ${y1}`;
-  for (let i = 1; i <= n; i++) {
-    const t = i / n;
-    d += `L${(x1 + (x2 - x1) * t + (r() - 0.5) * 2).toFixed(1)} ${(y1 + (y2 - y1) * t + (r() - 0.5) * 2).toFixed(1)}`;
-  }
-  return d;
-}
+const L = 520; // longueur de la plus grande barre (bœuf), en unités SVG
+const ANGLE = -11; // inclinaison du fléau vers le bœuf (degrés)
+const BRAS = 252 / 720; // demi-longueur du fléau rapportée à la largeur de la balance (maquette)
 
 export function init(ctx) {
   const { gsap, data, reduced } = ctx;
@@ -42,136 +22,101 @@ export function init(ctx) {
   const a19 = donnee(data, 'A19');
   const a20 = donnee(data, 'A20');
   const a21 = donnee(data, 'A21');
-  const s01 = donnee(data, 'S01');
-  const s03 = donnee(data, 'S03');
   const aliments = [
-    { nom: 'Lentilles', v: a20.valeurs[0], r: 0, img: 'aliments/lentilles.webp' },
-    { nom: 'Œufs', v: a21.valeurs[1], r: 1, dy: -36 },
-    { nom: 'Pâtes', v: a21.valeurs[3], r: 1, dy: 0 },
-    { nom: 'Riz', v: a21.valeurs[2], r: 1, dy: 36 },
-    { nom: 'Poulet', v: a19.valeurs[0], r: 1, img: 'aliments/poulet.webp' },
-    { nom: 'Crevettes', v: a21.valeurs[0], r: 1 },
-    { nom: 'Porc', v: a19.valeurs[1], r: 2 },
-    { nom: 'Bœuf', v: a18.valeurs[0], r: 2, img: 'aliments/steak.webp' },
+    { nom: 'Bœuf', v: a18.valeurs[0], sprite: () => sprite('entrecote') },
+    { nom: 'Porc', v: a19.valeurs[1], sprite: () => image('aliments/jambon.webp') },
+    { nom: 'Poulet', v: a19.valeurs[0], sprite: () => image('aliments/poulet.webp') },
+    { nom: 'Riz', v: a21.valeurs[2], sprite: () => sprite('riz') },
+    { nom: 'Lentilles', v: a20.valeurs[0], sprite: () => image('aliments/lentilles.webp') },
   ];
+  const max = Math.max(...aliments.map((a) => a.v));
 
   const s = document.getElementById('bilan');
   s.innerHTML = `
     <h2 class="titre-section" id="titre-bilan">Le bilan</h2>
-    <p class="bilan__intro">Ce qui pèse le plus sur le climat est aussi, souvent, ce que les repères santé conseillent de limiter.</p>
-    <figure class="dataviz bilan__figure">
-      <div class="bilan__nappe"></div>
-      <figcaption class="dataviz__source bilan__source"></figcaption>
-    </figure>`;
-  titreSection(ctx, s.querySelector('h2'), 'encre', 20);
+    <div class="bilan__scene">
+      <div class="bilan__balance" aria-hidden="true"></div>
+      <figure class="bilan__classement">
+        <figcaption class="bilan__unite">kg de CO₂e émis pour 1${NBSP}kg d’aliment</figcaption>
+        <ol class="bilan__barres"></ol>
+      </figure>
+    </div>
+    <p class="bilan__phrase etiquette-v2">Le bœuf pèse bien plus lourd que tout le reste.</p>`;
+  titreSection(ctx, s.querySelector('h2'), 'encre', 24);
+  fondPapier(s.querySelector('.bilan__phrase'), { graine: 133, ratio: [520, 80] });
+  fondPapier(s.querySelector('.bilan__unite'), { graine: 134, ratio: [420, 60] });
 
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${W} ${H}`,
-    role: 'img',
-    'aria-labelledby': 'bilan-t bilan-d',
-    class: 'bilan__svg',
+  // Classement : une ligne = barre + aliment qui sort de derrière le bout + valeur
+  const ol = s.querySelector('.bilan__barres');
+  const lignes = aliments.map((a, i) => {
+    const li = document.createElement('li');
+    li.className = 'bilan__ligne';
+    const largeur = (a.v / max) * L;
+    const svg = svgEl('svg', { viewBox: `0 0 ${L + 8} 44`, class: 'bilan__barre', 'aria-hidden': 'true' });
+    bandePapier(svg, { x: 0, y: 6, largeur, hauteur: 32, couleur: 'var(--climat)', graine: 210 + i });
+    const bout = document.createElement('div');
+    bout.className = 'bilan__bout';
+    bout.style.left = `${(largeur / (L + 8)) * 100}%`;
+    const objet = a.sprite();
+    objet.classList.add('bilan__aliment');
+    bout.innerHTML = `<span class="bilan__valeur">${nombre(a.v, 2)}</span>`;
+    bout.prepend(objet);
+    li.innerHTML = `<span class="bilan__nom">${a.nom}</span><span class="visually-hidden">${NBSP}: ${nombre(a.v, 2)} kg CO₂e par kg</span>`;
+    const piste = document.createElement('div');
+    piste.className = 'bilan__piste';
+    piste.append(svg, bout);
+    li.prepend(piste);
+    ol.append(li);
+    compteur(ctx, bout.querySelector('.bilan__valeur'), a.v, { decimales: 2 });
+    return { li, svg, objet, piste };
   });
-  svgEl('title', { id: 'bilan-t', text: 'Émissions et repères santé de 8 aliments' }, svg);
-  svgEl(
-    'desc',
-    {
-      id: 'bilan-d',
-      text: aliments
-        .map((a) => `${a.nom} : ${nombre(a.v, 2)} kg CO2e par kg, ${RANGEES[a.r].libelle.toLowerCase()}`)
-        .join(' ; '),
-    },
-    svg,
+
+  // Balance : socle, fléau, plateaux (gardent leur verticale), entrecôte, tas de lentilles
+  const balance = s.querySelector('.bilan__balance');
+  const pieces = {
+    socle: sprite('balance-socle', 'balance__socle'),
+    fleau: sprite('balance-fleau', 'balance__fleau'),
+    plateauG: sprite('balance-plateau-g', 'balance__plateau balance__plateau--g'),
+    plateauD: sprite('balance-plateau-d', 'balance__plateau balance__plateau--d'),
+  };
+  const boeuf = sprite('entrecote', 'balance__boeuf');
+  const tas = Array.from({ length: 6 }, (_, i) =>
+    image('aliments/lentilles.webp', `balance__lentilles balance__lentilles--${i}`),
   );
+  pieces.plateauG.append(boeuf);
+  pieces.plateauD.append(...tas);
+  balance.append(pieces.socle, pieces.plateauG, pieces.plateauD, pieces.fleau);
 
-  // Axes en ficelle d'encre
-  svgEl('path', { d: ficelle(M.g - 10, H - M.b, W - M.d + 10, H - M.b, 3), class: 'bilan__axe' }, svg);
-  svgEl('path', { d: ficelle(M.g - 10, M.h - 10, M.g - 10, H - M.b, 4), class: 'bilan__axe' }, svg);
-  [0.5, 1, 2, 5, 10, 20].forEach((t) => {
-    svgEl('path', { d: `M${x(t)} ${H - M.b} L${x(t)} ${H - M.b + 8}`, class: 'bilan__axe' }, svg);
-    svgEl(
-      'text',
-      {
-        x: x(t),
-        y: H - M.b + 28,
-        'text-anchor': 'middle',
-        class: 'dataviz__label dataviz__label--2',
-        text: nombre(t, t < 1 ? 1 : 0),
-      },
-      svg,
-    );
-  });
-  svgEl(
-    'text',
-    {
-      x: W - M.d,
-      y: H - 12,
-      'text-anchor': 'end',
-      class: 'dataviz__label',
-      text: 'kg CO2e par kg d’aliment (échelle logarithmique)',
-    },
-    svg,
+  const scene = s.querySelector('.bilan__scene');
+  entreePapier(ctx, balance, { trigger: scene, depuis: 'gauche', start: 'top 95%', end: 'top 45%' });
+  entreePapier(
+    ctx,
+    lignes.map((l) => l.piste),
+    { trigger: ol, depuis: 'gauche', start: 'top 85%', end: 'top 35%', decalage: 0.12 },
   );
-  RANGEES.forEach((rg, i) => {
-    svgEl(
-      'text',
-      { x: M.g - 24, y: yRangee(i) + 5, 'text-anchor': 'end', class: 'dataviz__label bilan__rangee', text: rg.libelle },
-      svg,
+  lignes.forEach((l) => surgirDe(ctx, l.objet, l.piste, { trigger: ol, start: 'top 55%', end: 'top 25%' }));
+  entreePapier(ctx, s.querySelector('.bilan__phrase'), { depuis: 'bas', start: 'top 100%', end: 'top 70%' });
+  if (reduced) {
+    gsap.set(pieces.fleau, { rotation: ANGLE });
+    return;
+  }
+  // Le fléau penche vers le bœuf ; les plateaux suivent les bouts du fléau en restant verticaux
+  const tl = gsap.timeline({ scrollTrigger: { trigger: balance, start: 'top 45%', end: 'bottom 40%', scrub: 0.4 } });
+  const dy = () => Math.sin((-ANGLE * Math.PI) / 180) * BRAS * balance.offsetWidth;
+  tl.fromTo(
+    boeuf,
+    { y: () => -window.innerHeight },
+    { y: 0, duration: 0.4, ease: stopEase(0.4), immediateRender: true },
+    0,
+  )
+    .to(pieces.fleau, { rotation: ANGLE, duration: 0.4, ease: 'steps(5)' }, 0.4)
+    .to(pieces.plateauG, { y: dy, duration: 0.4, ease: 'steps(5)' }, 0.4)
+    .to(pieces.plateauD, { y: () => -dy(), duration: 0.4, ease: 'steps(5)' }, 0.4)
+    // Paquets de lentilles : ils tombent du haut de l'écran, le fléau ne bouge plus
+    .fromTo(
+      tas,
+      { y: () => -window.innerHeight, rotation: () => gsap.utils.random(-40, 40) },
+      { y: 0, rotation: 0, duration: 0.3, ease: 'steps(4)', stagger: 0.12, immediateRender: true },
+      0.85,
     );
-    if (i)
-      svgEl(
-        'path',
-        {
-          d: ficelle(M.g, M.h + (i * (H - M.h - M.b)) / 3, W - M.d, M.h + (i * (H - M.h - M.b)) / 3, 10 + i),
-          class: 'bilan__separation',
-        },
-        svg,
-      );
-  });
-
-  // Pastilles d'aliments
-  const pastilles = aliments.map((a, i) => {
-    const g = svgEl(
-      'g',
-      {
-        class: 'bilan__pastille',
-        transform: `translate(${x(a.v).toFixed(1)} ${(yRangee(a.r) + (a.dy ?? 0)).toFixed(1)})`,
-      },
-      svg,
-    );
-    const inner = svgEl('g', {}, g);
-    if (a.img) {
-      svgEl('circle', { r: 34, fill: 'var(--fringe)', transform: 'translate(2 3)', opacity: 0.6 }, inner);
-      svgEl('image', { href: img(a.img), x: -34, y: -34, width: 68, height: 68 }, inner);
-    } else {
-      svgEl('circle', { r: 15, fill: 'var(--shadow)', transform: 'translate(2 3)' }, inner);
-      svgEl('circle', { r: 15, fill: 'var(--fringe)' }, inner);
-      svgEl('circle', { r: 11, fill: ['var(--sante)', 'var(--neutre)', 'var(--climat)'][a.r] }, inner);
-    }
-    const dx = a.img ? 40 : 22;
-    svgEl('text', { x: dx, y: -2, class: 'dataviz__label', text: a.nom }, inner);
-    svgEl('text', { x: dx, y: 15, class: 'dataviz__label dataviz__label--2', text: `${nombre(a.v, 2)} kg` }, inner);
-    void i;
-    return inner;
-  });
-  s.querySelector('.bilan__nappe').append(svg);
-
-  noteSource(s.querySelector('.bilan__source'), [
-    { donnee: a18, sujet: 'Émissions' },
-    { donnee: s01, sujet: 'Repères santé' },
-    { donnee: s03, sujet: 'Légumes secs' },
-  ]);
-  s.querySelector('.bilan__source').prepend(
-    `Émissions par kg d’aliment (Agribalyse 3.2 ; unité kg CO2e/kg non écrite dans l’API, à confirmer). Rangées${NBSP}: lecture des repères PNNS 4, à vérifier. `,
-  );
-
-  if (reduced) return;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 80%', end: 'bottom 70%', scrub: 0.4 } });
-  pastilles.forEach((p, i) => {
-    tl.fromTo(
-      p,
-      { y: -(H + window.innerHeight * 1.2), rotation: gsap.utils.random(-30, 30) },
-      { y: 0, rotation: 0, duration: 0.5, ease: stopEase(0.5) },
-      i * 0.18,
-    ).add(jitter(gsap, p, 0.17), i * 0.18 + 0.5);
-  });
 }

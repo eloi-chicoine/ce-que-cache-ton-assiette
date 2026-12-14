@@ -1,7 +1,7 @@
 // Scène 0 — accroche : « TON ASSIETTE compte, pour la planète et pour toi. »
 // L'assiette se soulève au défilement et laisse glisser 3 étiquettes cachées dessous (climat, eau, santé).
 
-import { titreSection, fondPapier, image, NBSP } from './commun.js';
+import { titreSection, fondPapier, image, sprite, NBSP } from './commun.js';
 import { PICTOS } from '../lib/pictos.js';
 import { stopEase } from '../lib/motion.js';
 
@@ -56,7 +56,14 @@ export function init(ctx) {
     return et;
   });
   const assiette = image('assiette-lentilles.webp', 'accroche__assiette');
-  table.append(assiette);
+  const fourchette = sprite('fourchette', 'accroche__fourchette');
+  const cuillere = image('aliments/cuillere.webp', 'accroche__cuillere');
+  table.append(assiette, fourchette, cuillere);
+  // Feuilles de roquette dans les coins, à moitié hors de la page (parallaxe au défilement)
+  const feuilles = ['hg', 'bg', 'bd', 'hd'].map((coin) =>
+    image('aliments/roquette.webp', `accroche__feuille accroche__feuille--${coin}`),
+  );
+  s.append(...feuilles);
 
   if (reduced) {
     etiquettes.forEach((et, i) =>
@@ -64,8 +71,45 @@ export function init(ctx) {
     );
     return;
   }
-  // Arrivée : l'assiette tombe sur la table en paliers
-  gsap.from(assiette, { y: -window.innerHeight, rotation: -20, duration: 0.7, ease: stopEase(0.7), delay: 0.2 });
+  // Arrivée : l'assiette se pose en paliers, les couverts glissent depuis les bords de l'écran,
+  // les feuilles entrent par les coins
+  gsap.from(assiette, { scale: 0.9, rotation: 8, autoAlpha: 0, duration: 0.6, ease: stopEase(0.6), delay: 0.2 });
+  gsap.from(fourchette, {
+    x: () => -fourchette.getBoundingClientRect().right - 40,
+    rotation: -25,
+    duration: 0.7,
+    ease: stopEase(0.7),
+    delay: 0.5,
+  });
+  gsap.from(cuillere, {
+    x: () => window.innerWidth - cuillere.getBoundingClientRect().left + 40,
+    rotation: 30,
+    duration: 0.7,
+    ease: stopEase(0.7),
+    delay: 0.6,
+  });
+  feuilles.forEach((f, i) => {
+    const [dx, dy] = [
+      [-1, -1],
+      [-1, 1],
+      [1, 1],
+      [1, -1],
+    ][i];
+    gsap.from(f, {
+      x: dx * 260,
+      y: dy * 260,
+      rotation: dx * 40,
+      duration: 0.6,
+      ease: stopEase(0.6),
+      delay: 0.3 + i * 0.1,
+    });
+    gsap.to(f.querySelector('img'), {
+      y: dy * -80,
+      rotation: dx * 12,
+      ease: 'none',
+      scrollTrigger: { trigger: s, start: 'top top', end: 'bottom top', scrub: true },
+    });
+  });
   // Au défilement : l'assiette se soulève, les étiquettes glissent de dessous
   const tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: '+=70%', scrub: 0.4 } });
   tl.to(assiette, { y: -70, scale: 1.06, rotation: -7, duration: 0.5, ease: stopEase(0.5) }, 0);
