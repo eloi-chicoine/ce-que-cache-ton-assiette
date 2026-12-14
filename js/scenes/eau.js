@@ -2,7 +2,7 @@
 // X08 empreinte eau de l'alimentation (WWF 2025, eau visible + cachée, types d'eau non précisés)
 // X01 part de l'agriculture dans l'eau consommée en France (SDES) : présentée à part, jamais additionnée.
 
-import { titreSection, fondPapier, image, entreePapier, compteur, NBSP } from './commun.js';
+import { titreSection, fondPapier, image, entreePapier, surgirDe, compteur, NBSP } from './commun.js';
 import { donnee } from '../lib/data.js';
 import { nombre, noteSource } from '../lib/format.js';
 import { aleatoire } from '../lib/paper.js';
@@ -83,7 +83,7 @@ export function init(ctx) {
   s.querySelector('.eau__verre-legende').append(verre());
 
   const zone = s.querySelector('.eau__assiette-zone');
-  const assiette = image('assiette-lentilles.webp', 'eau__assiette');
+  const assiette = image('aliments/assiette-vide.webp', 'eau__assiette'); // assiette vide : l'eau est « cachée »
   zone.append(assiette);
   const verres = [];
   for (let i = 0; i < nbVerres; i++) {
@@ -97,7 +97,8 @@ export function init(ctx) {
     verres.push(calque);
   }
   compteur(ctx, s.querySelector('.eau__nombre'), mangee, { suffixe: `${NBSP}L` });
-  entreePapier(ctx, assiette, { trigger: zone, depuis: 'haut', start: 'top 90%', end: 'top 45%' });
-  entreePapier(ctx, verres, { trigger: zone, depuis: 'haut', start: 'top 70%', end: 'bottom 60%', decalage: 0.12 });
+  // L'assiette arrive par la gauche ; les verres sortent de dessous l'assiette (zone cachée)
+  entreePapier(ctx, assiette, { trigger: zone, depuis: 'gauche', start: 'top 90%', end: 'top 45%' });
+  surgirDe(ctx, verres, assiette, { trigger: zone, start: 'top 50%', end: 'bottom 70%', decalage: 0.08, echelle: 0.4 });
   entreePapier(ctx, s.querySelector('.eau__carte'), { depuis: 'bas', start: 'top 100%', end: 'top 60%' });
 }

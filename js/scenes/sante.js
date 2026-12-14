@@ -84,7 +84,12 @@ export function init(ctx) {
   const carottes = image('aliments/carottes.webp', 'sante__carottes');
   zone.append(assiette, carottes, jambon, lentilles);
 
-  entreePapier(ctx, [assiette, carottes, jambon], { trigger: zone, depuis: 'haut', start: 'top 95%', end: 'top 50%' });
+  entreePapier(ctx, [assiette, carottes, jambon], {
+    trigger: zone,
+    depuis: 'gauche',
+    start: 'top 95%',
+    end: 'top 50%',
+  });
   if (reduced) {
     gsap.set(jambon, { autoAlpha: 0 });
     return;

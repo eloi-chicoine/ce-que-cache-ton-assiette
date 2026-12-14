@@ -11,9 +11,13 @@ export async function chargerDonnees(url = new URL('../../data/data.json', impor
   return cache;
 }
 
+/** Identifiants réellement lus par les scènes : le pied de page ne cite que ces sources. */
+export const affichees = new Set();
+
 /** Récupère une donnée par id ; erreur explicite si elle n'existe pas. */
 export function donnee(data, id) {
   const d = data.donnees[id];
   if (!d) throw new Error(`Donnée ${id} absente de data.json`);
+  affichees.add(id);
   return d;
 }

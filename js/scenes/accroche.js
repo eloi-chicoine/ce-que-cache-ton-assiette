@@ -4,11 +4,13 @@
 import { titreSection, fondPapier, image, NBSP } from './commun.js';
 import { PICTOS } from '../lib/pictos.js';
 import { stopEase } from '../lib/motion.js';
+import { chargerLottie } from '../lib/lottie.js';
 
+// Positions finales en % du diamètre de l'assiette : les étiquettes se posent juste au bord
 const ETIQUETTES = [
-  { cle: 'gaz', mot: 'climat', couleur: 'var(--climat)', fin: { x: -250, y: 150, r: -12 } },
-  { cle: 'goutte', mot: 'eau', couleur: 'var(--eau)', fin: { x: 20, y: 250, r: 4 } },
-  { cle: 'coeur', mot: 'santé', couleur: 'var(--sante)', fin: { x: 250, y: 130, r: 10 } },
+  { cle: 'gaz', mot: 'climat', couleur: 'var(--climat)', fin: { x: -0.52, y: 0.3, r: -8 } },
+  { cle: 'goutte', mot: 'eau', couleur: 'var(--eau)', fin: { x: 0, y: 0.56, r: 3 } },
+  { cle: 'coeur', mot: 'santé', couleur: 'var(--sante)', fin: { x: 0.52, y: 0.3, r: 7 } },
 ];
 const ENTREES = [
   { cle: 'seul', libelle: 'seul·e' },
@@ -27,7 +29,9 @@ export function init(ctx) {
       <div class="selecteur" role="group" aria-labelledby="accroche-question"></div>
     </div>
     <div class="accroche__table" aria-hidden="true"></div>
-    <p class="accroche__suite"><span aria-hidden="true">↓</span> Descends sous l’assiette</p>`;
+    <p class="accroche__suite"><span class="accroche__fleche" aria-hidden="true"></span> Descends sous l’assiette</p>`;
+  // Flèche animée en Lottie (stop-motion 12 i/s) ; immobile si les animations sont réduites
+  chargerLottie(s.querySelector('.accroche__fleche'), 'fleche', { loop: !reduced, autoplay: !reduced });
 
   titreSection(ctx, s.querySelector('h1'), 'accent', 4);
 
@@ -42,6 +46,8 @@ export function init(ctx) {
     b.addEventListener('click', () => {
       selecteur.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       document.documentElement.dataset.entree = e.cle;
+      // Les scènes qui personnalisent leur contenu (leviers, +1 repas) écoutent ce choix
+      document.dispatchEvent(new CustomEvent('entree', { detail: e.cle }));
     });
     selecteur.append(b);
   });
@@ -58,23 +64,25 @@ export function init(ctx) {
   const assiette = image('assiette-lentilles.webp', 'accroche__assiette');
   table.append(assiette);
 
+  const d = () => assiette.offsetWidth;
+  const fin = (i, axe) => ETIQUETTES[i].fin[axe] * d();
   if (reduced) {
-    etiquettes.forEach((et, i) =>
-      gsap.set(et, { x: ETIQUETTES[i].fin.x, y: ETIQUETTES[i].fin.y, rotation: ETIQUETTES[i].fin.r }),
-    );
+    etiquettes.forEach((et, i) => gsap.set(et, { x: fin(i, 'x'), y: fin(i, 'y'), rotation: ETIQUETTES[i].fin.r }));
     return;
   }
   // Arrivée : l'assiette tombe sur la table en paliers
   gsap.from(assiette, { y: -window.innerHeight, rotation: -20, duration: 0.7, ease: stopEase(0.7), delay: 0.2 });
   // Au défilement : l'assiette se soulève, les étiquettes glissent de dessous
-  const tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: '+=70%', scrub: 0.4 } });
+  // L'accroche reste épinglée pendant que les étiquettes sortent : pas d'écran à moitié vide
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: s, start: 'top top', end: '+=60%', pin: true, scrub: 0.4, invalidateOnRefresh: true },
+  });
   tl.to(assiette, { y: -70, scale: 1.06, rotation: -7, duration: 0.5, ease: stopEase(0.5) }, 0);
   etiquettes.forEach((et, i) => {
-    const f = ETIQUETTES[i].fin;
     tl.fromTo(
       et,
       { x: 0, y: 0, rotation: 0 },
-      { x: f.x, y: f.y, rotation: f.r, duration: 0.6, ease: stopEase(0.6) },
+      { x: () => fin(i, 'x'), y: () => fin(i, 'y'), rotation: ETIQUETTES[i].fin.r, duration: 0.6, ease: stopEase(0.6) },
       0.15 + i * 0.1,
     );
   });

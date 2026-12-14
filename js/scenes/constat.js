@@ -2,7 +2,7 @@
 // A02 empreinte par habitant (Insee 2018), A03 part dans l'empreinte (Insee 2018),
 // A41 part des systèmes alimentaires dans les GES mondiaux (FAO, 2015).
 
-import { titreSection, fondPapier, image, entreePapier, compteur, NBSP } from './commun.js';
+import { titreSection, fondPapier, entreePapier, compteur, NBSP } from './commun.js';
 import { donnee } from '../lib/data.js';
 import { nombre, noteSource } from '../lib/format.js';
 
@@ -19,7 +19,7 @@ export function init(ctx) {
       valeur: a02.valeurs[0],
       dec: 2,
       suffixe: `${NBSP}t`,
-      texte: 'de CO2e par personne et par an : l’empreinte de ce que mange un Français.',
+      texte: 'de CO₂e par personne et par an : l’empreinte de ce que mange un Français.',
     },
     {
       d: a03,
@@ -55,9 +55,6 @@ export function init(ctx) {
     compteur(ctx, a.querySelector('.ticket__nombre'), t.valeur, { decimales: t.dec, suffixe: t.suffixe });
     return a;
   });
-  const assiette = image('assiette-lentilles.webp', 'constat__assiette');
-  s.querySelector('.constat__table').append(assiette);
 
   entreePapier(ctx, elements, { trigger: zone, depuis: 'bas', start: 'top 95%', end: 'top 35%', decalage: 0.25 });
-  entreePapier(ctx, assiette, { trigger: zone, depuis: 'haut', start: 'top 95%', end: 'top 40%' });
 }

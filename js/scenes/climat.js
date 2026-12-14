@@ -11,12 +11,19 @@ export function init({ gsap, ScrollTrigger, data, reduced }) {
   h2.textContent = 'Climat';
   titrePapier(h2, { couleur: 'climat', graine: 3 });
   const n = render(s, data, { titre: h2 });
+  // Légende de lecture (les sources sont regroupées dans le pied de page)
+  const legende = document.createElement('p');
+  legende.className = 'climat__legende';
+  legende.textContent =
+    'Longueur de chaque bande = part de l’étape dans l’empreinte carbone de notre alimentation. La production pèse plus que tout le reste réuni.';
+  s.append(legende);
   vie(gsap, n, { reduced });
   const titreTl = assembler(gsap, h2, { reduced });
   ScrollTrigger.create({ trigger: s, start: 'top 70%', once: true, onEnter: () => titreTl.play() });
 
   if (reduced) {
     s.classList.add('climat--defilant'); // la piste se lit en faisant défiler la zone horizontalement
+    legende.textContent += ' Fais défiler la piste vers la droite →';
     return;
   }
   const course = () => Math.max(0, n.piste.getBoundingClientRect().width - s.clientWidth);

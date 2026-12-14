@@ -1,6 +1,6 @@
 // Scène 5 — le bilan (dataviz signature) : sur une nappe vichy, chaque aliment est posé selon ses
 // émissions (axe horizontal, échelle logarithmique) et son repère santé PNNS (3 rangées).
-// Émissions : A18-A21, Agribalyse 3.2 via impactco2.fr (kg CO2e par kg, unité non écrite dans l'API :
+// Émissions : A18-A21, Agribalyse 3.2 via impactco2.fr (kg CO₂e par kg, unité non écrite dans l'API :
 // « à confirmer »). Rangées santé : interprétation des repères PNNS 4 (S01, S03), à vérifier.
 
 import { titreSection, img, NBSP } from './commun.js';
@@ -77,7 +77,7 @@ export function init(ctx) {
     {
       id: 'bilan-d',
       text: aliments
-        .map((a) => `${a.nom} : ${nombre(a.v, 2)} kg CO2e par kg, ${RANGEES[a.r].libelle.toLowerCase()}`)
+        .map((a) => `${a.nom} : ${nombre(a.v, 2)} kg CO₂e par kg, ${RANGEES[a.r].libelle.toLowerCase()}`)
         .join(' ; '),
     },
     svg,
@@ -107,7 +107,7 @@ export function init(ctx) {
       y: H - 12,
       'text-anchor': 'end',
       class: 'dataviz__label',
-      text: 'kg CO2e par kg d’aliment (échelle logarithmique)',
+      text: 'kg CO₂e par kg d’aliment (échelle logarithmique)',
     },
     svg,
   );
@@ -161,16 +161,19 @@ export function init(ctx) {
     { donnee: s03, sujet: 'Légumes secs' },
   ]);
   s.querySelector('.bilan__source').prepend(
-    `Émissions par kg d’aliment (Agribalyse 3.2 ; unité kg CO2e/kg non écrite dans l’API, à confirmer). Rangées${NBSP}: lecture des repères PNNS 4, à vérifier. `,
+    `Émissions par kg d’aliment (Agribalyse 3.2 ; unité kg CO₂e/kg non écrite dans l’API, à confirmer). Rangées${NBSP}: lecture des repères PNNS 4, à vérifier. `,
   );
 
   if (reduced) return;
+  // Chaque pastille glisse dans SA rangée depuis le bord gauche de la nappe (masqué) :
+  // elle ne traverse jamais une autre rangée, aucun état intermédiaire ne montre une donnée fausse.
   const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 80%', end: 'bottom 70%', scrub: 0.4 } });
   pastilles.forEach((p, i) => {
+    const a = aliments[i];
     tl.fromTo(
       p,
-      { y: -(H + window.innerHeight * 1.2), rotation: gsap.utils.random(-30, 30) },
-      { y: 0, rotation: 0, duration: 0.5, ease: stopEase(0.5) },
+      { x: -(x(a.v) + 160), rotation: gsap.utils.random(-30, 30) },
+      { x: 0, rotation: 0, duration: 0.5, ease: stopEase(0.5) },
       i * 0.18,
     ).add(jitter(gsap, p, 0.17), i * 0.18 + 0.5);
   });

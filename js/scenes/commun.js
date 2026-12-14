@@ -151,3 +151,45 @@ export function compteur(
 export function poser(gsap, cibles, duree = 0.25) {
   return jitter(gsap, cibles, duree);
 }
+
+/**
+ * Sortie d'une zone cachée : l'élément part du centre d'un « cache » posé devant lui
+ * (assiette…), réduit, puis glisse jusqu'à sa place en paliers. Le cache doit être au-dessus
+ * dans l'empilement (z-index) : on ne voit l'élément qu'au moment où il sort de dessous.
+ */
+export function surgirDe(
+  { gsap, reduced },
+  cibles,
+  cache,
+  { trigger, start = 'top 75%', end = 'top 30%', decalage = 0.12, echelle = 0.55 } = {},
+) {
+  const liste = gsap.utils.toArray(cibles);
+  if (reduced || !liste.length) return null;
+  const centre = (e) => {
+    let x = e.offsetWidth / 2;
+    let y = e.offsetHeight / 2;
+    for (let n = e; n; n = n.offsetParent) {
+      x += n.offsetLeft;
+      y += n.offsetTop;
+    }
+    return { x, y };
+  };
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: trigger ?? cache, start, end, scrub: 0.4, invalidateOnRefresh: true },
+  });
+  liste.forEach((c, i) => {
+    const t = i * decalage;
+    tl.fromTo(
+      c,
+      {
+        x: () => centre(cache).x - centre(c).x,
+        y: () => centre(cache).y - centre(c).y,
+        scale: echelle,
+        rotation: gsap.utils.random(-25, 25),
+      },
+      { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.6, ease: stopEase(0.6), immediateRender: true },
+      t,
+    ).add(jitter(gsap, c, 0.17), t + 0.6);
+  });
+  return tl;
+}

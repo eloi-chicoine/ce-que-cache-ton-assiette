@@ -173,7 +173,7 @@ export function render(conteneur, data, { titre } = {}) {
   figure.className = 'dataviz dv-climat';
   figure.innerHTML = `
     <p class="sr-only">Part de chaque étape, du champ à l'assiette, dans l'empreinte carbone de l'alimentation en France
-      (${total} Mt CO2e, ${a09.annee}).</p>
+      (${total} Mt CO₂e, ${a09.annee}).</p>
     <div class="dv-climat__piste"></div>
     <figcaption class="dataviz__source dv-climat__source"></figcaption>`;
   const piste = figure.querySelector('.dv-climat__piste');
@@ -210,7 +210,7 @@ export function render(conteneur, data, { titre } = {}) {
       y: BANDE.y,
       largeur: valeur * PX_PAR_POINT,
       hauteur: BANDE.hauteur,
-      couleur: e.couleur ?? 'var(--neutre)',
+      couleur: e.couleur ?? 'var(--climat-2)', // même série que la production, en plus clair (gris = lu comme image cassée)
       graine: 10 + i,
       classe: 'dv-climat__bande',
     });
@@ -269,7 +269,7 @@ export function render(conteneur, data, { titre } = {}) {
       { donnee: a09, sujet: 'Source' },
       { donnee: a05, sujet: 'Méthane' },
     ],
-    `Part de chaque étape dans l'empreinte carbone de l'alimentation en France (${total} Mt CO2e).`,
+    `Part de chaque étape dans l'empreinte carbone de l'alimentation en France (${total} Mt CO₂e).`,
   );
 
   // 5. Titre de section posé sur la table, en haut à gauche de la piste (maquette)
@@ -353,8 +353,9 @@ export function timeline(
   // Panier : la salade, la carotte puis la tomate tombent dedans, une fois le panier posé
   const legumes = n.objets.find((o) => o.cle === 'panier').img.pieces;
   const tp = quand(ETAPES.find((e) => e.cle === 'distribution').x, 0.95, 3) + 0.75;
-  gsap.set([legumes.salade, legumes.carotte, legumes.tomate], { y: -260 });
-  tl.to(
+  // Invisibles tant qu'ils ne tombent pas (sinon la tomate flottait seule au-dessus du panier)
+  gsap.set([legumes.salade, legumes.carotte, legumes.tomate], { y: -260, autoAlpha: 0 });
+  tl.to([legumes.salade, legumes.carotte, legumes.tomate], { autoAlpha: 1, duration: 0.01, stagger: 0.2 }, tp).to(
     [legumes.salade, legumes.carotte, legumes.tomate],
     { y: 0, duration: 0.4, ease: stopEase(0.4), stagger: 0.2 },
     tp,

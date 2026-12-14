@@ -4,6 +4,7 @@
 // En prefers-reduced-motion : simple fondu vers la couleur de la scène Eau.
 
 import { image } from './commun.js';
+import { chargerLottie, allerA } from '../lib/lottie.js';
 import { aleatoire } from '../lib/paper.js';
 import { el as svgEl } from '../lib/svg.js';
 
@@ -22,7 +23,7 @@ function couche(W, H, graine) {
   return { papier: chemin(0), frange: chemin(7) };
 }
 
-export function init({ gsap, reduced }) {
+export function init({ gsap, ScrollTrigger, reduced }) {
   const s = document.getElementById('transition');
   s.setAttribute('aria-hidden', 'true');
   const W = 1600;
@@ -44,16 +45,54 @@ export function init({ gsap, reduced }) {
   const koi = image('koi.webp', 'transition__koi');
   s.append(koi);
 
+  // Goutte Lottie : la vapeur de la casserole (fin de la piste Climat) tombe et éclabousse l'eau
+  const zoneGoutte = document.createElement('div');
+  zoneGoutte.className = 'transition__goutte';
+  s.append(zoneGoutte);
+  const goutte = chargerLottie(zoneGoutte, 'goutte');
+
   if (reduced) {
+    // Animations réduites : simple bandeau d'eau (pas d'écran vide), goutte à son dernier état
+    s.classList.add('transition--reduite');
     gsap.set(groupes, { x: 0 });
     gsap.set(koi, { display: 'none' });
+    goutte.then((a) => allerA(a, 1));
     return;
   }
   gsap.set(groupes, { x: -(W + 160) });
+  // La goutte tombe pendant que la section arrive à l'écran, au rythme du défilement
+  goutte.then((a) =>
+    ScrollTrigger.create({
+      trigger: s,
+      start: 'top 85%',
+      end: 'top top',
+      scrub: true,
+      onUpdate: (st) => allerA(a, st.progress),
+    }),
+  );
+  // La première vague entre déjà par le bord gauche pendant que la section arrive (pas d'écran vide)
+  const amorce = -(W + 160) * 0.55;
+  gsap.fromTo(
+    groupes[0],
+    { x: -(W + 160) },
+    {
+      x: amorce,
+      ease: 'steps(6)',
+      immediateRender: false,
+      scrollTrigger: { trigger: s, start: 'top bottom', end: 'top top', scrub: 0.4 },
+    },
+  );
   const tl = gsap.timeline({
     scrollTrigger: { trigger: s, start: 'top top', end: '+=160%', pin: true, scrub: 0.4 },
   });
-  groupes.forEach((g, i) => tl.to(g, { x: 0, duration: 1, ease: 'steps(10)' }, i * 0.35));
+  groupes.forEach((g, i) =>
+    tl.fromTo(
+      g,
+      { x: i ? -(W + 160) : amorce },
+      { x: 0, duration: 1, ease: 'steps(10)', immediateRender: false },
+      i * 0.35,
+    ),
+  );
   // Le koï traverse en ondulant (paliers à 12 i/s)
   tl.fromTo(
     koi,

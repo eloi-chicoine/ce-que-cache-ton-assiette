@@ -673,3 +673,167 @@ body {
     padding-top: var(--s-7);
   }
 }
+
+/* ===== Corrections du 14 déc. (revue complète du prototype) ===== */
+
+/* Sources : uniquement dans le pied de page */
+main .dataviz__source,
+main .ticket__source {
+  display: none;
+}
+/* Les éléments qui entrent par les côtés ne créent pas de défilement horizontal */
+main > section {
+  overflow-x: clip;
+}
+/* Les titres restent au-dessus des objets qui passent pendant leur entrée */
+.titre-section,
+.accroche__titre {
+  position: relative;
+  z-index: 6;
+}
+
+/* Accroche : étiquettes plus lisibles, flèche Lottie */
+.etiquette {
+  padding: 18px 26px;
+  font: 700 clamp(18px, 1.8vw, 24px) / 1 var(--font-serif);
+}
+.etiquette__picto svg {
+  width: 36px;
+  height: 36px;
+}
+.accroche__fleche {
+  display: inline-block;
+  width: 24px;
+  height: 32px;
+  vertical-align: middle;
+}
+
+/* Constat : plus d'assiette, les trois tickets occupent la largeur */
+@media (min-width: 900px) {
+  .constat__table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .constat__tickets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Climat : légende de lecture à la place de la note de source */
+.climat__legende {
+  position: absolute;
+  left: var(--margin);
+  bottom: var(--s-5);
+  z-index: 3;
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--fs-data);
+  color: var(--ink-2);
+}
+.climat--defilant {
+  scrollbar-width: auto;
+  padding-bottom: var(--s-8);
+}
+.climat--defilant .climat__legende {
+  position: sticky;
+  left: var(--margin);
+}
+
+/* Transition : goutte Lottie, version réduite compacte */
+.transition__goutte {
+  position: absolute;
+  left: 6%;
+  top: 0;
+  width: clamp(90px, 12vw, 180px);
+  aspect-ratio: 240 / 360;
+  z-index: 3;
+  pointer-events: none;
+}
+.transition--reduite {
+  height: 34vh;
+}
+
+/* Leviers : valeur lisible, carte Cantine mise en avant pour « au RU » */
+.etiquette-valeur b {
+  font: 900 clamp(28px, 3vw, 40px) / 1 var(--font-serif);
+}
+.leviers__panneau--pour-toi {
+  outline: 3px solid var(--accent);
+  outline-offset: 8px;
+}
+.leviers__pour-toi {
+  display: inline-block;
+  margin: 0 0 var(--s-3);
+  padding: 4px 10px;
+  background: var(--accent);
+  color: var(--white);
+  font: 500 var(--fs-data) / 1.2 var(--font-sans);
+}
+
+/* +1 repas : calendrier d'une semaine sur une seule ligne */
+.appel__calendrier {
+  max-width: none;
+  width: min(100%, 440px);
+  padding: var(--s-6) var(--s-5) var(--s-5);
+}
+.appel__jours {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.appel__jours span {
+  padding: 16px 0;
+}
+.appel__cercle {
+  inset: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+}
+
+/* Bilan sur mobile : la nappe défile horizontalement, avec une indication */
+@media (max-width: 699px) {
+  .bilan__nappe {
+    overflow-x: auto;
+  }
+  .bilan__figure::before {
+    content: 'Glisse la nappe pour tout voir →';
+    display: block;
+    margin-bottom: var(--s-2);
+    font-size: var(--fs-data);
+    color: var(--ink-2);
+  }
+  .leviers--vertical .leviers__panneau--repas {
+    min-height: 0;
+  }
+}
+
+/* Pied de page */
+.pied__sous-titre {
+  margin: var(--s-6) 0 var(--s-3);
+  font: 700 16px / 1.2 var(--font-serif);
+  color: var(--ink);
+}
+.pied__notes {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+}
+.pied__mention {
+  margin-top: var(--s-6);
+}
+@media (min-width: 900px) {
+  .appel__table {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+}
+/* Eau : les verres sortent de dessous l'assiette vide */
+.eau__assiette {
+  z-index: 2;
+}
+.eau__verre {
+  z-index: 1;
+}
+
+.leviers__pour-toi[hidden] {
+  display: none;
+}

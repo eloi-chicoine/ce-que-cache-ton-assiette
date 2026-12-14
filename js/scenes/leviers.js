@@ -49,7 +49,7 @@ export function init(ctx) {
   const a17 = donnee(data, 'A17');
   const x13 = donnee(data, 'X13');
   const x21 = donnee(data, 'X21');
-  const [vegetalien, vegetarien] = a17.valeurs;
+  const [, vegetarien] = a17.valeurs;
   const objectifs = (x13.indicateur.match(/objectifs EGalim : (\d+) \/ (\d+)/) ?? []).slice(1).map(Number);
   const partTourisme = Number(
     String(x21.precision)
@@ -65,14 +65,15 @@ export function init(ctx) {
         <p class="leviers__question" id="leviers-depart">Ton repas de départ${NBSP}:</p>
         <div class="selecteur leviers__departs" role="group" aria-labelledby="leviers-depart"></div>
         <div class="leviers__tapis">
-          <div class="leviers__plat leviers__plat--depart"><div class="leviers__assiette"></div><p class="etiquette-valeur"><span class="leviers__v-depart"></span> kg CO2e par repas</p></div>
+          <div class="leviers__plat leviers__plat--depart"><div class="leviers__assiette"></div><p class="etiquette-valeur"><b class="leviers__v-depart"></b> kg CO₂e par repas</p></div>
           <p class="leviers__fleche" aria-hidden="true">→</p>
-          <div class="leviers__plat"><div class="leviers__assiette leviers__assiette--veg"></div><p class="etiquette-valeur">${nombre(vegetarien, 2)} kg CO2e par repas<br><span>végétarien</span></p></div>
+          <div class="leviers__plat"><div class="leviers__assiette leviers__assiette--veg"></div><p class="etiquette-valeur"><b>${nombre(vegetarien, 2)}</b> kg CO₂e par repas<br><span>végétarien</span></p></div>
         </div>
         <p class="leviers__resultat" aria-live="polite"></p>
         <p class="dataviz__source leviers__source-repas"></p>
       </section>
-      <section class="leviers__panneau" aria-label="À la cantine">
+      <section class="leviers__panneau leviers__panneau--cantine" aria-label="À la cantine">
+        <p class="leviers__pour-toi" hidden>Pour toi, au RU</p>
         <h3 class="leviers__titre">À la cantine</h3>
         <p class="leviers__texte">La loi EGalim fixe des objectifs d’achats en restauration collective. On en est loin.</p>
         <figure class="leviers__ligne"><figcaption><strong>${nombre(x13.valeurs[0], 1)}${NBSP}%</strong> d’achats durables et de qualité</figcaption></figure>
@@ -83,7 +84,7 @@ export function init(ctx) {
       <section class="leviers__panneau" aria-label="En vacances">
         <h3 class="leviers__titre">En vacances</h3>
         <p class="figure-chiffre leviers__chiffre">${nombre(partTourisme, 1)}${NBSP}%</p>
-        <p class="leviers__texte">de l’empreinte carbone du tourisme en France vient de ce qu’on mange en voyage (${nombre(x21.valeurs[0], 1)}${NBSP}Mt CO2e).</p>
+        <p class="leviers__texte">de l’empreinte carbone du tourisme en France vient de ce qu’on mange en voyage (${nombre(x21.valeurs[0], 1)}${NBSP}Mt CO₂e).</p>
         <p class="dataviz__source leviers__source-tourisme"></p>
       </section>
     </div>`;
@@ -117,8 +118,9 @@ export function init(ctx) {
   function choisir(d, anime = true) {
     departs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cle === d.cle)));
     const v = a17.valeurs[d.indice];
-    const ratio = v / vegetalien;
-    resultat.innerHTML = `Jusqu’à <strong>${nombre(v - vegetalien, 2)}${NBSP}kg CO2e</strong> de moins par repas en passant au végétalien (${nombre(vegetalien, 2)}${NBSP}kg), soit ×${nombre(ratio, 1)}${NBSP}entre les deux. Au végétarien${NBSP}: ${nombre(v - vegetarien, 2)}${NBSP}kg de moins.`;
+    // Comparaison avec l'assiette affichée (végétarien), pas avec le végétalien
+    const ratio = v / vegetarien;
+    resultat.innerHTML = `En passant au végétarien${NBSP}: <strong>${nombre(v - vegetarien, 2)}${NBSP}kg CO₂e</strong> de moins par repas, soit ${nombre(ratio, 1)}${NBSP}fois moins.`;
     if (!anime || reduced) {
       vDepart.textContent = nombre(v, 2);
       viande.querySelector('img').src = new URL(`../../assets/img/${d.sprite}`, import.meta.url).href;
@@ -145,8 +147,17 @@ export function init(ctx) {
   });
   choisir(DEPARTS[0], false);
 
+  // Choix « au RU » dans l'accroche : la carte Cantine est mise en avant
+  const cantine = s.querySelector('.leviers__panneau--cantine');
+  document.addEventListener('entree', (e) => {
+    const ru = e.detail === 'ru';
+    cantine.classList.toggle('leviers__panneau--pour-toi', ru);
+    cantine.querySelector('.leviers__pour-toi').hidden = !ru;
+  });
+
   const piste = s.querySelector('.leviers__piste');
-  if (reduced) {
+  // Mobile : les panneaux s'empilent (le défilement horizontal les faisait se chevaucher)
+  if (reduced || window.matchMedia('(max-width: 699px)').matches) {
     s.classList.add('leviers--vertical');
     return;
   }
