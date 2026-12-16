@@ -311,3 +311,5 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;
 .foot dt{font:700 18px 'Fraunces',serif;color:var(--card)}
 .foot dd{margin:0}
 @media (max-width:759px){ .foot .srcs{grid-template-columns:minmax(0,1fr)} .foot dd{margin-bottom:8px} }
+
+#bin #binLid{position:absolute;left:0;top:0;width:100%;height:auto}

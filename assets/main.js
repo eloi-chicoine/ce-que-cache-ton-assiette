@@ -403,15 +403,21 @@
   /* ---------- 07 GASPILLAGE : tout finit dans la poubelle ---------- */
   const k = () => innerWidth / 1440;
   const toBin = el => { const a = el.getBoundingClientRect(), b = $('#bin').getBoundingClientRect(); return { x: (b.left + b.width * .5 - a.left - a.width / 2) / k(), y: (b.top + b.height * .05 - a.top - a.height / 2) / k() }; };
-  const s7 = tl('#s7', 'top 55%'); dropTiles($('#s7'), s7);
-  s7.from('#tray', { x: -300, duration: .5, ease: ST(5) }, .1).from('#barq', { y: -200, opacity: 0, duration: .4, ease: ST(4) }, .3)
+  // intro jouée à l'entrée, puis la scène est épinglée : le couvercle s'ouvre, tout tombe dedans, il se referme
+  const rim = el => { const t = toBin(el); return { x: t.x, y: t.y + $('#bin').getBoundingClientRect().height * .19 / k() }; };
+  const s7i = tl('#s7', 'top 55%'); dropTiles($('#s7'), s7i);
+  s7i.from('#tray', { x: -300, duration: .5, ease: ST(5) }, .1).from('#barq', { y: -200, opacity: 0, duration: .4, ease: ST(4) }, .3)
     .from('#bin', { y: 200, opacity: 0, duration: .4, ease: ST(4) }, .4)
-    .from('#s7 .arrow', { opacity: 0, duration: .2, ease: ST(2), stagger: .2 }, .6)
-    .add(() => L.tampon && L.tampon.goToAndPlay(0, true), 1);
-  $$('#tray .rest').forEach((r, i) => s7.to(r, { keyframes: [{ y: -80, rotation: 30 }, { x: () => toBin(r).x / 2, y: () => toBin(r).y - 120 }, { x: () => toBin(r).x, y: () => toBin(r).y, rotation: 120, scale: .5 }, { opacity: 0 }], duration: .9, ease: ST(4) }, 1.4 + i * .3));
-  s7.to(['#barq', '#dlc', '#lot-tampon'], { keyframes: [{ y: -60 }, { x: () => toBin($('#barq')).x / 2, y: () => toBin($('#barq')).y - 140 }, { x: () => toBin($('#barq')).x, y: () => toBin($('#barq')).y, rotation: 90, scale: .35 }, { opacity: 0 }], duration: 1, ease: ST(4) }, 2.4)
-    .to('#bin', { rotation: 3, duration: .1, ease: ST(1), repeat: 5, yoyo: true }, 3.3)
-    .from('#c71', { y: 80, rotation: 6, opacity: 0, duration: .35, ease: ST(4) }, 3.4).add(count($('#c71 .count'), 1), 3.5);
+    .from('#s7 .arrow', { opacity: 0, duration: .2, ease: ST(2), stagger: .2 }, .6);
+  const s7 = gsap.timeline({ scrollTrigger: { trigger: '#s7', start: 'top top', end: '+=2800', pin: true, scrub: .3 } });
+  s7.add(() => L.tampon && L.tampon.goToAndPlay(0, true), .3)
+    .to('#binLid', { rotation: 22, y: -2, transformOrigin: '97% 24%', duration: .4, ease: ST(4) }, .6);
+  $$('#tray .rest').forEach((r, i) => s7.to(r, { keyframes: [{ y: -80, rotation: 30 }, { x: () => rim(r).x / 2, y: () => rim(r).y - 160 }, { x: () => rim(r).x, y: () => rim(r).y - 20, rotation: 120, scale: .5 }, { y: () => rim(r).y + 30, scale: .3, opacity: 0 }], duration: .9, ease: ST(5) }, 1 + i * .6));
+  s7.to(['#barq', '#dlc', '#lot-tampon'], { keyframes: [{ y: -60 }, { x: () => rim($('#barq')).x / 2, y: () => rim($('#barq')).y - 180 }, { x: () => rim($('#barq')).x, y: () => rim($('#barq')).y - 20, rotation: 90, scale: .35 }, { y: () => rim($('#barq')).y + 30, scale: .25, opacity: 0 }], duration: 1.1, ease: ST(6) }, 2.9)
+    .to('#binLid', { rotation: 0, y: 0, duration: .25, ease: ST(3) }, 4.15)
+    .to('#bin', { rotation: 3, duration: .1, ease: ST(1), repeat: 5, yoyo: true }, 4.4)
+    .from('#c71', { y: 80, rotation: 6, opacity: 0, duration: .35, ease: ST(4) }, 4.5).add(count($('#c71 .count'), 1), 4.6)
+    .set({}, {}, 6.4); // temps d'arrêt avant de repartir
 
   /* ---------- 08 BILAN : la balance s'équilibre ---------- */
   const fleau = $('.balance .fleau'), panG = $('.panG'), panD = $('.panD'), Lh = 252;
