@@ -102,12 +102,12 @@
   /* étiquettes papier : sprites du kit (papier déchiré à frange blanche, comme les tuiles) — cf. CSS .lbl.paper */
 
   /* thermomètre : mercure (boule + jauge) en une pièce masquée ; le niveau suit le défilement de la section, par crans,
-     de « vide » (jauge rentrée dans la boule) à 2,1 t (5 % au-dessus du trait 2 t) quand la section est centrée */
+     de « vide » (jauge rentrée dans la boule) à 2,02 t (1 % au-dessus du trait 2 t) quand la section est centrée */
   const merc = $('#thermoMerc');
   const drawMerc = p => { if (!merc) return;
     const t = $('#thermo'), s = $('#seuil2'), W = t.offsetWidth, H = t.offsetHeight;
     const cx = W * 89.5 / 190, cy = H * 370 / 469, rb = W * 55 / 190, hw = W * 26.5 / 190;
-    const line = s.offsetTop - t.offsetTop, full = cy - (cy - line) * 1.05, empty = cy - rb * .3;
+    const line = s.offsetTop - t.offsetTop, full = cy - (cy - line) * 1.01, empty = cy - rb * .3;
     const top = empty + (full - empty) * p;              // sommet de la jauge (centre de son arrondi + rayon)
     const capY = top + hw, rectH = Math.max(0, cy - capY);
     const m = `radial-gradient(circle ${rb}px at ${cx}px ${cy}px, #000 98%, transparent 100%),` +
