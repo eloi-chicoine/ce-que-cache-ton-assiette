@@ -312,5 +312,4 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;
 .foot dd{margin:0}
 @media (max-width:759px){ .foot .srcs{grid-template-columns:minmax(0,1fr)} .foot dd{margin-bottom:8px} }
 
-#bin #binLid{position:absolute;left:0;top:0;width:100%;height:auto}
-#s7 #tray,#s7 #barq,#s7 #dlc,#s7 #lot-tampon{z-index:6}#s7 #bin{z-index:3}
+#s7 #tray,#s7 #barq,#s7 #dlc,#s7 #lot-tampon{z-index:6}#s7 #bin,#s7 #binOpen{z-index:3}#s7 #binFront{z-index:7}#s7 #binOpen,#s7 #binFront{opacity:0}
