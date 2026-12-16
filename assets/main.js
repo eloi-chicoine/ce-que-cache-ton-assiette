@@ -44,7 +44,7 @@
       h.append(row);
     });
   });
-  const applyTorn = () => { $$('.lbl, .ticket, .ribbon, .kraft, .cal, .cal-head, .column:not(.small)').forEach(e => torn(e, 5)); };
+  const applyTorn = () => { $$('.foot .lbl').forEach(e => torn(e, 8)); $$('.lbl:not(.foot .lbl), .ticket, .ribbon, .kraft, .cal, .cal-head, .column:not(.small)').forEach(e => torn(e, 5)); };
   applyTorn();
 
   /* ---------- 03 : étapes du champ à l'assiette (A09, IDDRI/ADEME, % de 163 Mt, données 2012) — 9 px par point de % ---------- */
@@ -64,8 +64,8 @@
     rank.insertAdjacentHTML('beforeend',
       `<div class="a rankrow" style="--x:780;--y:${y};--w:640;--h:100">
         <div class="bar" style="left:0;width:${w}px"></div>
-        <img class="rimg" src="assets/img/${img}.webp" alt="" style="position:absolute;left:${w + 8}px;top:0;width:80px">
-        <p class="big" style="position:absolute;left:${w + 96}px;top:24px;font-size:30px"><span class="count" data-to="${v}" data-dec="${v % 1 ? 2 : 0}">${String(v).replace('.', ',')}</span></p>
+        <img class="rimg" src="assets/img/${img}.webp" alt="" style="position:absolute;left:${Math.max(w + 8, 112)}px;top:0;width:80px">
+        <p class="big" style="position:absolute;left:${Math.max(w + 8, 112) + 88}px;top:24px;font-size:30px"><span class="count" data-to="${v}" data-dec="${v % 1 ? 2 : 0}">${String(v).replace('.', ',')}</span></p>
         <p class="serif" style="position:absolute;left:0;top:66px;font-size:18px;color:var(--ink)">${n}</p></div>`);
   });
   $$('#rank .bar').forEach(e => torn(e, 5));

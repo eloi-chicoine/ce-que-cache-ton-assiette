@@ -346,3 +346,15 @@ main{padding-top:64px}
 .foot .small{grid-column:1/-1;margin-top:10px;color:var(--neutre);font-size:13px}
 @media (max-width:759px){ .foot{grid-template-columns:1fr} .foot-logos{gap:20px;padding:16px 20px} .foot .ademe-big{height:96px} .foot .rf-big{transform:none;margin-right:0} }
 .topbar .crumb::before{display:none}
+
+/* footer façon DA : papier déchiré, liens légaux */
+.foot{position:relative;margin-top:8px}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:var(--ink);clip-path:polygon(0 100%,0 55%,3% 20%,7% 65%,11% 30%,15% 75%,19% 25%,24% 60%,28% 15%,33% 70%,37% 35%,42% 80%,46% 25%,51% 65%,55% 20%,60% 70%,64% 30%,69% 75%,73% 20%,78% 60%,82% 30%,87% 75%,91% 25%,96% 65%,100% 35%,100% 100%)}
+.foot .foot-logos{position:relative;background:none;border-radius:0;box-shadow:none;rotate:-1.2deg;padding:26px 40px;filter:drop-shadow(3px 7px 0 rgba(0,0,0,.28))}
+.social li.lbl{position:relative;filter:drop-shadow(2px 4px 0 rgba(0,0,0,.3))}
+.social li:nth-child(odd){rotate:-4deg}.social li:nth-child(even){rotate:3deg}
+.social li.lbl a{background:none;border-radius:0;box-shadow:none;width:56px;height:56px}
+.foot .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:18px 0 0;margin:6px 0 0;border-top:1px dashed rgba(217,195,165,.35)}
+.foot .legal a{color:#D9C3A5;font:500 14px 'Instrument Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(217,195,165,.4)}
+.foot .legal a:hover{color:var(--card)}
+.foot .copy{grid-column:1/-1;color:var(--neutre);font-size:13px}
