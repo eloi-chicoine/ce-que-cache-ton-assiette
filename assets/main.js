@@ -359,7 +359,7 @@
   s4.from('#t4', { y: -40, opacity: 0, duration: .35, ease: ST(4) }, 2.6)
     .from('#c41', { y: -60, rotation: 10, opacity: 0, duration: .35, ease: ST(4) }, 2.9);
   // 3. la vague repart vers la droite ; le thon sort ; le dos bleu clair recouvre l'écran
-  s4.to('#waves4', { x: 3600, duration: 3.8, ease: ST(24) }, 4.4)
+  s4.to('#waves4', { x: 4100, duration: 4, ease: ST(26) }, 4.4)
     .to('#thon', { x: 1500, duration: 2.2, ease: ST(13) }, 4.4)
     .to(['#t4', '#c41'], { opacity: 0, duration: .2, ease: ST(2) }, 5.6);
   // 4. la flaque s'ouvre au milieu, de l'extérieur vers le centre
