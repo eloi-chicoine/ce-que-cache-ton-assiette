@@ -380,10 +380,21 @@
   /* ---------- 06 SANTÉ ---------- */
   const s6 = tl('#s6'); dropTiles($('#s6'), s6);
   s6.from('#plate6', { scale: .6, rotation: -30, opacity: 0, duration: .5, ease: ST(5) }, .1);
-  $$('#s6 .leg').forEach((l, i) => s6.to(l, { keyframes: [{ x: 60, y: -40 }, { x: 120, y: 0 }, { x: 170, y: -26 }, { x: 230 - i * 10, y: 40 - i * 40, scale: .55 }], duration: .8, ease: ST(4) }, .6 + i * .25));
-  s6.to('#sauc', { x: 120, y: 60, rotation: 25, opacity: .35, duration: .6, ease: ST(5) }, 1.7)
-    .from('#r1', { rotationY: 90, opacity: 0, duration: .4, ease: ST(4) }, 1.2)
-    .from('#r2', { rotationY: -90, opacity: 0, duration: .4, ease: ST(4) }, 1.5)
+  // le saucisson est d'abord dans l'assiette, puis roule hors de la page (côté droit) ;
+  // les légumineuses arrivent ensuite une par une à sa place
+  s6.from('#sauc', { scale: .6, rotation: -30, opacity: 0, duration: .5, ease: ST(5) }, .1)
+    .to('#sauc', { rotation: 8, duration: .12, ease: ST(1), repeat: 3, yoyo: true }, .8)
+    .to('#sauc', { keyframes: [{ x: 60, y: 120, rotation: 120 }, { x: 150, y: 260, rotation: 300 }, { x: 420, y: 330, rotation: 560 }, { x: 1250, y: 330, rotation: 1300 }], duration: 2.6, ease: ST(24) }, 1.3)
+    .from('#r2', { rotationY: -90, opacity: 0, duration: .4, ease: ST(4) }, 1.4);
+  const LEG = [[440, 342, .55, 364 / 359], [408, 478, .56, 356 / 384], [478, 580, .62, 324 / 360]]; // centre visé (scène), échelle, ratio h/l de l'image
+  $$('#s6 .leg').forEach((l, i) => {
+    const [tx, ty, sc, rt] = LEG[i], cx = parseFloat(l.style.getPropertyValue('--x')) + parseFloat(l.style.getPropertyValue('--w')) / 2,
+      w = parseFloat(l.style.getPropertyValue('--w')), cy = parseFloat(l.style.getPropertyValue('--y')) + w * rt / 2,
+      dx = tx - cx, dy = ty - cy;
+    s6.to(l, { keyframes: [{ x: dx * .3, y: dy * .3 - 90, rotation: -12, scale: .9 }, { x: dx * .7, y: dy * .7 - 70, rotation: 8, scale: .75 }, { x: dx, y: dy, rotation: 0, scale: sc }], duration: .65, ease: ST(6) }, 2.1 + i * .7)
+      .to(l, { y: dy + 6, duration: .1, ease: ST(1), yoyo: true, repeat: 1 }, 2.1 + i * .7 + .65);
+  });
+  s6.from('#r1', { rotationY: 90, opacity: 0, duration: .4, ease: ST(4) }, 2.2)
     .from('#s6 .arrow', { opacity: 0, duration: .2, ease: ST(2), stagger: .3 }, 1);
 
   /* ---------- 07 GASPILLAGE : tout finit dans la poubelle ---------- */
