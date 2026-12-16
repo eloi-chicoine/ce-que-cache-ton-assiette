@@ -181,14 +181,23 @@
   $$('.ticks li').forEach((li, i) => { li.style.cursor = 'pointer'; li.addEventListener('click', () => goTo(i + 1)); });
 
   /* 09 : survol / toucher d'une assiette */
-  const clouds = $$('.cloud');
+  const clouds = $$('.cloud'), info = $('#mealInfo');
+  // repère concret au survol : ce que pèse ce repas s'il revient chaque semaine pendant un an (valeur × 52, part du budget 2050 de 2 t)
+  const MEAL_INFO = [
+    'Repas bœuf : <strong class="c-climat">près de 6 fois</strong> le repas végétarien. Une fois par semaine pendant un an : <strong class="c-climat">258 kg CO₂e</strong>, soit 13 % du budget climat 2050.',
+    'Repas poulet : <strong class="c-climat">1,7 fois</strong> le repas végétarien. Une fois par semaine pendant un an : <strong class="c-climat">76 kg CO₂e</strong>, soit 4 % du budget climat 2050.',
+    'Repas végétarien : <strong style="color:var(--sante)">44 kg CO₂e</strong> par an à raison d’une fois par semaine. Remplacer un repas bœuf par celui-ci : <strong style="color:var(--sante)">−214 kg CO₂e par an</strong>.'
+  ];
   $$('.meal').forEach(m => {
     const on = () => {
       const i = +m.dataset.meal;
       clouds.forEach((c, k) => gsap.to(c, { scale: k === i ? 1.25 : 1, opacity: k === i ? 1 : .35, duration: .3, ease: ST(3), overwrite: 'auto' }));
       $$('.meal').forEach(x => gsap.to(x, { y: x === m ? -10 : 0, duration: .2, ease: ST(2), overwrite: 'auto' }));
+      $$('.mealLbl').forEach((l, k) => gsap.to(l, { opacity: k === i ? 1 : .4, scale: k === i ? 1.12 : 1, duration: .2, ease: ST(2), overwrite: 'auto' }));
+      info.innerHTML = MEAL_INFO[i];
+      gsap.fromTo(info, { y: 10, rotation: -1 }, { y: 0, rotation: 0, duration: .25, ease: ST(3) });
     };
-    const off = () => { gsap.to(clouds, { scale: 1, opacity: 1, duration: .3, ease: ST(3) }); gsap.to('.meal', { y: 0, duration: .2, ease: ST(2) }); };
+    const off = () => { gsap.to(clouds, { scale: 1, opacity: 1, duration: .3, ease: ST(3) }); gsap.to('.meal', { y: 0, duration: .2, ease: ST(2) }); gsap.to('.mealLbl', { opacity: 1, scale: 1, duration: .2, ease: ST(2) }); };
     m.addEventListener('mouseenter', on); m.addEventListener('focus', on); m.addEventListener('click', on);
     m.addEventListener('mouseleave', off); m.addEventListener('blur', off);
   });
@@ -453,7 +462,7 @@
   const s10 = tl('#s10'); dropTiles($('#s10'), s10);
   s10.from('#plate10', { scale: .5, rotation: 30, opacity: 0, duration: .5, ease: ST(5) }, .1)
      .from('#fork10', { x: -200, duration: .4, ease: ST(4) }, .3)
-     .from('#cal', { y: -300, rotation: 15, duration: .5, ease: ST(5) }, .3)
+     .from('#cal', { y: -300, rotation: 15, opacity: 0, duration: .5, ease: ST(5) }, .3)
      .from('#calGrid span', { scale: 0, duration: .2, ease: ST(2), stagger: .02 }, .7)
      .from('#gain', { y: 60, opacity: 0, duration: .3, ease: ST(3) }, .8)
      .from('.slider', { scaleX: 0, transformOrigin: '0 50%', duration: .4, ease: ST(5) }, .9);

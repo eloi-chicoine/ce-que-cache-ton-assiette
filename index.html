@@ -207,7 +207,7 @@
   <div class="a lbl mealLbl" style="--x:170;--y:710;--w:240;--h:90;--r:-1"><p class="big" style="font-size:46px;padding:12px 24px">4,97 kg</p></div>
   <div class="a lbl mealLbl" style="--x:610;--y:710;--w:240;--h:90;--r:1"><p class="big" style="font-size:46px;padding:12px 24px">1,46 kg</p></div>
   <div class="a lbl green mealLbl" style="--x:1050;--y:710;--w:240;--h:90;--r:-1"><p class="big" style="font-size:46px;padding:12px 24px;color:var(--card)">0,85 kg</p></div>
-  <p class="a serif key" style="--x:40;--y:812">kg CO₂e par repas · <span class="c-accent">survole ou touche une assiette</span></p>
+  <p class="a serif key" id="mealInfo" style="--x:40;--y:812;--w:1360" aria-live="polite">kg CO₂e par repas · <span class="c-accent">survole ou touche une assiette pour voir ce qu’elle pèse sur un an</span></p>
  </div>
 </section>
 
@@ -244,7 +244,7 @@
   <dt>Ta santé</dt><dd>Santé publique France, repères du Programme national nutrition santé (PNNS).</dd>
   <dt>Le gaspillage</dt><dd>SDES, Déchets et gaspillage alimentaires en France en 2024 (2026). 153 g = 56 kg / 365.</dd>
   <dt>Le bilan</dt><dd>Impact CO2 (ADEME), Agribalyse 3.2, kg CO₂e par kg d’aliment. Barres proportionnelles. ×48 = 28 / 0,58.</dd>
-  <dt>Tes leviers</dt><dd>Impact CO2 (ADEME), Agribalyse 3.2. Écart ×5,8 entre le repas bœuf et le repas végétarien.</dd>
+  <dt>Tes leviers</dt><dd>Impact CO2 (ADEME), Agribalyse 3.2. Écart ×5,8 entre le repas bœuf et le repas végétarien (4,97 / 0,85), ×1,7 pour le poulet. Sur un an à raison d’un repas par semaine : valeur × 52 ; part du budget climat 2050 de 2 t (ADEME, Nos Gestes Climat).</dd>
   <dt>+1 repas</dt><dd>(4,97 − 0,85) × 52 = 214 kg CO₂e par repas hebdomadaire remplacé, soit ≈ 10 % de l’empreinte alimentaire (2,02 t). Sources : Impact CO2 ; Insee 2018.</dd>
  </dl>
  <p class="small">Ressource de référence : qqf.fr (ADEME). Projet étudiant BUT MMI · SAÉ 3.Crea.03 · 2026 · données ADEME, Insee, Santé publique France · illustrations papier découpé, animations GSAP et Lottie.</p>
