@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Playfair+Display:wght@900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="assets/rf-logo.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -19,8 +20,12 @@
 </svg>
 
 <header class="topbar">
-  <span>Ce que cache ton assiette</span>
-  <nav aria-label="Sections"><ol id="dots"></ol></nav>
+  <a class="brand" href="#s1" aria-label="Retour au début">
+    <span class="rf"><span class="fr-logo">République<br>Française</span></span>
+    <img class="ademe" src="assets/img/logo-ademe.svg" alt="ADEME, Agence de la transition écologique">
+  </a>
+  <nav class="crumb" aria-label="Fil d’Ariane"><ol><li>Ce que cache ton assiette</li><li id="crumbCur" aria-current="location">Accroche</li></ol></nav>
+  <nav class="secnav" aria-label="Sections"><ol id="dots"></ol></nav>
 </header>
 
 <main>
@@ -72,6 +77,7 @@
   <div class="a obj" id="plate2" style="--x:800;--y:160;--w:590"><img class="boil" src="assets/img/assiette-vege.webp" alt="Assiette végétarienne : riz, pois chiches, brocoli, courgette, petits pois, fèves, œuf"></div>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> Insee, 2018 : empreinte carbone de l’alimentation 2,02 t de CO₂e par personne et par an, soit 22 % de l’empreinte carbone totale (9,2 t). Budget de 2 t par personne en 2050 : ADEME, Nos Gestes Climat. 101 % = 2,02 / 2.</p></aside>
 
 <!-- 03 CLIMAT (épinglée) -->
 <section id="s3" class="scene" data-name="Climat">
@@ -91,12 +97,14 @@
    <div class="a obj comp step" id="cuis3" data-x="2460" style="--x:2460;--y:250;--w:170;--h:217"><div class="boil pcs"><img class="pc cuisiniere" src="assets/img/cuisiniere-seule.webp" style="left:0;top:13.98%;width:100%" alt="Cuisinière"><img class="pc casserole" src="assets/img/casserole.webp" style="left:22.26%;top:5.91%;width:56.16%" alt=""><img class="pc couvercle" src="assets/img/couvercle.webp" style="left:30.82%;top:0;width:43.84%" alt=""></div></div>
    <div class="a step" id="lot-vapeur" data-x="2460" style="--x:2500;--y:178;--w:96;--h:80"></div>
    <div class="a obj step" data-x="2820" style="--x:2820;--y:250;--w:200"><img class="boil" src="assets/img/assiette.webp" alt="L’assiette, à l’arrivée"></div>
+   <div class="a lbl step concl3" data-x="2820" style="--x:2790;--y:545;--w:300;--h:200;--r:-1.5"><p class="big" style="font-size:46px;padding:16px 22px 0;color:var(--climat)">163 Mt CO₂e</p><p class="serif" style="font-size:17px;padding:6px 22px 0;line-height:1.25">par an, du champ à l’assiette, en France. Les deux tiers (66,6 %) avant même de quitter la ferme.</p></div>
    <div id="bars"></div>
   </div>
   <h2 class="a tiles" data-tiles="CLIMAT" data-col="climat" style="--tsd:72;--x:70;--y:66">Climat</h2>
   <p class="a serif" id="arr3" style="--x:1300;--y:80;font-size:72px">→</p>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> Part de chaque étape dans l’empreinte carbone de l’alimentation en France (163 Mt CO₂e) : IDDRI / ADEME, données 2012. Méthane : Insee, 2018.</p></aside>
 
 <!-- 04 TRANSITION THON -->
 <section id="s4" class="scene" data-name="Le poisson · L’eau cachée">
@@ -129,6 +137,7 @@
   </div>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> <strong>Le poisson :</strong> Impact CO2 (ADEME), Agribalyse 3.2 : repas avec du thon 1,6 kg CO₂e ; repas végétarien 0,85 kg CO₂e. <strong>L’eau cachée :</strong> Water Footprint Network : 15 400 L par kg de bœuf (moyenne mondiale, eau virtuelle, en majorité eau de pluie) ; pain 1 608 L par kg, soit ≈ 400 L pour une baguette de 250 g (calcul).</p></aside>
 
 <!-- 06 SANTE -->
 <section id="s6" class="scene" data-name="Ta santé">
@@ -145,6 +154,7 @@
   <div class="a lbl card red2" id="r2" style="--x:880;--y:445;--w:520;--h:200;--r:1.5"><span class="pin"></span><img src="assets/img/saucisson.webp" alt="" class="ic"><p class="serif t1">Charcuterie :</p><p class="serif t2">150 g / semaine maximum</p></div>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> Santé publique France, repères du Programme national nutrition santé (PNNS).</p></aside>
 
 <!-- 07 GASPILLAGE -->
 <section id="s7" class="scene" data-name="Gaspillage">
@@ -167,6 +177,7 @@
   <div class="a lbl" id="c71" style="--x:45;--y:620;--w:700;--h:200;--r:-1"><p class="big" style="font-size:96px;line-height:1.05;padding:8px 30px 0" id="wasteBig"><span class="count" data-to="56">56</span> kg / an</p><p class="serif" style="font-size:22px;padding:14px 36px 0">soit 153 g par jour, dont 34 % à la maison</p></div>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> SDES, Déchets et gaspillage alimentaires en France en 2024 (2026). 153 g = 56 kg / 365.</p></aside>
 
 <!-- 08 BILAN -->
 <section id="s8" class="scene vichy" data-name="Le bilan">
@@ -183,6 +194,7 @@
   <div class="a lbl" style="--x:960;--y:740;--w:260;--h:56"><p class="serif" style="font-size:22px;padding:13px 40px">kg CO₂e par kg</p></div>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> Impact CO2 (ADEME), Agribalyse 3.2, kg CO₂e par kg d’aliment. Barres proportionnelles. ×48 = 28 / 0,58.</p></aside>
 
 <!-- 09 LEVIERS -->
 <section id="s9" class="scene" data-name="Tes leviers">
@@ -208,6 +220,7 @@
   <p class="a serif key" id="mealInfo" style="--x:40;--y:812;--w:1360" aria-live="polite">kg CO₂e par repas · <span class="c-accent">survole ou touche une assiette pour voir ce qu’elle pèse sur un an</span></p>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> Impact CO2 (ADEME), Agribalyse 3.2. Écart ×5,8 entre le repas bœuf et le repas végétarien (4,97 / 0,85), ×1,7 pour le poulet. Sur un an à raison d’un repas par semaine : valeur × 52 ; part du budget climat 2050 de 2 t (ADEME, Nos Gestes Climat).</p></aside>
 
 <!-- 10 APPEL -->
 <section id="s10" class="scene" data-name="+1 repas">
@@ -230,21 +243,15 @@
   <ol class="a ticks" style="--x:195;--y:840;--w:1040"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
  </div>
 </section>
+<aside class="srcline" aria-label="Sources"><p><span class="srch">Sources</span> (4,97 − 0,85) × 52 = 214 kg CO₂e par repas hebdomadaire remplacé, soit ≈ 10 % de l’empreinte alimentaire (2,02 t). Sources : Impact CO2 ; Insee 2018.</p></aside>
 </main>
 
 <footer class="foot">
- <h2 class="serif">Sources</h2>
- <dl class="srcs">
-  <dt>Le constat</dt><dd>Insee, 2018 : empreinte carbone de l’alimentation 2,02 t de CO₂e par personne et par an, soit 22 % de l’empreinte carbone totale (9,2 t). Budget de 2 t par personne en 2050 : ADEME, Nos Gestes Climat. 101 % = 2,02 / 2.</dd>
-  <dt>Climat</dt><dd>Part de chaque étape dans l’empreinte carbone de l’alimentation en France (163 Mt CO₂e) : IDDRI / ADEME, données 2012. Méthane : Insee, 2018.</dd>
-  <dt>Le poisson</dt><dd>Impact CO2 (ADEME), Agribalyse 3.2 : repas avec du thon 1,6 kg CO₂e ; repas végétarien 0,85 kg CO₂e.</dd>
-  <dt>L’eau cachée</dt><dd>Water Footprint Network : 15 400 L par kg de bœuf (moyenne mondiale, eau virtuelle, en majorité eau de pluie) ; pain 1 608 L par kg, soit ≈ 400 L pour une baguette de 250 g (calcul).</dd>
-  <dt>Ta santé</dt><dd>Santé publique France, repères du Programme national nutrition santé (PNNS).</dd>
-  <dt>Le gaspillage</dt><dd>SDES, Déchets et gaspillage alimentaires en France en 2024 (2026). 153 g = 56 kg / 365.</dd>
-  <dt>Le bilan</dt><dd>Impact CO2 (ADEME), Agribalyse 3.2, kg CO₂e par kg d’aliment. Barres proportionnelles. ×48 = 28 / 0,58.</dd>
-  <dt>Tes leviers</dt><dd>Impact CO2 (ADEME), Agribalyse 3.2. Écart ×5,8 entre le repas bœuf et le repas végétarien (4,97 / 0,85), ×1,7 pour le poulet. Sur un an à raison d’un repas par semaine : valeur × 52 ; part du budget climat 2050 de 2 t (ADEME, Nos Gestes Climat).</dd>
-  <dt>+1 repas</dt><dd>(4,97 − 0,85) × 52 = 214 kg CO₂e par repas hebdomadaire remplacé, soit ≈ 10 % de l’empreinte alimentaire (2,02 t). Sources : Impact CO2 ; Insee 2018.</dd>
- </dl>
+ <div class="foot-logos">
+  <img class="ademe-big" src="assets/img/logo-ademe.svg" alt="ADEME, Agence de la transition écologique">
+  <span class="rf rf-big"><span class="fr-logo">République<br>Française</span></span>
+ </div>
+ <div class="foot-social"><p class="serif">Suivre l’ADEME</p><ul class="social"><li><a href="#" aria-label="Instagram (compte fictif)" title="Instagram (compte fictif)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="f"/></svg></a></li><li><a href="#" aria-label="LinkedIn (compte fictif)" title="LinkedIn (compte fictif)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6M7.5 7.6v.1M11.2 16.5v-6m0 2.6c0-1.6 1-2.7 2.5-2.7s2.4 1 2.4 2.7v3.4"/></svg></a></li><li><a href="#" aria-label="YouTube (compte fictif)" title="YouTube (compte fictif)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="f"/></svg></a></li><li><a href="#" aria-label="TikTok (compte fictif)" title="TikTok (compte fictif)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v10.2a3.6 3.6 0 1 1-3.6-3.6M14 3.5c.4 2.6 2.2 4.3 4.7 4.5"/></svg></a></li></ul><p class="tiny">Comptes fictifs, pour la maquette.</p></div>
  <p class="small">Ressource de référence : qqf.fr (ADEME). Projet étudiant BUT MMI · SAÉ 3.Crea.03 · 2026 · données ADEME, Insee, Santé publique France · illustrations papier découpé, animations GSAP et Lottie.</p>
 </footer>
 

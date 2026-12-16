@@ -215,7 +215,7 @@
     const lenis = new Lenis({ lerp: .1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-    $$('#dots a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo(a.getAttribute('href')); }));
+    $$('#dots a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo(a.getAttribute('href'), { offset: -BAR() }); }));
   }
 
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => document.querySelector('.topbar nav').style.setProperty('--prog', Math.round(s.progress * 40) / 40) });
@@ -245,9 +245,11 @@
   }, 83);
 
   /* compteurs en paliers */
+  const BAR = () => $('.topbar').offsetHeight;  // hauteur de la barre sticky : les scènes épinglées se calent dessous
   const count = (el, d = 1.2) => {
     const to = +el.dataset.to, dec = +(el.dataset.dec || 0), sep = el.dataset.sep, o = { v: 0 };
-    return gsap.to(o, { v: to, duration: 1.2, ease: 'power2.out', onUpdate: () => el.textContent = fmt(o.v, dec, sep) });  // chiffres : toujours fluides
+    el.textContent = fmt(to, dec, sep);  // retour de la prof : chiffres fixes, seuls les objets bougent
+    return gsap.to(o, { duration: 0 });
   };
   const tl = (trigger, start = 'top 65%') => gsap.timeline({ scrollTrigger: { trigger, start, toggleActions: 'play none none reverse' } });
   // titres : tuiles dispersées qui se rassemblent en stop-motion (0,7 s par tuile, 0,04 s par lettre, 1,2 s max)
@@ -314,7 +316,7 @@
 
   /* ---------- 03 CLIMAT : scène épinglée, la piste défile vers la droite au scroll et révèle chaque étape ---------- */
   const TW = 3100, SHIFT = TW - 1440, T3 = 10;
-  const s3 = gsap.timeline({ scrollTrigger: { trigger: '#s3', start: 'top top', end: '+=' + (SHIFT * 1.6), pin: true, scrub: .3 } });
+  const s3 = gsap.timeline({ scrollTrigger: { trigger: '#s3', start: () => 'top ' + BAR(), end: '+=' + (SHIFT * 1.6), pin: true, scrub: .3 } });
   dropTiles($('#s3'), s3);
   s3.to('#track3', { x: -SHIFT, duration: T3 - 1, ease: 'none' }, .5)
     .fromTo('#ribbon', { clipPath: 'inset(-12px 100% -12px -12px)' }, { clipPath: 'inset(-12px -12px -12px -12px)', duration: T3 - .5, ease: ST(40) }, 0)
@@ -360,7 +362,7 @@
   gsap.to('#thon .fish', { y: 10, duration: .32, ease: ST(1), yoyo: true, repeat: -1 });
   const FL = $$('#flaque4 .fl');
   gsap.set(FL, { scale: 0, transformOrigin: '50% 51%' }); gsap.set('#flaque4', { visibility: 'visible' });
-  const s4 = gsap.timeline({ scrollTrigger: { trigger: '#s4', start: 'top top', end: '+=4200', pin: true, scrub: .3 } });
+  const s4 = gsap.timeline({ scrollTrigger: { trigger: '#s4', start: () => 'top ' + BAR(), end: '+=4200', pin: true, scrub: .3 } });
   // 1. arrivée par la gauche
   s4.fromTo('#waves4', { x: -1400 }, { x: 0, duration: 3, ease: ST(18) }, 0)
     .fromTo('#thon', { x: -1500 }, { x: 0, duration: 3, ease: ST(18) }, .2);
@@ -392,7 +394,7 @@
   s6i.from('#plate6', { scale: .6, rotation: -30, opacity: 0, duration: .5, ease: ST(5) }, .1)
     .from('#sauc', { scale: .6, rotation: -30, opacity: 0, duration: .5, ease: ST(5) }, .1)
     .from('#s6 .arrow', { opacity: 0, duration: .2, ease: ST(2), stagger: .3 }, .7);
-  const s6 = gsap.timeline({ scrollTrigger: { trigger: '#s6', start: 'top top', end: '+=2600', pin: true, scrub: .3 } });
+  const s6 = gsap.timeline({ scrollTrigger: { trigger: '#s6', start: () => 'top ' + BAR(), end: '+=2600', pin: true, scrub: .3 } });
   // le saucisson reste un temps dans l'assiette, puis roule hors de la page (côté droit) ;
   // les légumineuses arrivent ensuite une par une à sa place
   s6.to('#sauc', { rotation: 8, duration: .12, ease: ST(1), repeat: 3, yoyo: true }, .2)
@@ -421,7 +423,7 @@
   s7i.from('#tray', { x: -300, duration: .5, ease: ST(5) }, .1).from('#barq', { y: -200, opacity: 0, duration: .4, ease: ST(4) }, .3)
     .from('#bin', { y: 200, opacity: 0, duration: .4, ease: ST(4) }, .4)
     .from('#s7 .arrow', { opacity: 0, duration: .2, ease: ST(2), stagger: .2 }, .6);
-  const s7 = gsap.timeline({ scrollTrigger: { trigger: '#s7', start: 'top top', end: '+=2800', pin: true, scrub: .3 } });
+  const s7 = gsap.timeline({ scrollTrigger: { trigger: '#s7', start: () => 'top ' + BAR(), end: '+=2800', pin: true, scrub: .3 } });
   s7.add(() => L.tampon && L.tampon.goToAndPlay(0, true), .3)
     .to('#bin', { opacity: 0, duration: .01 }, .7).to(['#binOpen', '#binFront'], { opacity: 1, duration: .01 }, .7);
   $$('#tray .rest').forEach((r, i) => s7.to(r, { keyframes: [{ y: -80, rotation: 30 }, { x: () => rim(r).x / 2, y: () => rim(r).y - 160 }, { x: () => rim(r).x, y: () => rim(r).y - 30, rotation: 120, scale: .5 }, { y: () => rim(r).y + 90, scale: .4, opacity: 0 }], duration: .9, ease: ST(5) }, 1 + i * .6));
@@ -443,7 +445,6 @@
     .fromTo(heapImgs, { y: 0, opacity: 1 }, { y: 170, duration: .28, ease: ST(3), stagger: { each: .07, repeat: 3 } }, .55)
     .set(heapImgs, { opacity: 0 }, .6 + FILL)
     .to(fleau, { rotation: 0, duration: FILL, ease: ST(9), onUpdate: follow }, .6)
-    .to(ratio, { v: 48, duration: FILL, ease: ST(12), onUpdate: () => $('#ratio').textContent = Math.round(ratio.v) }, .6)
     .from('#c81', { y: 50, opacity: 0, duration: .3, ease: ST(3) }, .5)
     .from('#rank .bar', { scaleX: 0, duration: .6, ease: ST(6), stagger: .15 }, .8)
     .from('#rank .rimg', { y: -60, opacity: 0, duration: .3, ease: ST(3), stagger: .15 }, 1);
@@ -468,7 +469,11 @@
      .from('.slider', { scaleX: 0, transformOrigin: '0 50%', duration: .4, ease: ST(5) }, .9);
 
   /* points de navigation */
-  scenes.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 50%', end: 'bottom 50%', onToggle: e => e.isActive && $$('#dots a').forEach((a, j) => a.classList.toggle('on', j === i)) }));
+  // section courante = la dernière dont le haut a passé le milieu de l'écran (fonctionne aussi avec les scènes épinglées)
+  let curI = -1;
+  const pickScene = () => { let i = 0; scenes.forEach((s, k) => { if (s.getBoundingClientRect().top <= innerHeight / 2) i = k; });
+    if (i === curI) return; curI = i; $$('#dots a').forEach((a, j) => a.classList.toggle('on', j === i)); $('#crumbCur').textContent = scenes[i].dataset.name; };
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: pickScene, onRefresh: pickScene });
 
   let lastW = innerWidth;
   addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; ScrollTrigger.refresh(); });
