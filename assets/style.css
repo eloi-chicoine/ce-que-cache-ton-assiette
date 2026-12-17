@@ -403,3 +403,8 @@ body:not(.loading) .loader{opacity:0;visibility:hidden}
   #s10 .serif[style*="font-size:32px"]{font-size:36px!important}
   .mv .ticks{font-size:22px}
 }
+@media (max-width:759px){
+  /* Poisson / Eau : la vague et la flaque débordent de la scène pour couvrir toute la largeur de l'écran */
+  #s4.mv{overflow:clip}
+  #s4.mv .stage{overflow:visible}
+}
