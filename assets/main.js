@@ -213,6 +213,7 @@
 
   if (reduce) {                           // mouvement réduit : tout est visible, Lottie figés
     Object.values(L).forEach(a => a.goToAndStop(a.totalFrames - 1, true));
+    document.body.classList.remove('loading');
     return;
   }
 
