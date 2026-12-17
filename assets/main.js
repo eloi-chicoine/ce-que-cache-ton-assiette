@@ -9,6 +9,7 @@
   /* ---------- mise à l'échelle : une scène = un écran 1440 × 900 de la maquette ---------- */
   const setScale = () => { const r = document.documentElement.style; r.setProperty('--kd', innerWidth / 1440); r.setProperty('--km', innerWidth / 390); };
   const isMobile = () => innerWidth < 760;
+  if (innerWidth < 760) document.querySelectorAll('.srcline details').forEach(d => d.removeAttribute('open'));
   setScale();
 
   /* ---------- papier déchiré : clip-path irrégulier sur chaque élément papier ---------- */
@@ -152,13 +153,15 @@
     $('#knob').setAttribute('aria-valuenow', n);
     $$('#calGrid span').forEach((s, i) => s.classList.toggle('veg', i % 7 < n));
     const peas = $('#peas10'); peas.innerHTML = '';
-    for (let i = 0; i < n * 2; i++) { const im = new Image(); im.src = 'assets/img/pois-chiches.webp'; im.alt = ''; im.style.left = (i % 4) * 40 + rnd(-6, 6) + 'px'; im.style.top = Math.floor(i / 4) * 34 + rnd(-4, 4) + 'px'; peas.append(im); }
+    // emplacements dans l'assiette (centre 200,200 ; on évite le pain en haut à droite)
+    const SPOTS = [[120, 250], [165, 280], [210, 300], [255, 285], [135, 205], [180, 235], [225, 255], [95, 165], [140, 160], [185, 190], [100, 290], [150, 320], [200, 335], [270, 245]];
+    for (let i = 0; i < n * 2; i++) { const [cx, cy] = SPOTS[i], im = new Image(); im.src = 'assets/img/pois-chiches.webp'; im.alt = ''; im.style.left = cx - 28 + rnd(-4, 4) + 'px'; im.style.top = cy - 28 + rnd(-4, 4) + 'px'; im.style.rotate = rnd(-30, 30) + 'deg'; peas.append(im); }
   }
   setMeals(1);
 
   addEventListener('resize', () => { setScale(); applyTorn(); });
   if (!window.gsap || reduce) { $('#s4').classList.add('statique'); $('#s3').classList.add('statique'); }   // sans animation : poisson puis eau, l'un sous l'autre
-  if (!window.gsap) return;               // sans GSAP : page statique lisible
+  if (!window.gsap) { document.body.classList.remove('loading'); return; }  // sans GSAP : page statique lisible
   gsap.registerPlugin(ScrollTrigger, Draggable);
 
   /* curseur 1 → 7 repas (Draggable, clavier) */
@@ -260,7 +263,13 @@
   // A1 titre + A2 l'assiette se compose image par image + couverts
   const bits = $$('#plate1 .bit:not(.poulet)'), hero = $('#plate1 .hero'), poulet = $('#plate1 .poulet');
   gsap.set(hero, { opacity: 0 });
-  const s1 = gsap.timeline({ delay: .2 });
+  const s1 = gsap.timeline({ delay: .2, paused: true });
+  // l'accroche ne démarre qu'une fois ses images et les polices prêtes (5 s maximum)
+  const heroReady = Promise.race([
+    Promise.all([document.fonts ? document.fonts.ready : null, ...$$('#s1 img').map(i => i.decode ? i.decode().catch(() => {}) : null)]),
+    new Promise(r => setTimeout(r, 5000))
+  ]);
+  heroReady.then(() => { document.body.classList.remove('loading'); s1.play(); ScrollTrigger.refresh(); });
   s1.from('#s1 .kt', { x: () => rnd(-260, 260), y: () => rnd(-200, 160), rotation: () => rnd(-80, 80), opacity: 0, duration: .7, ease: ST(5), stagger: .04 }, 0);
   // A2 : à l'arrivée, l'assiette vide se pose puis les aliments arrivent de l'extérieur et atterrissent dedans
   const fromOut = el => { const a = rnd(0, Math.PI * 2), d = rnd(520, 760); return { x: Math.cos(a) * d, y: Math.sin(a) * d - 120, r: rnd(-200, 200) }; };
@@ -316,7 +325,8 @@
 
   /* ---------- 03 CLIMAT : scène épinglée, la piste défile vers la droite au scroll et révèle chaque étape ---------- */
   const TW = 3100, SHIFT = TW - 1440, T3 = 10;
-  const s3 = gsap.timeline({ scrollTrigger: { trigger: '#s3', start: () => 'top ' + BAR(), end: '+=' + (SHIFT * 1.6), pin: true, scrub: .3 } });
+  const PL = innerWidth < 760 ? .55 : 1; // pins plus courts sur mobile (scène petite, moins de temps à vide)
+  const s3 = gsap.timeline({ scrollTrigger: { trigger: '#s3', start: () => 'top ' + BAR(), end: '+=' + Math.round(SHIFT * 1.6 * PL), pin: true, scrub: .3 } });
   dropTiles($('#s3'), s3);
   s3.to('#track3', { x: -SHIFT, duration: T3 - 1, ease: 'none' }, .5)
     .fromTo('#ribbon', { clipPath: 'inset(-12px 100% -12px -12px)' }, { clipPath: 'inset(-12px -12px -12px -12px)', duration: T3 - .5, ease: ST(40) }, 0)
@@ -362,7 +372,7 @@
   gsap.to('#thon .fish', { y: 10, duration: .32, ease: ST(1), yoyo: true, repeat: -1 });
   const FL = $$('#flaque4 .fl');
   gsap.set(FL, { scale: 0, transformOrigin: '50% 51%' }); gsap.set('#flaque4', { visibility: 'visible' });
-  const s4 = gsap.timeline({ scrollTrigger: { trigger: '#s4', start: () => 'top ' + BAR(), end: '+=4200', pin: true, scrub: .3 } });
+  const s4 = gsap.timeline({ scrollTrigger: { trigger: '#s4', start: () => 'top ' + BAR(), end: '+=' + Math.round(4200 * PL), pin: true, scrub: .3 } });
   // 1. arrivée par la gauche
   s4.fromTo('#waves4', { x: -1400 }, { x: 0, duration: 3, ease: ST(18) }, 0)
     .fromTo('#thon', { x: -1500 }, { x: 0, duration: 3, ease: ST(18) }, .2);
@@ -394,7 +404,7 @@
   s6i.from('#plate6', { scale: .6, rotation: -30, opacity: 0, duration: .5, ease: ST(5) }, .1)
     .from('#sauc', { scale: .6, rotation: -30, opacity: 0, duration: .5, ease: ST(5) }, .1)
     .from('#s6 .arrow', { opacity: 0, duration: .2, ease: ST(2), stagger: .3 }, .7);
-  const s6 = gsap.timeline({ scrollTrigger: { trigger: '#s6', start: () => 'top ' + BAR(), end: '+=2600', pin: true, scrub: .3 } });
+  const s6 = gsap.timeline({ scrollTrigger: { trigger: '#s6', start: () => 'top ' + BAR(), end: '+=' + Math.round(2600 * PL), pin: true, scrub: .3 } });
   // le saucisson reste un temps dans l'assiette, puis roule hors de la page (côté droit) ;
   // les légumineuses arrivent ensuite une par une à sa place
   s6.to('#sauc', { rotation: 8, duration: .12, ease: ST(1), repeat: 3, yoyo: true }, .2)
@@ -423,7 +433,7 @@
   s7i.from('#tray', { x: -300, duration: .5, ease: ST(5) }, .1).from('#barq', { y: -200, opacity: 0, duration: .4, ease: ST(4) }, .3)
     .from('#bin', { y: 200, opacity: 0, duration: .4, ease: ST(4) }, .4)
     .from('#s7 .arrow', { opacity: 0, duration: .2, ease: ST(2), stagger: .2 }, .6);
-  const s7 = gsap.timeline({ scrollTrigger: { trigger: '#s7', start: () => 'top ' + BAR(), end: '+=2800', pin: true, scrub: .3 } });
+  const s7 = gsap.timeline({ scrollTrigger: { trigger: '#s7', start: () => 'top ' + BAR(), end: '+=' + Math.round(2800 * PL), pin: true, scrub: .3 } });
   s7.add(() => L.tampon && L.tampon.goToAndPlay(0, true), .3)
     .to('#bin', { opacity: 0, duration: .01 }, .7).to(['#binOpen', '#binFront'], { opacity: 1, duration: .01 }, .7);
   $$('#tray .rest').forEach((r, i) => s7.to(r, { keyframes: [{ y: -80, rotation: 30 }, { x: () => rim(r).x / 2, y: () => rim(r).y - 160 }, { x: () => rim(r).x, y: () => rim(r).y - 30, rotation: 120, scale: .5 }, { y: () => rim(r).y + 90, scale: .4, opacity: 0 }], duration: .9, ease: ST(5) }, 1 + i * .6));
@@ -477,4 +487,12 @@
 
   let lastW = innerWidth;
   addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; ScrollTrigger.refresh(); });
+})();
+
+/* mobile portrait : invite à tourner le téléphone, une fois, en quittant l'accroche */
+(() => {
+  const h = document.querySelector('.rotate-hint'); if (!h) return;
+  const on = () => { if (scrollY < innerHeight * .8 || innerWidth >= 760 || innerWidth > innerHeight) return;
+    removeEventListener('scroll', on); h.classList.add('on'); setTimeout(() => h.classList.remove('on'), 4500); };
+  addEventListener('scroll', on, { passive: true });
 })();
