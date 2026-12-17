@@ -62,60 +62,60 @@
 </section>
 
 <!-- 02 CONSTAT -->
-<section id="s2" class="scene" data-name="Le constat">
+<section id="s2" class="scene mv" data-name="Le constat" style="--msh:1480">
  <div class="stage">
-  <h2 class="a tiles" data-tiles="LE|CONSTAT" data-col="climat" style="--tsd:76;--x:50;--y:55">Le constat</h2>
-  <div class="a obj boil" id="thermo" style="--x:150;--y:240;--w:175">
+  <h2 class="a tiles" data-tiles="LE|CONSTAT" data-col="climat" style="--mx:40;--my:40;--tsd:76;--x:50;--y:55">Le constat</h2>
+  <div class="a obj boil" id="thermo" style="--mx:110;--my:260;--x:150;--y:240;--w:175">
    <div class="merc" id="thermoMerc"></div>
    <img src="assets/img/thermo-tube.webp" alt="Thermomètre">
   </div>
-  <div class="a seuil" id="seuil2" style="--x:110;--y:330;--w:240"></div>
-  <p class="a serif" style="--x:60;--y:314;font-size:24px">2 t</p>
-  <div class="a lbl paper" id="c21" style="--x:375;--y:285;--w:370;--h:200;--r:-1.5"><p class="big" style="font-size:96px;padding:10px 28px 0"><span class="count" data-to="2.02" data-dec="2">2,02</span> t</p><p class="serif" style="padding:0 30px;font-size:21px;color:var(--climat)">de CO₂e par an et par personne</p></div>
-  <div class="a lbl red paper" id="c22" style="--x:375;--y:510;--w:330;--h:120;--r:1.5"><p class="big" style="font-size:72px;padding:12px 30px;color:var(--card)"><span class="count" data-to="101">101</span> %</p></div>
-  <p class="a serif key" style="--x:384;--y:638;width:400px">de tout le budget climat d’une personne en 2050</p>
-  <div class="a lbl paper" id="c23" style="--x:380;--y:690;--w:190;--h:90;--r:-2"><p class="big" style="font-size:54px;padding:10px 26px"><span class="count" data-to="22">22</span> %</p></div>
-  <p class="a serif key" style="--x:590;--y:712">de ton empreinte carbone</p>
-  <div class="a obj" id="plate2" style="--x:800;--y:160;--w:590"><img class="boil" src="assets/img/assiette-vege.webp" alt="Assiette végétarienne : riz, pois chiches, brocoli, courgette, petits pois, fèves, œuf"></div>
+  <div class="a seuil" id="seuil2" style="--mx:70;--my:350;--x:110;--y:330;--w:240"></div>
+  <p class="a serif" style="--mx:20;--my:334;--x:60;--y:314;font-size:24px">2 t</p>
+  <div class="a lbl paper" id="c21" style="--mx:310;--my:300;--x:375;--y:285;--w:370;--h:200;--r:-1.5"><p class="big" style="font-size:96px;padding:10px 28px 0"><span class="count" data-to="2.02" data-dec="2">2,02</span> t</p><p class="serif" style="padding:0 30px;font-size:21px;color:var(--climat)">de CO₂e par an et par personne</p></div>
+  <div class="a lbl red paper" id="c22" style="--mx:310;--my:525;--x:375;--y:510;--w:330;--h:120;--r:1.5"><p class="big" style="font-size:72px;padding:12px 30px;color:var(--card)"><span class="count" data-to="101">101</span> %</p></div>
+  <p class="a serif key" style="--mx:316;--my:655;--x:384;--y:638;width:400px">de tout le budget climat d’une personne en 2050</p>
+  <div class="a lbl paper" id="c23" style="--mx:310;--my:745;--x:380;--y:690;--w:190;--h:90;--r:-2"><p class="big" style="font-size:54px;padding:10px 26px"><span class="count" data-to="22">22</span> %</p></div>
+  <p class="a serif key" style="--mx:316;--my:845;--x:590;--y:712">de ton empreinte carbone</p>
+  <div class="a obj" id="plate2" style="--mx:65;--my:900;--x:800;--y:160;--w:590"><img class="boil" src="assets/img/assiette-vege.webp" alt="Assiette végétarienne : riz, pois chiches, brocoli, courgette, petits pois, fèves, œuf"></div>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p>Insee, 2018 : empreinte carbone de l’alimentation 2,02 t de CO₂e par personne et par an, soit 22 % de l’empreinte carbone totale (9,2 t). Budget de 2 t par personne en 2050 : ADEME, Nos Gestes Climat. 101 % = 2,02 / 2.</p></details></aside>
 
 <!-- 03 CLIMAT (épinglée) -->
-<section id="s3" class="scene pinm" data-name="Climat">
+<section id="s3" class="scene mv" data-name="Climat" style="--msh:2520">
  <div class="stage">
   <!-- piste horizontale 3100 px (maquette Figma « Climat — piste horizontale complète ») : défile vers la gauche au scroll -->
   <div class="track" id="track3">
-   <div class="a strip3" id="ribbon" style="--x:120;--y:470;--w:2790;--h:46"><img src="assets/img/ruban-climat.webp" alt=""></div>
-   <div class="a obj step" data-x="157" style="--x:157;--y:170;--w:400"><img class="boil" src="assets/img/champ-v1.webp" alt="Champ"></div>
-   <div class="a obj comp step" id="vache3" data-x="157" style="--x:272;--y:105;--w:267;--h:205"><div class="boil pcs"><img class="pc queue" src="assets/img/vache-queue.webp" style="left:84.27%;top:11.7%;width:15.73%" alt=""><img class="pc corps" src="assets/img/vache-corps.webp" style="left:26.97%;top:0;width:68.31%" alt="Vache"><img class="pc tete" src="assets/img/vache-tete.webp" style="left:0;top:49.71%;width:41.8%" alt=""></div></div>
-   <div class="a obj step gaz3" data-x="560" style="--x:560;--y:110;--w:157"><img src="assets/img/gaz.webp" alt=""></div>
-   <p class="a serif key step" data-x="730" style="--x:730;--y:140;width:360px">Méthane : <strong class="c-climat">31 %</strong> des gaz à effet de serre de notre alimentation</p>
-   <div class="a obj step" data-x="980" style="--x:980;--y:250;--w:187"><img class="boil" src="assets/img/camion.webp" alt="Camion"></div>
-   <div class="a obj step" data-x="1380" style="--x:1380;--y:240;--w:187"><img class="boil" src="assets/img/usine.webp" alt="Usine"></div>
-   <div class="a step" id="lot-fumee" data-x="1380" style="--x:1470;--y:70;--w:110;--h:172"></div>
-   <div class="a obj step" data-x="1760" style="--x:1760;--y:250;--w:185"><img class="boil" src="assets/img/panier.webp" alt="Panier de courses"></div>
-   <div class="a obj comp step" id="voit3" data-x="2110" style="--x:2100;--y:250;--w:233;--h:197"><div class="boil pcs"><img class="pc voiture" src="assets/img/voiture.webp" style="left:0;top:0;width:85.87%" alt="Voiture : trajets pour les courses"><img class="pc portiere" src="assets/img/voiture-portiere.webp" style="left:0;top:.77%;width:88.04%" alt=""><img class="pc sac" src="assets/img/sac-courses.webp" style="left:71.74%;top:52.7%;width:28.26%" alt=""></div></div>
-   <div class="a obj comp step" id="cuis3" data-x="2460" style="--x:2460;--y:250;--w:170;--h:217"><div class="boil pcs"><img class="pc cuisiniere" src="assets/img/cuisiniere-seule.webp" style="left:0;top:13.98%;width:100%" alt="Cuisinière"><img class="pc casserole" src="assets/img/casserole.webp" style="left:22.26%;top:5.91%;width:56.16%" alt=""><img class="pc couvercle" src="assets/img/couvercle.webp" style="left:30.82%;top:0;width:43.84%" alt=""></div></div>
-   <div class="a step" id="lot-vapeur" data-x="2460" style="--x:2500;--y:178;--w:96;--h:80"></div>
-   <div class="a obj step" data-x="2820" style="--x:2820;--y:250;--w:200"><img class="boil" src="assets/img/assiette.webp" alt="L’assiette, à l’arrivée"></div>
-   <div class="a lbl step concl3" data-x="2820" style="--x:2790;--y:545;--w:300;--h:200;--r:-1.5"><p class="big" style="font-size:46px;padding:16px 22px 0;color:var(--climat)">163 Mt CO₂e</p><p class="serif" style="font-size:17px;padding:6px 22px 0;line-height:1.25">par an, du champ à l’assiette, en France. Les deux tiers (66,6 %) avant même de quitter la ferme.</p></div>
+   <div data-m="0" class="a strip3" id="ribbon" style="--mx:0;--my:0;--x:120;--y:470;--w:2790;--h:46"><img src="assets/img/ruban-climat.webp" alt=""></div>
+   <div class="a obj step" data-x="157" style="--mx:20;--my:200;--mw:320;--x:157;--y:170;--w:400"><img class="boil" src="assets/img/champ-v1.webp" alt="Champ"></div>
+   <div class="a obj comp step" id="vache3" data-x="157" style="--mx:110;--my:150;--mw:200;--mh:154;--x:272;--y:105;--w:267;--h:205"><div class="boil pcs"><img class="pc queue" src="assets/img/vache-queue.webp" style="left:84.27%;top:11.7%;width:15.73%" alt=""><img class="pc corps" src="assets/img/vache-corps.webp" style="left:26.97%;top:0;width:68.31%" alt="Vache"><img class="pc tete" src="assets/img/vache-tete.webp" style="left:0;top:49.71%;width:41.8%" alt=""></div></div>
+   <div class="a obj step gaz3" data-x="560" style="--mx:310;--my:120;--mw:120;--x:560;--y:110;--w:157"><img src="assets/img/gaz.webp" alt=""></div>
+   <p class="a serif key step" data-x="730" style="--mx:345;--my:165;--x:730;--y:140;width:360px">Méthane : <strong class="c-climat">31 %</strong> des gaz à effet de serre de notre alimentation</p>
+   <div class="a obj step" data-x="980" style="--mx:60;--my:620;--mw:230;--x:980;--y:250;--w:187"><img class="boil" src="assets/img/camion.webp" alt="Camion"></div>
+   <div class="a obj step" data-x="1380" style="--mx:80;--my:970;--mw:220;--x:1380;--y:240;--w:187"><img class="boil" src="assets/img/usine.webp" alt="Usine"></div>
+   <div class="a step" id="lot-fumee" data-x="1380" style="--mx:186;--my:770;--mw:130;--mh:202;--x:1470;--y:70;--w:110;--h:172"></div>
+   <div class="a obj step" data-x="1760" style="--mx:70;--my:1290;--mw:210;--x:1760;--y:250;--w:185"><img class="boil" src="assets/img/panier.webp" alt="Panier de courses"></div>
+   <div class="a obj comp step" id="voit3" data-x="2110" style="--mx:50;--my:1620;--mw:250;--mh:211;--x:2100;--y:250;--w:233;--h:197"><div class="boil pcs"><img class="pc voiture" src="assets/img/voiture.webp" style="left:0;top:0;width:85.87%" alt="Voiture : trajets pour les courses"><img class="pc portiere" src="assets/img/voiture-portiere.webp" style="left:0;top:.77%;width:88.04%" alt=""><img class="pc sac" src="assets/img/sac-courses.webp" style="left:71.74%;top:52.7%;width:28.26%" alt=""></div></div>
+   <div class="a obj comp step" id="cuis3" data-x="2460" style="--mx:90;--my:1950;--x:2460;--y:250;--w:170;--h:217"><div class="boil pcs"><img class="pc cuisiniere" src="assets/img/cuisiniere-seule.webp" style="left:0;top:13.98%;width:100%" alt="Cuisinière"><img class="pc casserole" src="assets/img/casserole.webp" style="left:22.26%;top:5.91%;width:56.16%" alt=""><img class="pc couvercle" src="assets/img/couvercle.webp" style="left:30.82%;top:0;width:43.84%" alt=""></div></div>
+   <div class="a step" id="lot-vapeur" data-x="2460" style="--mx:130;--my:1878;--x:2500;--y:178;--w:96;--h:80"></div>
+   <div class="a obj step" data-x="2820" style="--mx:40;--my:2240;--mw:280;--x:2820;--y:250;--w:200"><img class="boil" src="assets/img/assiette.webp" alt="L’assiette, à l’arrivée"></div>
+   <div class="a lbl step concl3" data-x="2820" style="--mx:350;--my:2250;--mw:340;--mh:220;--x:2790;--y:545;--w:300;--h:200;--r:-1.5"><p class="big" style="font-size:46px;padding:16px 22px 0;color:var(--climat)">163 Mt CO₂e</p><p class="serif" style="font-size:17px;padding:6px 22px 0;line-height:1.25">par an, du champ à l’assiette, en France. Les deux tiers (66,6 %) avant même de quitter la ferme.</p></div>
    <div id="bars"></div>
   </div>
-  <h2 class="a tiles" data-tiles="CLIMAT" data-col="climat" style="--tsd:72;--x:70;--y:66">Climat</h2>
-  <p class="a serif" id="arr3" style="--x:1300;--y:80;font-size:72px">→</p>
+  <h2 class="a tiles" data-tiles="CLIMAT" data-col="climat" style="--mx:40;--my:40;--tsd:72;--x:70;--y:66">Climat</h2>
+  <p data-m="0" class="a serif" id="arr3" style="--x:1300;--y:80;font-size:72px">→</p>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p>Part de chaque étape dans l’empreinte carbone de l’alimentation en France (163 Mt CO₂e) : IDDRI / ADEME, données 2012. Méthane : Insee, 2018.</p></details></aside>
 
 <!-- 04 TRANSITION THON -->
-<section id="s4" class="scene pinm" data-name="Le poisson · L’eau cachée">
+<section id="s4" class="scene pinm mv" data-name="Le poisson · L’eau cachée" style="--msh:1400">
  <div class="stage">
-  <h2 class="a serif" id="t4" style="--x:830;--y:60;font-size:66px;line-height:1.1">Le poisson aussi<br>a une empreinte.</h2>
-  <div class="a lbl" id="c41" style="--x:960;--y:250;--w:360;--h:92;--r:-1"><p class="big" style="font-size:40px;padding:8px 22px 0">1,6 kg CO₂e</p><p class="serif" style="padding:0 24px;font-size:20px;color:var(--eau)">par repas avec du thon</p></div>
+  <h2 class="a serif" id="t4" style="--mx:40;--my:70;--x:830;--y:60;font-size:66px;line-height:1.1">Le poisson aussi<br>a une empreinte.</h2>
+  <div class="a lbl" id="c41" style="--mx:320;--my:260;--x:960;--y:250;--w:360;--h:92;--r:-1"><p class="big" style="font-size:40px;padding:8px 22px 0">1,6 kg CO₂e</p><p class="serif" style="padding:0 24px;font-size:20px;color:var(--eau)">par repas avec du thon</p></div>
   <!-- vagues : 7 calques découpés dans l'image de référence (du plus foncé, derrière, au plus clair, devant) -->
-  <div class="a" id="waves4" style="--x:-1618.7;--y:0;--w:2518;--h:901"><div class="corps"></div><img class="wl" src="assets/img/vague-ronde.webp" alt=""></div>
-  <div class="a thon" id="thon" style="--x:430;--y:390;--w:880;--h:282">
+  <div class="a" id="waves4" style="--mx:-1720;--my:420;--x:-1618.7;--y:0;--w:2518;--h:901"><div class="corps"></div><img class="wl" src="assets/img/vague-ronde.webp" alt=""></div>
+  <div class="a thon" id="thon" style="--mx:-60;--my:720;--mw:780;--mh:250;--x:430;--y:390;--w:880;--h:282">
    <div class="fish">
     <img class="p pelv1" src="assets/img/thon-pelvienne1.webp" alt="">
     <img class="p pelv2" src="assets/img/thon-pelvienne2.webp" alt="">
@@ -126,123 +126,123 @@
     <img class="p pect" src="assets/img/thon-pectorale1.webp" alt="">
    </div>
   </div>
-  <div class="a flaque" id="flaque4" style="--x:-40;--y:-40;--w:1520;--h:980"><img class="fl" src="assets/img/flaque-0.webp" alt=""><img class="fl" src="assets/img/flaque-1.webp" alt=""><img class="fl" src="assets/img/flaque-2.webp" alt=""><img class="fl" src="assets/img/flaque-3.webp" alt=""><img class="fl" src="assets/img/flaque-4.webp" alt=""><img class="fl" src="assets/img/flaque-5.webp" alt=""></div>
+  <div class="a flaque" id="flaque4" style="--mx:-800;--my:-40;--mw:2320;--mh:1480;--x:-40;--y:-40;--w:1520;--h:980"><img class="fl" src="assets/img/flaque-0.webp" alt=""><img class="fl" src="assets/img/flaque-1.webp" alt=""><img class="fl" src="assets/img/flaque-2.webp" alt=""><img class="fl" src="assets/img/flaque-3.webp" alt=""><img class="fl" src="assets/img/flaque-4.webp" alt=""><img class="fl" src="assets/img/flaque-5.webp" alt=""></div>
   <div class="eau5" id="eau5">
-  <h2 class="a tiles" data-tiles="L’EAU|CACHÉE" data-col="eau" style="--tsd:64;--x:40;--y:190">L’eau cachée</h2>
-  <div class="a lbl" style="--x:480;--y:60;--w:160;--h:34"><p class="serif" style="font-size:18px;padding:5px 16px;color:var(--eau)">1 px ≈ 25 L</p></div>
-  <div class="a column" id="colBoeuf" style="--x:475;--y:124;--w:165;--h:616"><div class="fill"></div></div>
-  <div class="a obj" id="steak5" style="--x:100;--y:490;--w:360"><img class="boil" src="assets/img/entrecote.webp" alt="Entrecôte"></div>
-  <div class="a obj" id="pain5" style="--x:670;--y:530;--w:230"><img class="boil" src="assets/img/pain.webp" alt="Tranche de pain"></div>
-  <div class="a column small" id="colPain" style="--x:920;--y:724;--w:70;--h:16"><div class="fill"></div></div>
-  <div class="a lbl" id="c51" style="--x:770;--y:205;--w:600;--h:210;--r:-1"><p class="big" style="font-size:110px;padding:6px 30px 0"><span class="count" data-to="15400" data-sep="1">15 400</span> L</p><p class="serif" style="font-size:24px;padding:0 36px">pour 1 kg de bœuf (moyenne mondiale)</p></div>
-  <div class="a lbl" id="c52" style="--x:990;--y:495;--w:340;--h:140;--r:1.5"><p class="big" style="font-size:64px;padding:8px 26px 0">≈ <span class="count" data-to="400">400</span> L</p><p class="serif" style="font-size:20px;padding:0 30px">pour une baguette (250 g)</p></div>
+  <h2 class="a tiles" data-tiles="L’EAU|CACHÉE" data-col="eau" style="--mx:40;--my:60;--tsd:64;--x:40;--y:190">L’eau cachée</h2>
+  <div class="a lbl" style="--mx:250;--my:520;--x:480;--y:60;--w:160;--h:34"><p class="serif" style="font-size:18px;padding:5px 16px;color:var(--eau)">1 px ≈ 25 L</p></div>
+  <div class="a column" id="colBoeuf" style="--mx:60;--my:520;--x:475;--y:124;--w:165;--h:616"><div class="fill"></div></div>
+  <div class="a obj" id="steak5" style="--mx:250;--my:900;--mw:300;--x:100;--y:490;--w:360"><img class="boil" src="assets/img/entrecote.webp" alt="Entrecôte"></div>
+  <div class="a obj" id="pain5" style="--mx:450;--my:820;--mw:190;--x:670;--y:530;--w:230"><img class="boil" src="assets/img/pain.webp" alt="Tranche de pain"></div>
+  <div class="a column small" id="colPain" style="--mx:610;--my:1120;--x:920;--y:724;--w:70;--h:16"><div class="fill"></div></div>
+  <div class="a lbl" id="c51" style="--mx:60;--my:260;--x:770;--y:205;--w:600;--h:210;--r:-1"><p class="big" style="font-size:110px;padding:6px 30px 0"><span class="count" data-to="15400" data-sep="1">15 400</span> L</p><p class="serif" style="font-size:24px;padding:0 36px">pour 1 kg de bœuf (moyenne mondiale)</p></div>
+  <div class="a lbl" id="c52" style="--mx:340;--my:600;--x:990;--y:495;--w:340;--h:140;--r:1.5"><p class="big" style="font-size:64px;padding:8px 26px 0">≈ <span class="count" data-to="400">400</span> L</p><p class="serif" style="font-size:20px;padding:0 30px">pour une baguette (250 g)</p></div>
   </div>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p><strong>Le poisson :</strong> Impact CO2 (ADEME), Agribalyse 3.2 : repas avec du thon 1,6 kg CO₂e ; repas végétarien 0,85 kg CO₂e. <strong>L’eau cachée :</strong> Water Footprint Network : 15 400 L par kg de bœuf (moyenne mondiale, eau virtuelle, en majorité eau de pluie) ; pain 1 608 L par kg, soit ≈ 400 L pour une baguette de 250 g (calcul).</p></details></aside>
 
 <!-- 06 SANTE -->
-<section id="s6" class="scene pinm" data-name="Ta santé">
+<section id="s6" class="scene pinm mv" data-name="Ta santé" style="--msh:1420">
  <div class="stage">
-  <h2 class="a tiles" data-tiles="TA SANTÉ" data-col="sante" style="--tsd:86;--x:50;--y:70">Ta santé</h2>
-  <div class="a obj" id="plate6" style="--x:295;--y:215;--w:460"><img class="boil" src="assets/img/assiette.webp" alt=""></div>
-  <div class="a obj leg" style="--x:40;--y:215;--w:210"><img class="boil" src="assets/img/pois-chiches.webp" alt="Pois chiches"></div>
-  <div class="a obj leg" style="--x:40;--y:420;--w:180"><img class="boil" src="assets/img/feves.webp" alt="Fèves"></div>
-  <div class="a obj leg" style="--x:90;--y:590;--w:150"><img class="boil" src="assets/img/petits-pois.webp" alt="Petits pois"></div>
+  <h2 class="a tiles" data-tiles="TA SANTÉ" data-col="sante" style="--mx:40;--my:60;--tsd:86;--x:50;--y:70">Ta santé</h2>
+  <div class="a obj" id="plate6" style="--mx:130;--my:220;--x:295;--y:215;--w:460"><img class="boil" src="assets/img/assiette.webp" alt=""></div>
+  <div class="a obj leg" style="--mx:40;--my:760;--mw:190;--x:40;--y:215;--w:210"><img class="boil" src="assets/img/pois-chiches.webp" alt="Pois chiches"></div>
+  <div class="a obj leg" style="--mx:270;--my:770;--mw:170;--x:40;--y:420;--w:180"><img class="boil" src="assets/img/feves.webp" alt="Fèves"></div>
+  <div class="a obj leg" style="--mx:490;--my:780;--mw:150;--x:90;--y:590;--w:150"><img class="boil" src="assets/img/petits-pois.webp" alt="Petits pois"></div>
   <svg class="a arrow" style="--x:230;--y:225;--w:165" viewBox="0 0 165 85"><path d="M10 70 Q 80 0 150 50 M128 28 L152 52 L124 64"/></svg>
-  <div class="a obj" id="sauc" style="--x:368;--y:410;--w:165"><img class="boil" src="assets/img/saucisson.webp" alt="Rondelles de saucisson"></div>
+  <div class="a obj" id="sauc" style="--mx:203;--my:415;--x:368;--y:410;--w:165"><img class="boil" src="assets/img/saucisson.webp" alt="Rondelles de saucisson"></div>
   <svg class="a arrow" style="--x:560;--y:580;--w:125" viewBox="0 0 125 115"><path d="M10 10 Q 30 90 110 90 M90 72 L112 90 L88 104"/></svg>
-  <div class="a lbl card green" id="r1" style="--x:880;--y:175;--w:520;--h:190;--r:-1.5"><span class="pin"></span><img src="assets/img/pois-chiches.webp" alt="" class="ic"><p class="serif t1">Légumineuses :</p><p class="serif t2">au moins 2 fois / semaine</p></div>
-  <div class="a lbl card red2" id="r2" style="--x:880;--y:445;--w:520;--h:200;--r:1.5"><span class="pin"></span><img src="assets/img/saucisson.webp" alt="" class="ic"><p class="serif t1">Charcuterie :</p><p class="serif t2">150 g / semaine maximum</p></div>
+  <div class="a lbl card green" id="r1" style="--mx:100;--my:990;--x:880;--y:175;--w:520;--h:190;--r:-1.5"><span class="pin"></span><img src="assets/img/pois-chiches.webp" alt="" class="ic"><p class="serif t1">Légumineuses :</p><p class="serif t2">au moins 2 fois / semaine</p></div>
+  <div class="a lbl card red2" id="r2" style="--mx:100;--my:1200;--x:880;--y:445;--w:520;--h:200;--r:1.5"><span class="pin"></span><img src="assets/img/saucisson.webp" alt="" class="ic"><p class="serif t1">Charcuterie :</p><p class="serif t2">150 g / semaine maximum</p></div>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p>Santé publique France, repères du Programme national nutrition santé (PNNS).</p></details></aside>
 
 <!-- 07 GASPILLAGE -->
-<section id="s7" class="scene pinm" data-name="Gaspillage">
+<section id="s7" class="scene pinm mv" data-name="Gaspillage" style="--msh:1400">
  <div class="stage">
-  <h2 class="a tiles" data-tiles="LE|GASPILLAGE" data-col="neutre" style="--tsd:72;--x:50;--y:50">Le gaspillage</h2>
-  <div class="a obj" id="tray" style="--x:50;--y:300;--w:410">
+  <h2 class="a tiles" data-tiles="LE|GASPILLAGE" data-col="neutre" style="--mx:40;--my:40;--tsd:72;--x:50;--y:50">Le gaspillage</h2>
+  <div class="a obj" id="tray" style="--mx:40;--my:250;--x:50;--y:300;--w:410">
    <img class="boil" src="assets/img/plateau-ru.webp" alt="Plateau de cantine avec des restes">
    <img class="rest" src="assets/img/pain.webp" style="left:6%;top:12%;width:36%" alt="">
    <img class="rest" src="assets/img/petits-pois.webp" style="left:57%;top:7%;width:27%" alt="">
    <img class="rest" src="assets/img/carottes.webp" style="left:58%;top:48%;width:26%" alt="">
   </div>
   <svg class="a arrow" style="--x:480;--y:410;--w:85" viewBox="0 0 85 60"><path d="M10 30 L70 30 M52 12 L72 30 L52 48"/></svg>
-  <div class="a obj" id="barq" style="--x:570;--y:330;--w:370"><img class="boil" src="assets/img/barquette.webp" alt="Barquette filmée jamais ouverte"></div>
-  <div class="a obj" id="dlc" style="--x:670;--y:380;--w:140;--r:-6"><img src="assets/img/etiquette-dlc.webp" alt="Étiquette de date limite"></div>
-  <div class="a" id="lot-tampon" style="--x:740;--y:360;--w:90;--h:90"></div>
+  <div class="a obj" id="barq" style="--mx:310;--my:460;--x:570;--y:330;--w:370"><img class="boil" src="assets/img/barquette.webp" alt="Barquette filmée jamais ouverte"></div>
+  <div class="a obj" id="dlc" style="--mx:410;--my:510;--x:670;--y:380;--w:140;--r:-6"><img src="assets/img/etiquette-dlc.webp" alt="Étiquette de date limite"></div>
+  <div class="a" id="lot-tampon" style="--mx:480;--my:490;--x:740;--y:360;--w:90;--h:90"></div>
   <svg class="a arrow" style="--x:945;--y:410;--w:85" viewBox="0 0 85 60"><path d="M10 30 L70 30 M52 12 L72 30 L52 48"/></svg>
-  <div class="a obj" id="bin" style="--x:1031.4;--y:304.4;--w:336"><img class="boil" src="assets/img/poubelle.webp" alt="Poubelle"></div>
-  <div class="a obj" id="binOpen" style="--x:1036.7;--y:130.9;--w:323.4"><img src="assets/img/poubelle-ouverte.webp" alt=""></div>
-  <div class="a obj" id="binFront" style="--x:1036.7;--y:130.9;--w:323.4"><img src="assets/img/poubelle-ouverte-avant.webp" alt=""></div>
-  <div class="a lbl" id="c71" style="--x:45;--y:620;--w:700;--h:200;--r:-1"><p class="big" style="font-size:96px;line-height:1.05;padding:8px 30px 0" id="wasteBig"><span class="count" data-to="56">56</span> kg / an</p><p class="serif" style="font-size:22px;padding:14px 36px 0">soit 153 g par jour, dont 34 % à la maison</p></div>
+  <div class="a obj" id="bin" style="--mx:192;--my:760;--x:1031.4;--y:304.4;--w:336"><img class="boil" src="assets/img/poubelle.webp" alt="Poubelle"></div>
+  <div class="a obj" id="binOpen" style="--mx:197.3;--my:586.5;--x:1036.7;--y:130.9;--w:323.4"><img src="assets/img/poubelle-ouverte.webp" alt=""></div>
+  <div class="a obj" id="binFront" style="--mx:197.3;--my:586.5;--x:1036.7;--y:130.9;--w:323.4"><img src="assets/img/poubelle-ouverte-avant.webp" alt=""></div>
+  <div class="a lbl" id="c71" style="--mx:10;--my:1195;--x:45;--y:620;--w:700;--h:200;--r:-1"><p class="big" style="font-size:96px;line-height:1.05;padding:8px 30px 0" id="wasteBig"><span class="count" data-to="56">56</span> kg / an</p><p class="serif" style="font-size:22px;padding:14px 36px 0">soit 153 g par jour, dont 34 % à la maison</p></div>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p>SDES, Déchets et gaspillage alimentaires en France en 2024 (2026). 153 g = 56 kg / 365.</p></details></aside>
 
 <!-- 08 BILAN -->
-<section id="s8" class="scene vichy" data-name="Le bilan">
+<section id="s8" class="scene mv vichy" data-name="Le bilan" style="--msh:1340">
  <div class="stage">
-  <h2 class="a tiles" data-tiles="LE BILAN" data-col="encre" style="--tsd:86;--x:50;--y:60">Le bilan</h2>
-  <div class="a balance" id="balance" style="--x:40;--y:200;--w:720;--h:540">
+  <h2 class="a tiles" data-tiles="LE BILAN" data-col="encre" style="--mx:40;--my:40;--tsd:86;--x:50;--y:60">Le bilan</h2>
+  <div class="a balance" id="balance" style="--mx:0;--my:150;--x:40;--y:200;--w:720;--h:540">
    <img class="b socle" src="assets/img/balance-socle.webp" alt="Balance">
    <div class="pan panG"><img src="assets/img/balance-plateau-g.webp" alt=""><img class="meat" src="assets/img/entrecote.webp" alt="Entrecôte"></div>
    <div class="pan panD"><img src="assets/img/balance-plateau-d.webp" alt=""><div class="heap" id="heap"><img id="heapImg" alt="Tas de lentilles"></div><img class="lip" src="assets/img/balance-plateau-d-levre.webp" alt=""></div>
    <img class="b fleau" src="assets/img/balance-fleau.webp" alt="">
   </div>
-  <div class="a lbl" id="c81" style="--x:60;--y:740;--w:640;--h:80;--r:-1"><p class="serif" style="font-size:30px;padding:20px 26px">1 kg de bœuf = <span id="ratio">48</span> kg de lentilles</p></div>
+  <div class="a lbl" id="c81" style="--mx:40;--my:700;--x:60;--y:740;--w:640;--h:80;--r:-1"><p class="serif" style="font-size:30px;padding:20px 26px">1 kg de bœuf = <span id="ratio">48</span> kg de lentilles</p></div>
   <div id="rank"></div>
-  <div class="a lbl" style="--x:960;--y:740;--w:260;--h:56"><p class="serif" style="font-size:22px;padding:13px 40px">kg CO₂e par kg</p></div>
+  <div class="a lbl" style="--mx:420;--my:1340;--x:960;--y:740;--w:260;--h:56"><p class="serif" style="font-size:22px;padding:13px 40px">kg CO₂e par kg</p></div>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p>Impact CO2 (ADEME), Agribalyse 3.2, kg CO₂e par kg d’aliment. Barres proportionnelles. ×48 = 28 / 0,58.</p></details></aside>
 
 <!-- 09 LEVIERS -->
-<section id="s9" class="scene" data-name="Tes leviers">
+<section id="s9" class="scene mv" data-name="Tes leviers" style="--msh:1340">
  <div class="stage">
-  <div class="a kraft" style="--x:-20;--y:300;--w:1480;--h:410"></div>
-  <h2 class="a tiles" data-tiles="TES LEVIERS" data-col="accent" style="--tsd:82;--x:40;--y:50">Tes leviers</h2>
-  <button class="a meal" data-meal="0" style="--x:100;--y:320;--w:360;--h:360" aria-label="Repas avec bœuf : 4,97 kg CO₂e">
+  <div class="a kraft" style="--mx:-20;--my:150;--mw:760;--mh:1090;--x:-20;--y:300;--w:1480;--h:410"></div>
+  <h2 class="a tiles" data-tiles="TES LEVIERS" data-col="accent" style="--mx:40;--my:40;--tsd:82;--x:40;--y:50">Tes leviers</h2>
+  <button class="a meal" data-meal="0" style="--mx:40;--my:190;--mw:310;--mh:310;--x:100;--y:320;--w:360;--h:360" aria-label="Repas avec bœuf : 4,97 kg CO₂e">
    <img src="assets/img/assiette-boeuf.webp" style="left:0;top:0;width:100%" alt="">
   </button>
-  <button class="a meal" data-meal="1" style="--x:540;--y:320;--w:360;--h:360" aria-label="Repas avec poulet : 1,46 kg CO₂e">
+  <button class="a meal" data-meal="1" style="--mx:40;--my:530;--mw:310;--mh:310;--x:540;--y:320;--w:360;--h:360" aria-label="Repas avec poulet : 1,46 kg CO₂e">
    <img src="assets/img/assiette-poulet.webp" style="left:0;top:0;width:100%" alt="">
   </button>
-  <button class="a meal veg" data-meal="2" style="--x:980;--y:320;--w:360;--h:360" aria-label="Repas végétarien : 0,85 kg CO₂e">
+  <button class="a meal veg" data-meal="2" style="--mx:40;--my:870;--mw:310;--mh:310;--x:980;--y:320;--w:360;--h:360" aria-label="Repas végétarien : 0,85 kg CO₂e">
    <img src="assets/img/assiette.webp" style="left:0;top:0;width:100%" alt="">
   </button>
-  <div class="a obj cloud" data-meal="0" style="--x:120;--y:130;--w:330"><img src="assets/img/gaz.webp" alt=""></div>
-  <div class="a obj cloud" data-meal="1" style="--x:600;--y:220;--w:210"><img src="assets/img/gaz.webp" alt=""></div>
-  <div class="a obj cloud" data-meal="2" style="--x:1090;--y:280;--w:90"><img src="assets/img/gaz.webp" alt=""></div>
+  <div class="a obj cloud" data-meal="0" style="--mx:370;--my:180;--mw:300;--x:120;--y:130;--w:330"><img src="assets/img/gaz.webp" alt=""></div>
+  <div class="a obj cloud" data-meal="1" style="--mx:400;--my:570;--mw:190;--x:600;--y:220;--w:210"><img src="assets/img/gaz.webp" alt=""></div>
+  <div class="a obj cloud" data-meal="2" style="--mx:450;--my:930;--mw:90;--x:1090;--y:280;--w:90"><img src="assets/img/gaz.webp" alt=""></div>
   <svg class="a arrow" id="arr9" style="--x:1250;--y:220;--w:110" viewBox="0 0 110 95"><path d="M100 10 Q 60 10 20 80 M8 56 L20 84 L46 70"/></svg>
-  <div class="a lbl mealLbl" style="--x:170;--y:710;--w:240;--h:90;--r:-1"><p class="big" style="font-size:46px;padding:12px 24px">4,97 kg</p></div>
-  <div class="a lbl mealLbl" style="--x:610;--y:710;--w:240;--h:90;--r:1"><p class="big" style="font-size:46px;padding:12px 24px">1,46 kg</p></div>
-  <div class="a lbl green mealLbl" style="--x:1050;--y:710;--w:240;--h:90;--r:-1"><p class="big" style="font-size:46px;padding:12px 24px;color:var(--card)">0,85 kg</p></div>
-  <p class="a serif key" id="mealInfo" style="--x:40;--y:812;--w:1360" aria-live="polite">kg CO₂e par repas · <span class="c-accent">survole ou touche une assiette pour voir ce qu’elle pèse sur un an</span></p>
+  <div class="a lbl mealLbl" style="--mx:380;--my:390;--x:170;--y:710;--w:240;--h:90;--r:-1"><p class="big" style="font-size:46px;padding:12px 24px">4,97 kg</p></div>
+  <div class="a lbl mealLbl" style="--mx:380;--my:730;--x:610;--y:710;--w:240;--h:90;--r:1"><p class="big" style="font-size:46px;padding:12px 24px">1,46 kg</p></div>
+  <div class="a lbl green mealLbl" style="--mx:380;--my:1070;--x:1050;--y:710;--w:240;--h:90;--r:-1"><p class="big" style="font-size:46px;padding:12px 24px;color:var(--card)">0,85 kg</p></div>
+  <p class="a serif key" id="mealInfo" style="--mx:40;--my:1250;--mw:640;--x:40;--y:812;--w:1360" aria-live="polite">kg CO₂e par repas · <span class="c-accent">survole ou touche une assiette pour voir ce qu’elle pèse sur un an</span></p>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p>Impact CO2 (ADEME), Agribalyse 3.2. Écart ×5,8 entre le repas bœuf et le repas végétarien (4,97 / 0,85), ×1,7 pour le poulet. Sur un an à raison d’un repas par semaine : valeur × 52 ; part du budget climat 2050 de 2 t (ADEME, Nos Gestes Climat).</p></details></aside>
 
 <!-- 10 APPEL -->
-<section id="s10" class="scene" data-name="+1 repas">
+<section id="s10" class="scene mv" data-name="+1 repas" style="--msh:1400">
  <div class="stage">
-  <h2 class="a tiles" data-tiles="+1 REPAS" data-col="encre,accent" style="--tsd:90;--x:50;--y:45">+1 repas</h2>
-  <p class="a serif" style="--x:56;--y:150;font-size:32px">végétarien de plus par semaine</p>
-  <div class="a obj" id="fork10" style="--x:200;--y:240;--w:80"><img class="boil" src="assets/img/fourchette.webp" alt=""></div>
-  <div class="a obj" id="plate10" style="--x:300;--y:200;--w:400"><img class="boil" src="assets/img/assiette.webp" alt="Assiette végétarienne"></div>
-  <div class="a" id="peas10" style="--x:300;--y:200;--w:400;--h:400"></div>
-  <div class="a cal" id="cal" style="--x:790;--y:70;--w:490;--h:370;--r:3">
+  <h2 class="a tiles" data-tiles="+1 REPAS" data-col="encre,accent" style="--mx:40;--my:40;--tsd:90;--x:50;--y:45">+1 repas</h2>
+  <p class="a serif" style="--mx:46;--my:150;--x:56;--y:150;font-size:32px">végétarien de plus par semaine</p>
+  <div class="a obj" id="fork10" style="--mx:50;--my:690;--x:200;--y:240;--w:80"><img class="boil" src="assets/img/fourchette.webp" alt=""></div>
+  <div class="a obj" id="plate10" style="--mx:160;--my:650;--x:300;--y:200;--w:400"><img class="boil" src="assets/img/assiette.webp" alt="Assiette végétarienne"></div>
+  <div class="a" id="peas10" style="--mx:160;--my:650;--x:300;--y:200;--w:400;--h:400"></div>
+  <div class="a cal" id="cal" style="--mx:115;--my:225;--x:790;--y:70;--w:490;--h:370;--r:3">
    <div class="cal-head"></div><span class="ring"></span><span class="ring"></span><span class="ring"></span>
    <div class="cal-grid" id="calGrid"></div>
   </div>
-  <div class="a lbl" id="gain" style="--x:250;--y:590;--w:940;--h:130;--r:-0.5"><p class="big" style="font-size:84px;padding:6px 36px;color:var(--accent)">−<span id="gainVal">214</span> kg CO₂e / an</p></div>
-  <p class="a serif" style="--x:300;--y:728;font-size:20px" id="gainTxt">pour 1 repas bœuf remplacé chaque semaine</p>
-  <div class="a slider" style="--x:170;--y:768;--w:1100;--h:64">
+  <div class="a lbl" id="gain" style="--mx:20;--my:1075;--mw:680;--mh:110;--x:250;--y:590;--w:940;--h:130;--r:-0.5"><p class="big" style="font-size:84px;padding:6px 36px;color:var(--accent)">−<span id="gainVal">214</span> kg CO₂e / an</p></div>
+  <p class="a serif" style="--mx:40;--my:1195;--x:300;--y:728;font-size:20px" id="gainTxt">pour 1 repas bœuf remplacé chaque semaine</p>
+  <div class="a slider" style="--mx:40;--my:1240;--mw:640;--x:170;--y:768;--w:1100;--h:64">
    <img src="assets/img/slider-rail.webp" alt="" class="rail">
    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Nombre de repas remplacés par semaine" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><img src="assets/img/slider-bouton.webp" alt=""></div>
   </div>
-  <ol class="a ticks" style="--x:195;--y:840;--w:1040"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+  <ol class="a ticks" style="--mx:56;--my:1312;--mw:600;--x:195;--y:840;--w:1040"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
  </div>
 </section>
 <aside class="srcline" aria-label="Sources"><details open><summary class="srch">Sources</summary><p>(4,97 − 0,85) × 52 = 214 kg CO₂e par repas hebdomadaire remplacé, soit ≈ 10 % de l’empreinte alimentaire (2,02 t). Sources : Impact CO2 ; Insee 2018.</p></details></aside>

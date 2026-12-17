@@ -7,7 +7,9 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   /* ---------- mise à l'échelle : une scène = un écran 1440 × 900 de la maquette ---------- */
-  const setScale = () => { const r = document.documentElement.style; r.setProperty('--kd', innerWidth / 1440); r.setProperty('--km', innerWidth / 390); };
+  const setScale = () => { const r = document.documentElement.style; r.setProperty('--kd', innerWidth / 1440); r.setProperty('--km', innerWidth / 390); r.setProperty('--kmv', innerWidth / 720); r.setProperty('--kmp', Math.min(innerWidth / 720, (innerHeight - 52) / 1420)); };
+  const MOB = innerWidth < 760;   // mise en page mobile verticale (scènes de 720 de large)
+  addEventListener('resize', () => { if ((innerWidth < 760) !== MOB) location.reload(); });
   const isMobile = () => innerWidth < 760;
   if (innerWidth < 760) document.querySelectorAll('.srcline details').forEach(d => d.removeAttribute('open'));
   setScale();
@@ -51,19 +53,20 @@
   /* ---------- 03 : étapes du champ à l'assiette (A09, IDDRI/ADEME, % de 163 Mt, données 2012) — 9 px par point de % ---------- */
   const STEPS3 = [[160, 66.6, 'Production agricole'], [980, 13.5, 'Transport des marchandises'], [1380, 5.6, 'Transformation'],
     [1760, 4.7, 'Distribution (magasins)'], [2110, 5.1, 'Trajets pour les courses'], [2460, 4.5, 'Cuisine et conservation à la maison']];
+  const MY3 = [170, 430, 780, 1100, 1430, 1760];  // haut de chaque étape (mobile)
   STEPS3.forEach(([x, v, l], i) => $('#bars').insertAdjacentHTML('beforeend',
-    `<div class="a pill step" data-x="${x}" data-k="bar" style="--x:${x};--y:600;--w:${Math.round(v * 9)};--h:30"><img src="assets/img/bande-climat-${i}.webp" alt=""></div>
-     <p class="a big stepv step" data-x="${x}" data-k="val" style="--x:${x};--y:640"><span class="count" data-to="${v}" data-dec="1">${String(v).replace('.', ',')}</span> %</p>
-     <p class="a ui stepl step" data-x="${x}" data-k="lbl" style="--x:${x};--y:690">${l}</p>`));
+    `<div class="a pill step" data-x="${x}" data-k="bar" style="--mx:345;--my:${MY3[i] + 230};--mw:${Math.max(8, Math.round(v * 5))};--x:${x};--y:600;--w:${Math.round(v * 9)};--h:30"><img src="assets/img/bande-climat-${i}.webp" alt=""></div>
+     <p class="a big stepv step" data-x="${x}" data-k="val" style="--mx:345;--my:${MY3[i] + 270};--x:${x};--y:640"><span class="count" data-to="${v}" data-dec="1">${String(v).replace('.', ',')}</span> %</p>
+     <p class="a ui stepl step" data-x="${x}" data-k="lbl" style="--mx:345;--my:${MY3[i] + 325};--x:${x};--y:690">${l}</p>`));
 
 
   /* ---------- 08 : classement + montagne de lentilles ---------- */
   const RANK = [['Bœuf', 28, 'entrecote'], ['Porc', 6.67, 'jambon'], ['Poulet', 4.56, 'poulet'], ['Riz', 2.01, 'riz'], ['Lentilles', .58, 'lentilles']];
   const rank = $('#rank');
   RANK.forEach(([n, v, img], i) => {
-    const y = 240 + i * 104, w = Math.max(8, Math.round(v / 28 * 500));
+    const y = 240 + i * 104, w = Math.max(8, Math.round(v / 28 * (MOB ? 400 : 500)));
     rank.insertAdjacentHTML('beforeend',
-      `<div class="a rankrow" style="--x:780;--y:${y};--w:640;--h:100">
+      `<div class="a rankrow" style="--mx:40;--my:${820 + i * 104};--x:780;--y:${y};--w:640;--h:100">
         <div class="bar" style="left:0;width:${w}px"></div>
         <img class="rimg" src="assets/img/${img}.webp" alt="" style="position:absolute;left:${Math.max(w + 8, 112)}px;top:0;width:80px">
         <p class="big" style="position:absolute;left:${Math.max(w + 8, 112) + 88}px;top:24px;font-size:30px"><span class="count" data-to="${v}" data-dec="${v % 1 ? 2 : 0}">${String(v).replace('.', ',')}</span></p>
@@ -146,7 +149,7 @@
   /* ---------- interactions sans animation (utiles même en mouvement réduit) ---------- */
 
   const fmt = (v, dec = 0, sep) => { let s = (+v).toFixed(dec).replace('.', ','); if (sep) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return s; };
-  const KNOB = { min: 14, max: 1100 - 80 - 14 }, STEPW = (KNOB.max - KNOB.min) / 6;
+  const KNOB = { min: 14, max: (MOB ? 640 : 1100) - 80 - 14 }, STEPW = (KNOB.max - KNOB.min) / 6;
   function setMeals(n) {
     $('#gainVal').textContent = 214 * n;
     $('#gainTxt').textContent = n === 1 ? 'pour 1 repas bœuf remplacé chaque semaine' : `pour ${n} repas bœuf remplacés chaque semaine`;
@@ -262,7 +265,6 @@
   /* ---------- 01 ACCROCHE (maquette v1) ---------- */
   // A1 titre + A2 l'assiette se compose image par image + couverts
   const bits = $$('#plate1 .bit:not(.poulet)'), hero = $('#plate1 .hero'), poulet = $('#plate1 .poulet');
-  gsap.set(hero, { opacity: 0 });
   const s1 = gsap.timeline({ delay: .2, paused: true });
   // l'accroche ne démarre qu'une fois ses images et les polices prêtes (5 s maximum)
   const heroReady = Promise.race([
@@ -271,16 +273,9 @@
   ]);
   heroReady.then(() => { document.body.classList.remove('loading'); s1.play(); ScrollTrigger.refresh(); });
   s1.from('#s1 .kt', { x: () => rnd(-260, 260), y: () => rnd(-200, 160), rotation: () => rnd(-80, 80), opacity: 0, duration: .7, ease: ST(5), stagger: .04 }, 0);
-  // A2 : à l'arrivée, l'assiette vide se pose puis les aliments arrivent de l'extérieur et atterrissent dedans
-  const fromOut = el => { const a = rnd(0, Math.PI * 2), d = rnd(520, 760); return { x: Math.cos(a) * d, y: Math.sin(a) * d - 120, r: rnd(-200, 200) }; };
-  s1.from('#plate1 .dish0', { y: -60, scale: .8, rotation: -40, opacity: 0, duration: .42, ease: ST(4) }, .15);
-  [...bits, poulet].forEach((el, i) => {
-    const o = fromOut(el);
-    s1.fromTo(el, { x: o.x, y: o.y, rotation: o.r, scale: 1.25, opacity: 1 },
-      { keyframes: [{ x: o.x * .55, y: o.y * .55 - 60, rotation: o.r * .5, scale: 1.2 }, { x: o.x * .2, y: o.y * .2 - 40, rotation: o.r * .2, scale: 1.12 }, { x: 0, y: 0, rotation: 0, scale: 1 }], duration: .5, ease: ST(1) }, .6 + i * .22);
-    s1.to(el, { scale: .96, duration: .08, ease: ST(1), yoyo: true, repeat: 1 }, '>');       // petit tassement à l'atterrissage
-  });
-  s1.set(hero, { opacity: 1 }, '+=.08').set([...bits, poulet], { opacity: 0 });   // l'assiette finale contient déjà le poulet                            // dernière image : l'assiette composée
+  // A2 : l'assiette est déjà composée à la fin du chargement (plus d'aliments qui « se téléportent ») ; elle se pose juste en douceur
+  gsap.set([...bits, poulet], { opacity: 0 });
+  s1.from(['#plate1 .dish0', hero], { y: 24, rotation: -5, duration: .6, ease: 'power2.out' }, .1);
   s1
     .from('#s1 .sub', { y: 24, opacity: 0, duration: .35, ease: ST(4) }, .6)
     .from(['#s1 .ask', '#s1 .chip'], { y: 20, opacity: 0, duration: .25, ease: ST(3), stagger: .07 }, .9)
@@ -325,14 +320,22 @@
 
   /* ---------- 03 CLIMAT : scène épinglée, la piste défile vers la droite au scroll et révèle chaque étape ---------- */
   const TW = 3100, SHIFT = TW - 1440, T3 = 10;
-  const PL = innerWidth < 760 ? .55 : 1; // pins plus courts sur mobile (scène petite, moins de temps à vide)
-  const s3 = gsap.timeline({ scrollTrigger: { trigger: '#s3', start: () => 'top ' + BAR(), end: '+=' + Math.round(SHIFT * 1.6 * PL), pin: true, scrub: .3 } });
+  const PL = MOB ? .7 : 1; // pins un peu plus courts sur mobile
+  const s3 = MOB ? tl('#s3', 'top 70%') : gsap.timeline({ scrollTrigger: { trigger: '#s3', start: () => 'top ' + BAR(), end: '+=' + Math.round(SHIFT * 1.6 * PL), pin: true, scrub: .3 } });
   dropTiles($('#s3'), s3);
+  const at3 = x => Math.max(.2, .5 + (T3 - 1) * (x - 1280) / SHIFT) + (x < 1280 ? x / 1280 * .4 : 0);
+  if (MOB) $$('#s3 .step').forEach(e => {
+    const k = e.dataset.k, t = gsap.timeline({ scrollTrigger: { trigger: e, start: 'top 82%', toggleActions: 'play none none reverse' } });
+    if (k === 'bar') t.from(e, { scaleX: 0, transformOrigin: '0 50%', duration: .6, ease: ST(6) }, .2);
+    else if (k === 'val') t.from(e, { y: -30, opacity: 0, duration: .25, ease: ST(3) }, .35);
+    else if (k === 'lbl') t.from(e, { opacity: 0, duration: .2, ease: ST(2) }, .5);
+    else t.from(e, { y: -120, rotation: () => rnd(-20, 20), opacity: 0, duration: .4, ease: ST(4) }, 0);
+  });
+  else {
   s3.to('#track3', { x: -SHIFT, duration: T3 - 1, ease: 'none' }, .5)
     .fromTo('#ribbon', { clipPath: 'inset(-12px 100% -12px -12px)' }, { clipPath: 'inset(-12px -12px -12px -12px)', duration: T3 - .5, ease: ST(40) }, 0)
     .to('#arr3', { opacity: 0, duration: .3, ease: ST(2) }, T3 - 1.2);
   // instant où un élément d'abscisse x entre dans l'écran (bord droit − 160 px)
-  const at3 = x => Math.max(.2, .5 + (T3 - 1) * (x - 1280) / SHIFT) + (x < 1280 ? x / 1280 * .4 : 0);
   $$('#s3 .step').forEach(e => {
     const t = at3(+e.dataset.x), k = e.dataset.k;
     if (k === 'bar') s3.from(e, { scaleX: 0, duration: .6, ease: ST(6) }, t + .25);
@@ -340,15 +343,17 @@
     else if (k === 'lbl') s3.from(e, { opacity: 0, duration: .2, ease: ST(2) }, t + .6);
     else s3.from(e, { y: -120, rotation: () => rnd(-20, 20), opacity: 0, duration: .4, ease: ST(4) }, t);
   });
-  s3.set({}, {}, T3);
+  }
+  if (!MOB) s3.set({}, {}, T3);
   gsap.to('#s3 .gaz3 img', { y: -6, scale: 1.04, duration: .4, ease: ST(2), yoyo: true, repeat: -1 });
   loopIn('#s3', 'fumee'); loopIn('#s3', 'vapeur');
   // pièces animées reprises de la v1 : la vache broute et bat de la queue, la voiture se gare (portière + sac), le couvercle se soulève
   const V = $('#vache3'), C = $('#cuis3'), A = $('#voit3');
   const tv3 = at3(2110) + .5;
   gsap.set($('.portiere', A), { opacity: 0 });
-  s3.set($('.portiere', A), { opacity: 1 }, tv3).set($('.voiture', A), { opacity: 0 }, tv3)
-    .fromTo($('.sac', A), { y: -300, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, ease: ST(4) }, tv3 + .1);
+  const sv3 = MOB ? gsap.timeline({ scrollTrigger: { trigger: A, start: 'top 65%', toggleActions: 'play none none reverse' } }) : s3, tv = MOB ? .5 : tv3;
+  sv3.set($('.portiere', A), { opacity: 1 }, tv).set($('.voiture', A), { opacity: 0 }, tv)
+    .fromTo($('.sac', A), { y: -300, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, ease: ST(4) }, tv + .1);
   const vie3 = gsap.timeline({ paused: true });
   vie3.add(gsap.timeline({ repeat: -1, repeatDelay: .6 })
       .to($('.tete', V), { rotation: -7, y: 3, duration: .33, ease: ST(4), transformOrigin: '85% 15%' })
@@ -412,8 +417,8 @@
     .from('#r2', { rotationY: -90, opacity: 0, duration: .4, ease: ST(4) }, 1);
   const LEG = [[440, 342, .55, 364 / 359], [408, 478, .56, 356 / 384], [478, 580, .62, 324 / 360]]; // centre visé (scène), échelle, ratio h/l de l'image
   $$('#s6 .leg').forEach((l, i) => {
-    const [tx, ty, sc, rt] = LEG[i], w = parseFloat(l.style.getPropertyValue('--w')),
-      cx = parseFloat(l.style.getPropertyValue('--x')) + w / 2, cy = parseFloat(l.style.getPropertyValue('--y')) + w * rt / 2,
+    const P6 = $('#plate6'), [tx0, ty0, sc, rt] = LEG[i], tx = tx0 - 295 + P6.offsetLeft, ty = ty0 - 215 + P6.offsetTop, w = l.offsetWidth,
+      cx = l.offsetLeft + w / 2, cy = l.offsetTop + w * rt / 2,
       dx = tx - cx, dy = ty - cy, t0 = 3.2 + i * .9;
     s6.to(l, { keyframes: [{ x: dx * .3, y: dy * .3 - 90, rotation: -12, scale: .9 }, { x: dx * .7, y: dy * .7 - 70, rotation: 8, scale: .75 }, { x: dx, y: dy, rotation: 0, scale: sc }], duration: .7, ease: ST(6) }, t0)
       .to(l, { y: dy + 6, duration: .1, ease: ST(1), yoyo: true, repeat: 1 }, t0 + .7);

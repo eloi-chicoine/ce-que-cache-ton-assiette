@@ -371,8 +371,7 @@ body:not(.loading) .loader{opacity:0;visibility:hidden}
 .srcline details:not([open]) summary::after{content:" ▸";color:var(--neutre)}
 /* mobile : chaque scène occupe l'écran (plus de grands vides sous les scènes épinglées), sources compactes */
 @media (max-width:759px){
-  .scene.pinm{height:calc(100svh - 52px)}
-  .scene.pinm>.stage{top:calc((100svh - 52px - var(--sh) * 1px * var(--k)) / 2)}
+  
   .srcline{padding:6px 14px 8px;font-size:11px}
   .srcline .srch{font-size:11px}
   .rotate-hint{display:block;opacity:0;transition:opacity .4s}
@@ -380,3 +379,27 @@ body:not(.loading) .loader{opacity:0;visibility:hidden}
 }
 .rotate-hint{display:none;position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:45;background:var(--card);color:var(--ink);font:600 13px 'Instrument Sans',sans-serif;padding:8px 14px;rotate:-1deg;box-shadow:2px 4px 0 rgba(42,33,28,.18);pointer-events:none}
 @media (max-width:759px) and (orientation:landscape){ .rotate-hint{display:none} }
+
+/* ===== mobile : recomposition verticale (scènes de 720 de large, positions --mx/--my/--mw/--mh) ===== */
+@media (max-width:759px){
+  .scene.mv{--sw:720;--sh:var(--msh);--k:var(--kmv)}
+  .mv .a{left:calc(var(--mx, var(--x)) * 1px);top:calc(var(--my, var(--y)) * 1px);width:calc(var(--mw, var(--w)) * 1px);height:calc(var(--mh, var(--h)) * 1px)}
+  .mv [data-m="0"],#s6 .arrow,#s7 .arrow,#arr9{display:none}
+  /* scènes épinglées : la scène remplit l'écran sous la barre, contenu centré */
+  .scene.pinm.mv{--k:var(--kmp);height:calc(100svh - 52px)}
+  .scene.pinm.mv>.stage{top:calc((100svh - 52px - var(--sh) * 1px * var(--k)) / 2);left:calc((100vw - var(--sw) * 1px * var(--k)) / 2)}
+  .mv .tiles{--ts:min(var(--tsd), 64)}
+  .mv .rankrow .serif{font-size:26px!important;top:70px!important}
+  .mv .rankrow .big{font-size:38px!important}
+  #s2 .key{font-size:26px}
+  #s3 .key{font-size:26px}
+  #s3 .stepv{font-size:40px}
+  #s3 .stepl{font-size:22px;width:330px}
+  #s3 .track{width:720px;height:2520px}
+  #s9 .mealLbl .big{font-size:52px!important}
+  #mealInfo{font-size:26px}
+  #gain .big{font-size:60px!important;padding:12px 28px!important}
+  #gainTxt{font-size:24px!important}
+  #s10 .serif[style*="font-size:32px"]{font-size:36px!important}
+  .mv .ticks{font-size:22px}
+}
