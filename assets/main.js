@@ -1,4 +1,9 @@
 /* Ce que cache ton assiette — animations stop motion (GSAP + Lottie) */
+/* au rechargement, toujours repartir du haut (sinon le navigateur restaure une position au milieu des scènes épinglées) */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) window.scrollTo(0, 0);
+addEventListener('beforeunload', () => window.scrollTo(0, 0));
+addEventListener('load', () => { if (!location.hash) window.scrollTo(0, 0); });
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -166,6 +171,7 @@
   if (!window.gsap || reduce) { $('#s4').classList.add('statique'); $('#s3').classList.add('statique'); }   // sans animation : poisson puis eau, l'un sous l'autre
   if (!window.gsap) { document.body.classList.remove('loading'); return; }  // sans GSAP : page statique lisible
   gsap.registerPlugin(ScrollTrigger, Draggable);
+  if (!location.hash) ScrollTrigger.clearScrollMemory('manual');   // rechargement : repartir du haut
 
   /* curseur 1 → 7 repas (Draggable, clavier) */
   const knob = $('#knob'); let cur = 1;
@@ -272,7 +278,7 @@
     Promise.all([document.fonts ? document.fonts.ready : null, ...$$('#s1 img').map(i => i.decode ? i.decode().catch(() => {}) : null)]),
     new Promise(r => setTimeout(r, 5000))
   ]);
-  heroReady.then(() => { document.body.classList.remove('loading'); s1.play(); ScrollTrigger.refresh(); });
+  heroReady.then(() => { document.body.classList.remove('loading'); s1.play(); ScrollTrigger.refresh(); if (!location.hash) window.scrollTo(0, 0); });
   s1.from('#s1 .kt', { x: () => rnd(-260, 260), y: () => rnd(-200, 160), rotation: () => rnd(-80, 80), opacity: 0, duration: .7, ease: ST(5), stagger: .04 }, 0);
   // A2 : l'assiette est déjà composée à la fin du chargement (plus d'aliments qui « se téléportent ») ; elle se pose juste en douceur
   gsap.set([...bits, poulet], { opacity: 0 });
